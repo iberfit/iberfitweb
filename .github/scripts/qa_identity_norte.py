@@ -72,7 +72,13 @@ def check():
         expected = {str(ROOT / "VERSION"), str(ROOT / "CHANGELOG.md"), str(ASSETS / "norte-institutional-finish.v1.css")} | {p.as_posix() for p in pages}
         for p in pages:
             prior = subprocess.check_output(["git","show",approved+":"+p.as_posix()]).decode("utf-8")
-            assert p.read_bytes() == institutional_footer(prior).encode("utf-8"), ("Unexpected page edit", p)
+            expected_html = institutional_footer(prior)
+            if p == ROOT/"en/index.html":
+                replacements = [["<b>Ideal if you</b>","<b>Ideal if</b>"],["aria-label=\"Elige tu siguiente paso\"","aria-label=\"Choose your next step\""],["aria-label=\"Comparar las tres modalidades de entrenamiento\"","aria-label=\"Compare the three training formats\""],["aria-label=\"Evaluación, sesión y seguimiento dentro del proceso IBERFIT\"","aria-label=\"Assessment, session and follow-up within the IBERFIT process\""]]
+                for index, (before, after) in enumerate(replacements):
+                    assert expected_html.count(before) == (3 if index == 0 else 1), before
+                    expected_html = expected_html.replace(before, after)
+            assert p.read_bytes() == expected_html.encode("utf-8"), ("Unexpected page edit", p)
         assert blob((ASSETS/"norte-institutional-finish.v1.css").read_bytes()) == "bb552a88aaeff15b43dae6140d9658096d722a03", "Unapproved contrast stylesheet change"
         changed = set(subprocess.check_output(["git","diff","--name-only",approved,"--",str(ROOT)],text=True).splitlines())
         assert changed == expected, ("Institutional release scope drift", changed-expected, expected-changed)

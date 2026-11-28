@@ -5,6 +5,7 @@
 - Contrato de alcance exacto contra el commit de integración aprobado; pruebas históricas conservadas y auditoría de portada adaptada a la nueva composición.
 - Corrección de carga del logotipo del pie en las 33 páginas y contraste de selector de idioma, ayuda de contacto y fichas locales; sin modificar fotografías, geometría ni contenido.
 - Auditoría 96/96 sin fallos de navegación y 10 controles de teclado: corrección de los contrastes residuales documentados por axe en IRI, Método, Online y fichas locales en inglés; comprobación remota pendiente.
+- Certificación Chromium previa: 96/96 comprobaciones, 10 controles de teclado, cero fallos y cero incidencias axe. Revisión final de inglés: tres rótulos de modalidad y tres nombres accesibles traducidos, sin cambios de diseño.
 - Candidata pendiente de CI y certificación de publicación; sin cambio de solicitud de despliegue.
 
 ## 6.43.37 — Norte y Huella óptica (candidata)
