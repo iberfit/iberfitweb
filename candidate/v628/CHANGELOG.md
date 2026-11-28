@@ -1,3 +1,10 @@
+## 6.43.41 — Atlas local · refinamiento Signature (candidata)
+
+- Afinada la jerarquía de portada y el encuadre fotográfico de las 14 páginas locales. Mensajes de apertura propios de cada comuna, sin inventar cobertura ni disponibilidad.
+- El capítulo de método explica las decisiones antes, durante y después de una sesión; el capítulo de proceso conecta el recorrido completo. Reutilización de las fotografías existentes de entrenamiento supervisado; sin nuevos activos fotográficos.
+- El IRI presenta portada e índice editorial de cinco áreas y orientación inicial, sin datos personales ni cifras ficticias. Se mantiene opcional e independiente del seguimiento de evolución.
+- Conservados todos los destinos de enlaces y las preguntas frecuentes, shell, metadatos y JSON-LD. CSS v2 inmutable y ámbito exacto. 42 comprobaciones locales de composición Chromium con recursos incrustados; certificación integral pendiente.
+
 ## 6.43.40 — Atlas local refinado (candidata)
 
 - Edición Atlas aprobada para las siete comunas, en español e inglés: composición luminosa, fotografías existentes con selección responsive y encuadres, texto contextual por comuna, enlaces locales, método y representación editorial del IRI opcional e independiente. No se cambian portada, precios, cobertura ni imágenes maestras.

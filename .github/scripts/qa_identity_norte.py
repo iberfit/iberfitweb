@@ -128,6 +128,34 @@ def check():
         inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
         assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-atlas-local.v1.css")}
         print("ATLAS_LOCAL_SCOPE_OK: 14 exact bilingual pages, original shell and metadata, scoped CSS, other pages unchanged")
+    if (ROOT/"VERSION").read_text().strip()=="6.43.41":
+        certified="c58d85dcdc98e4d52b636d247b7daa5f13185112"
+        approved={"en/personal-trainer-la-reina/index.html":"360a60cd9ce14d6a6bad0fdc305f515a2363f963","en/personal-trainer-las-condes/index.html":"539a934e3de24c848e5427705b7179258dcc0674","en/personal-trainer-lo-barnechea/index.html":"b5a624cd7dccf350104c6812bb9f3333c0750470","en/personal-trainer-nunoa/index.html":"6986dba1bc5acf5e1f0a8976d26d846dcbc90e52","en/personal-trainer-penalolen/index.html":"d38a979f9e859076fa1fba127a14c3beb26b27b4","en/personal-trainer-vitacura/index.html":"192cf11346f4884b5b79981174afe048d59ac657","en/personal-training-providencia/index.html":"897a0e56881696ae1533f2455289c282f63a712b","entrenador-personal-la-reina/index.html":"a540bb6523f553b32e8d54d22b65a844470238e4","entrenador-personal-las-condes/index.html":"096feeed7c75f25f02241ad777a8fad93fa594a1","entrenador-personal-lo-barnechea/index.html":"6256f4e9a35003c6e13fc185652f4676dc7f38c2","entrenador-personal-penalolen/index.html":"be754e97a7b6ab0635421fbf3040ae82e8fa08cf","entrenador-personal-vitacura/index.html":"1ade9a18e607636d83e62d0add88838f50b094c5","entrenamiento-personal-providencia/index.html":"c80eb842efd325b1a47d0eb2a5a21e4800232c2f","personal-trainer-nunoa/index.html":"72d7a02b66566da035cfa74d052c27634886077a","assets/norte-atlas-local.v2.css":"a548861e16c59a657265e12433ac6656f46a6fc9"}
+        expected={str(ROOT/p) for p in approved}|{str(ROOT/p) for p in ("VERSION","CHANGELOG.md","_headers")}
+        for path, sha in approved.items():
+            assert blob((ROOT/path).read_bytes())==sha,("Atlas Signature reviewed bytes drift",path)
+        for p in pages:
+            name=p.relative_to(ROOT).as_posix()
+            prior=subprocess.check_output(["git","show",certified+":"+p.as_posix()])
+            if name not in approved:
+                assert p.read_bytes()==prior,("Unexpected nonlocal HTML change",p)
+                continue
+            actual=p.read_bytes()
+            outside=lambda x:re.sub(rb"<main\b[\s\S]*?</main>",b"<main></main>",x,count=1)
+            assert actual.count(b"/assets/norte-atlas-local.v2.css")==1,p
+            assert outside(actual)==outside(prior).replace(b"/assets/norte-atlas-local.v1.css",b"/assets/norte-atlas-local.v2.css"),("Shell or metadata drift",p)
+            main=lambda x:re.search(rb"<main\b[\s\S]*?</main>",x).group()
+            hrefs=lambda x:re.findall(rb'<a\b[^>]*\bhref="([^"]+)"',main(x))
+            assert hrefs(actual)==hrefs(prior),("Destination drift",p)
+            faq=lambda x:re.search(rb'<section class="atlas-chapter answer-section"[\s\S]*?</section>',main(x)).group()
+            assert faq(actual)==faq(prior),("FAQ changed",p)
+        old_headers=subprocess.check_output(["git","show",certified+":"+str(ROOT/"_headers")])
+        assert (ROOT/"_headers").read_bytes()==old_headers+b"\n/assets/norte-atlas-local.v2.css\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n  Content-Type: text/css; charset=utf-8\n"
+        changed=set(subprocess.check_output(["git","diff","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert changed==expected,("Atlas Signature scope drift",changed-expected,expected-changed)
+        inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-atlas-local.v2.css")}
+        print("ATLAS_SIGNATURE_SCOPE_OK: 14 exact bilingual pages; identical shell, links and FAQ; nonlocal pages untouched")
     manifest=json.loads((ROOT/"manifest.webmanifest").read_text())
     assert len(manifest["icons"])==4
     assert {i["purpose"] for i in manifest["icons"]}=={"any","maskable"}

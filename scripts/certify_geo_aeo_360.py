@@ -104,6 +104,13 @@ def main():
                 original=actual
             else:
                 original=subprocess.check_output(["git","show","cd7da679971eae4d0a64ae220a45025eeaf6a6c5:"+str(ROOT/path)])
+        if version == "6.43.41":
+            import hashlib
+            if path == "entrenador-personal-las-condes/index.html":
+                assert hashlib.sha1(b"blob "+str(len(actual)).encode()+b"\0"+actual).hexdigest()=="096feeed7c75f25f02241ad777a8fad93fa594a1", "Atlas Signature Las Condes bytes changed"
+                original=actual
+            else:
+                original=subprocess.check_output(["git","show","c58d85dcdc98e4d52b636d247b7daa5f13185112:"+str(ROOT/path)])
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
