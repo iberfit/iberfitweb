@@ -103,6 +103,31 @@ def check():
         inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
         assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-institutional-finish.v2.css")}
         print("NORTE_LOCAL_SCOPE_OK: exact certified HTML except versioned stylesheet; no removed assets")
+    if (ROOT/"VERSION").read_text().strip()=="6.43.40":
+        certified="cd7da679971eae4d0a64ae220a45025eeaf6a6c5"
+        approved={"en/personal-trainer-la-reina/index.html":"f9c93f85ff70fdaa124b367cc20eacc6bed444d4","en/personal-trainer-las-condes/index.html":"e0d983eeaa1ef14c20f16118f8642fb9d60f1f01","en/personal-trainer-lo-barnechea/index.html":"dc8a3ac5c07a6b731df3502fd66cc5ad984b042e","en/personal-trainer-nunoa/index.html":"196b41593ec46e3703e8980f9f973bc88eebf1ec","en/personal-trainer-penalolen/index.html":"0f516d3d0d5d5da3b01908738c204ba596d4ad51","en/personal-trainer-vitacura/index.html":"64321eacf6d54ee76f0dd56b5b70162bc9402066","en/personal-training-providencia/index.html":"ebac9d0e4a1128fb802cfae3372bd8f4a56a1144","entrenador-personal-la-reina/index.html":"eb943652fb66c71b56bedfdadae37cbac1f265a2","entrenador-personal-las-condes/index.html":"973d6ebd10554c6e5fc7a01641f6a3e30ff797e5","entrenador-personal-lo-barnechea/index.html":"815d56bd0cea9a397c98e4fb21cf56739203a5c6","entrenador-personal-penalolen/index.html":"180d68cf0b81b4e573ea4357dd3fc41e9b917ea7","entrenador-personal-vitacura/index.html":"c99190be2780c97e54c5e4cf17a8782f6199c616","entrenamiento-personal-providencia/index.html":"5967fd7e345038ac24cdc75bdf3a93d547847a5e","personal-trainer-nunoa/index.html":"88a11c847f1f8f6dfe549c8140bfeddfa7b1347a","assets/norte-atlas-local.v1.css":"76bb4cd6ed9ea97c5356f2023b6a30cd3d4ad581"}
+        expected={str(ROOT/p) for p in approved}|{str(ROOT/p) for p in ("VERSION","CHANGELOG.md","_headers")}
+        for path, sha in approved.items():
+            assert blob((ROOT/path).read_bytes())==sha,("Atlas reviewed bytes drift",path)
+        for p in pages:
+            name=p.relative_to(ROOT).as_posix()
+            prior=subprocess.check_output(["git","show",certified+":"+p.as_posix()])
+            if name not in approved:
+                assert p.read_bytes()==prior,("Unexpected nonlocal HTML change",p)
+                continue
+            actual=p.read_bytes()
+            # Header, navigation, footer, scripts, metadata and JSON-LD stay byte-identical.
+            outside=lambda x:re.sub(rb"<main\b[\s\S]*?</main>",b"<main></main>",x,count=1)
+            link=b'<link rel="stylesheet" href="/assets/norte-atlas-local.v1.css">\n'
+            assert actual.count(link)==1,p
+            assert outside(actual.replace(link,b""))==outside(prior),("Shell or metadata drift",p)
+        old_headers=subprocess.check_output(["git","show",certified+":"+str(ROOT/"_headers")])
+        assert (ROOT/"_headers").read_bytes()==old_headers+b"\n/assets/norte-atlas-local.v1.css\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n  Content-Type: text/css; charset=utf-8\n"
+        changed=set(subprocess.check_output(["git","diff","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert changed==expected,("Atlas scope drift",changed-expected,expected-changed)
+        inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-atlas-local.v1.css")}
+        print("ATLAS_LOCAL_SCOPE_OK: 14 exact bilingual pages, original shell and metadata, scoped CSS, other pages unchanged")
     manifest=json.loads((ROOT/"manifest.webmanifest").read_text())
     assert len(manifest["icons"])==4
     assert {i["purpose"] for i in manifest["icons"]}=={"any","maskable"}

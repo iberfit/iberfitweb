@@ -1,3 +1,9 @@
+## 6.43.40 — Atlas local refinado (candidata)
+
+- Edición Atlas aprobada para las siete comunas, en español e inglés: composición luminosa, fotografías existentes con selección responsive y encuadres, texto contextual por comuna, enlaces locales, método y representación editorial del IRI opcional e independiente. No se cambian portada, precios, cobertura ni imágenes maestras.
+- Cabecera, pie, datos estructurados, consentimiento, scripts y rutas originales conservados. Nueva hoja aislada y versionada; 14 páginas, 1 CSS y política de caché.
+- 42 comprobaciones locales de composición en Chromium con recursos incrustados (no HTTP), FAQ original con su script real, cero desbordamientos; certificación integral HTTP/axe y preview pendientes. Se mantiene íntegra la corrección del dock móvil 6.43.39.
+
 ## 6.43.39 — Norte · capítulos locales y navegación móvil (candidata)
 
 - Las siete comunas, en español e inglés, adoptan una composición editorial común, con jerarquía de portada, lista de entornos sin tarjetas y secciones legibles. Se conservan todas las palabras, fotografías, enlaces y datos estructurados.
