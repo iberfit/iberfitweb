@@ -88,6 +88,11 @@ def main():
             original = runpy.run_path(".github/scripts/qa_identity_2027.py")["transform"](original.decode("utf-8")).encode("utf-8")
         if tuple(map(int, version.split("."))) >= (6, 43, 37):
             original = runpy.run_path(".github/scripts/qa_identity_norte.py")["transform"](original.decode("utf-8")).encode("utf-8")
+        # The independently approved Institutional edition replaces the old
+        # identity-only freeze with exact reviewed bytes. Future changes require
+        # an explicit new approval, not a blanket bypass of the frozen routes.
+        if tuple(map(int, version.split("."))) >= (6, 43, 38):
+            original = subprocess.check_output(["git", "show", "0295f39e4d0c1f77ef9da893c576d281454204ec:" + (ROOT/path).as_posix()])
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.

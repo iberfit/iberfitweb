@@ -52,6 +52,15 @@ def check():
         assert not re.search(r'brand-text|iberfit-isotipo-2027|favicon-2027|apple-touch-icon-2027',c),p
         for src in re.findall(r'href="(/assets/[^"]+\.css)"',c):
             assert (ROOT/src.lstrip("/")).is_file(),(p,src)
+    if (ROOT/"VERSION").read_text().strip()=="6.43.38":
+        approved = "0295f39e4d0c1f77ef9da893c576d281454204ec"
+        expected = {str(ROOT / "VERSION"), str(ROOT / "CHANGELOG.md")}
+        changed = set(subprocess.check_output(["git","diff","--name-only",approved,"--",str(ROOT)],text=True).splitlines())
+        assert changed == expected, ("Institutional release scope drift", changed-expected, expected-changed)
+        baseline = set(subprocess.check_output(["git","ls-tree","-r","--name-only",approved,"--",str(ROOT)],text=True).splitlines())
+        actual = {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}
+        assert actual == baseline, ("Institutional asset inventory drift", actual-baseline, baseline-actual)
+        print("INSTITUTIONAL_SCOPE_OK: exact approved website bytes, except version and changelog")
     manifest=json.loads((ROOT/"manifest.webmanifest").read_text())
     assert len(manifest["icons"])==4
     assert {i["purpose"] for i in manifest["icons"]}=={"any","maskable"}

@@ -68,6 +68,7 @@ try {
   const version = (await (await fetch(base+'/VERSION')).text()).trim();
   const versionParts = version.split('.').map(Number);
   const norteEditorial = versionParts[0]>6 || (versionParts[0]===6 && (versionParts[1]>43 || (versionParts[1]===43 && versionParts[2]>=37)));
+  const institutional = versionParts[0]>6 || (versionParts[0]===6 && (versionParts[1]>43 || (versionParts[1]===43 && versionParts[2]>=38)));
   if(norteEditorial){
     for(const width of [360,390,768,901,1024,1440]){
       const ctx=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
@@ -92,11 +93,27 @@ try {
             });
             assert(layout.overflow<=2,route+' '+width+' cover overflow');
             assert(layout.naturalWidth>0&&layout.naturalHeight>0,route+' cover image');
-            assert(layout.media.y>=layout.text.bottom-2,route+' cover must follow text');
+            if(institutional){
+              const heading=await cover.locator('.cover-heading').boundingBox();
+              const media=await cover.locator('.editorial-hero-media').boundingBox();
+              assert(heading&&media&&heading.height>0&&media.height>0,route+' institutional heading/photo');
+              const overlapX=Math.min(heading.x+heading.width,media.x+media.width)-Math.max(heading.x,media.x);
+              const overlapY=Math.min(heading.y+heading.height,media.y+media.height)-Math.max(heading.y,media.y);
+              assert(overlapX<=2||overlapY<=2,route+' institutional heading/photo overlap');
+              assert.equal(await page.locator('#muestra-iri').count(),1,route+' IRI sample');
+              assert.equal(await page.locator('#contratar-iri').count(),1,route+' IRI purchase');
+              assert(await page.locator('#iri').evaluate(el=>{
+                const sample=el.querySelector('#muestra-iri'),price=el.querySelector('.iri-price');
+                return !!sample&&!!price&&!!(sample.compareDocumentPosition(price)&Node.DOCUMENT_POSITION_FOLLOWING);
+              }),route+' IRI value precedes price');
+              assert.equal(await cover.locator('.hero-actions a.btn').count(),2,route+' core CTAs');
+            }else{
+              assert(layout.media.y>=layout.text.bottom-2,route+' cover must follow text');
+            }
             assert(layout.image.width>0&&layout.image.height>0&&layout.caption.height>0,route+' photo/caption');
             assert(layout.actions.height>0&&layout.meta.height>0,route+' contact and service context visible');
             assert(layout.media.right<=width+2&&layout.heading.right<=width+2,route+' clipping');
-            for(const cta of await cover.locator('.hero-actions a').all()){
+            for(const cta of await cover.locator(institutional?'.hero-actions a.btn':'.hero-actions a').all()){
               const box=await cta.boundingBox();
               assert(box&&box.height>=44&&box.x>=-1&&box.x+box.width<=width+2,route+' CTA touch/width');
             }
