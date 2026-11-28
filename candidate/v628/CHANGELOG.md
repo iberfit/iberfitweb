@@ -1,3 +1,22 @@
+## 6.43.41 — Atlas local · refinamiento Signature (candidata)
+
+- Afinada la jerarquía de portada y el encuadre fotográfico de las 14 páginas locales. Mensajes de apertura propios de cada comuna, sin inventar cobertura ni disponibilidad.
+- El capítulo de método explica las decisiones antes, durante y después de una sesión; el capítulo de proceso conecta el recorrido completo. Reutilización de las fotografías existentes de entrenamiento supervisado; sin nuevos activos fotográficos.
+- El IRI presenta portada e índice editorial de cinco áreas y orientación inicial, sin datos personales ni cifras ficticias. Se mantiene opcional e independiente del seguimiento de evolución.
+- Conservados todos los destinos de enlaces y las preguntas frecuentes, shell, metadatos y JSON-LD. CSS v2 inmutable y ámbito exacto. 42 comprobaciones locales de composición Chromium con recursos incrustados; certificación integral pendiente.
+
+## 6.43.40 — Atlas local refinado (candidata)
+
+- Edición Atlas aprobada para las siete comunas, en español e inglés: composición luminosa, fotografías existentes con selección responsive y encuadres, texto contextual por comuna, enlaces locales, método y representación editorial del IRI opcional e independiente. No se cambian portada, precios, cobertura ni imágenes maestras.
+- Cabecera, pie, datos estructurados, consentimiento, scripts y rutas originales conservados. Nueva hoja aislada y versionada; 14 páginas, 1 CSS y política de caché.
+- 42 comprobaciones locales de composición en Chromium con recursos incrustados (no HTTP), FAQ original con su script real, cero desbordamientos; certificación integral HTTP/axe y preview pendientes. Se mantiene íntegra la corrección del dock móvil 6.43.39.
+
+## 6.43.39 — Norte · capítulos locales y navegación móvil (candidata)
+
+- Las siete comunas, en español e inglés, adoptan una composición editorial común, con jerarquía de portada, lista de entornos sin tarjetas y secciones legibles. Se conservan todas las palabras, fotografías, enlaces y datos estructurados.
+- La navegación móvil no reduce su opacidad al aparecer; el estado oculto no recibe foco. Corrige la incidencia de contraste transitorio detectada en el run 46165277070.
+- Activo de estilos v2 con URL versionada; v1 permanece intacto. Candidata independiente, pendiente de certificación y preview.
+
 ## 6.43.38 — Edición Institucional Refinada (candidata)
 
 - Integración de la edición institucional aprobada en español e inglés: historia de marca, propuesta IRI independiente, modalidades y privacidad.

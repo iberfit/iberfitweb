@@ -126,6 +126,48 @@ try{
         assert.equal(assets.length,0,'essential asset error: '+JSON.stringify(assets));
         // Broad synthetic failure budgets, not claims of field Core Web Vitals.
         assert(state.domReady!==null && state.domReady<=15000,'DOM readiness budget');
+        phase='mobile dock';
+        let dockChecks=0;
+        if(['6.43.39','6.43.40','6.43.41'].includes(observedVersion) && width===390 && await page.locator('body:not(.norte-home) .device-dock').count()){
+          const dock=page.locator('.device-dock');
+          await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+          await page.waitForFunction(()=>{const e=document.querySelector('.device-dock');return !e.classList.contains('is-visible')&&getComputedStyle(e).visibility==='hidden'&&getComputedStyle(e).pointerEvents==='none';},{},{timeout:3000});
+          await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+          await page.waitForFunction(()=>document.querySelector('.device-dock').classList.contains('is-visible'),{},{timeout:3000});
+          const state=await dock.evaluate(e=>({opacity:getComputedStyle(e).opacity,visibility:getComputedStyle(e).visibility,transition:getComputedStyle(e).transitionProperty,pointerEvents:getComputedStyle(e).pointerEvents}));
+          assert.equal(state.opacity,'1','dock must not fade');
+          assert.equal(state.visibility,'visible','dock visibility');
+          assert.equal(state.pointerEvents,'auto','dock hit testing');
+          assert(!state.transition.includes('opacity')&&!state.transition.includes('all'),'dock must not animate opacity');
+          dockChecks=1;
+        }
+        phase='Atlas local';
+        let atlasChecks=0;
+        if(['6.43.40','6.43.41'].includes(observedVersion) && await page.locator('main.atlas-local').count()){
+          const main=page.locator('main.atlas-local');
+          assert.equal(await main.locator('.atlas-communes a').count(),7,'Atlas local navigation');
+          assert.equal(await main.locator('a[data-track="cta_local_availability"]').count(),2,'Atlas contact tracking');
+          assert.equal(await main.locator('.atlas-iri-feature a').count(),1,'optional IRI link');
+          if(observedVersion==='6.43.41'){
+            assert.equal(await main.locator('.atlas-report-spread').count(),1,'Signature report spread');
+            assert.equal(await main.locator('.atlas-report-page li').count(),5,'IRI five assessment areas');
+            assert.equal(await main.locator('.atlas-method .atlas-step').count(),3,'session decision stages');
+            assert.notEqual(await main.locator('.atlas-hero-photo img').getAttribute('src'),await main.locator('.atlas-method img').getAttribute('src'),'distinct hero and method photograph');
+            const spread=await main.locator('.atlas-report-spread').boundingBox();
+            assert(spread&&spread.width>0&&spread.height>0,'IRI representation visible');
+          }
+          for(const image of await main.locator('img').all()){
+            await image.scrollIntoViewIfNeeded({timeout:8000});
+            await page.waitForFunction(e=>e.complete&&e.naturalWidth>0,await image.elementHandle(),{timeout:8000});
+          }
+          const disclosure=main.locator('.answer-disclosure-v6437').first();
+          await disclosure.locator('summary').focus();
+          await page.keyboard.press('Enter');
+          assert(await disclosure.evaluate(e=>e.open),'Atlas FAQ keyboard open');
+          await page.keyboard.press('Enter');
+          assert(await disclosure.evaluate(e=>!e.open),'Atlas FAQ keyboard close');
+          atlasChecks=1;
+        }
         phase='accessibility';
         let accessibility=[];
         if(strictA11y || (representative.has(route) && width!==768)){
@@ -157,7 +199,12 @@ try{
           await page.locator('.site-header .brand').screenshot({path:out+'/brand-'+width+'.png'});
           await page.locator('.site-footer .footer-brand').screenshot({path:out+'/footer-brand-'+width+'.png'});
         }
-        results.push({route,width,...state,accessibility,keyboardChecks});
+        if(['6.43.39','6.43.40','6.43.41'].includes(observedVersion) && (width===390||width===1440) && ['/entrenador-personal-las-condes/','/entrenador-personal-vitacura/','/entrenamiento-personal-providencia/','/en/personal-trainer-las-condes/'].includes(route)){
+          const name=route.replace(/^\//,'').replace(/\/$/,'').replaceAll('/','-');
+          await page.locator(['6.43.40','6.43.41'].includes(observedVersion)?'.atlas-cover':'.hero').screenshot({path:out+'/local-'+name+'-'+width+'.png',timeout:8000});
+          if(observedVersion==='6.43.41'&&route==='/entrenador-personal-las-condes/')await page.locator('.atlas-iri-feature').screenshot({path:out+'/local-iri-'+width+'.png',timeout:8000});
+        }
+        results.push({route,width,...state,accessibility,keyboardChecks,dockChecks,atlasChecks});
         },45000,route+' '+width);
         console.log('PAGES_ROUTE_OK',JSON.stringify({route,width,keyboardChecks:results.at(-1).keyboardChecks,axeViolations:results.at(-1).accessibility.length}));
       }catch(e){
@@ -184,5 +231,7 @@ if(failures.length)throw new Error(JSON.stringify(failures.slice(0,10)));
 assert.equal(results.length,routes.length*widths.length,'incomplete route/viewport audit');
 if(strictA11y){
   assert(results.some(x=>x.keyboardChecks>0),'keyboard checks missing');
+  if(['6.43.39','6.43.40','6.43.41'].includes(observedVersion))assert(results.some(x=>x.dockChecks>0),'mobile dock checks missing');
+  if(['6.43.40','6.43.41'].includes(observedVersion))assert.equal(results.filter(x=>x.atlasChecks===1).length,42,'Incomplete bilingual Atlas route checks');
   assert.equal(accessibility.length,0,'Accessibility regression: '+JSON.stringify(accessibility.slice(0,8)));
 }

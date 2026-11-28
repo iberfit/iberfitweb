@@ -86,6 +86,76 @@ def check():
         actual = {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}
         assert actual == baseline, ("Institutional asset inventory drift", actual-baseline, baseline-actual)
         print("INSTITUTIONAL_SCOPE_OK: exact approved website with footer load and pinned contrast corrections")
+    if (ROOT/"VERSION").read_text().strip()=="6.43.39":
+        certified = "fbba5a161bb29d3a4bf7dba38540d04ebe7d7c76"
+        expected = {str(ROOT / n) for n in ("VERSION","CHANGELOG.md","_headers","assets/norte-institutional-finish.v2.css")} | {p.as_posix() for p in pages}
+        for p in pages:
+            prior = subprocess.check_output(["git","show",certified+":"+p.as_posix()])
+            assert prior.count(b"/assets/norte-institutional-finish.v1.css")==1,p
+            assert p.read_bytes()==prior.replace(b"/assets/norte-institutional-finish.v1.css",b"/assets/norte-institutional-finish.v2.css"),("Unexpected HTML change",p)
+        assert blob((ASSETS/"norte-institutional-finish.v2.css").read_bytes())=="a4b2f5d415e0b0ef6939be28949770999593e0c7", "Unreviewed v2 CSS"
+        old_headers=subprocess.check_output(["git","show",certified+":"+str(ROOT/"_headers")])
+        block=b"/assets/norte-institutional-finish.v1.css\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n  Content-Type: text/css; charset=utf-8\n"
+        assert old_headers.count(block)==1
+        assert (ROOT/"_headers").read_bytes()==old_headers.replace(block,block+b"\n"+block.replace(b".v1.css",b".v2.css"))
+        changed=set(subprocess.check_output(["git","diff","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert changed==expected,("Local scope drift",changed-expected,expected-changed)
+        inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-institutional-finish.v2.css")}
+        print("NORTE_LOCAL_SCOPE_OK: exact certified HTML except versioned stylesheet; no removed assets")
+    if (ROOT/"VERSION").read_text().strip()=="6.43.40":
+        certified="cd7da679971eae4d0a64ae220a45025eeaf6a6c5"
+        approved={"en/personal-trainer-la-reina/index.html":"f9c93f85ff70fdaa124b367cc20eacc6bed444d4","en/personal-trainer-las-condes/index.html":"e0d983eeaa1ef14c20f16118f8642fb9d60f1f01","en/personal-trainer-lo-barnechea/index.html":"dc8a3ac5c07a6b731df3502fd66cc5ad984b042e","en/personal-trainer-nunoa/index.html":"196b41593ec46e3703e8980f9f973bc88eebf1ec","en/personal-trainer-penalolen/index.html":"0f516d3d0d5d5da3b01908738c204ba596d4ad51","en/personal-trainer-vitacura/index.html":"64321eacf6d54ee76f0dd56b5b70162bc9402066","en/personal-training-providencia/index.html":"ebac9d0e4a1128fb802cfae3372bd8f4a56a1144","entrenador-personal-la-reina/index.html":"eb943652fb66c71b56bedfdadae37cbac1f265a2","entrenador-personal-las-condes/index.html":"973d6ebd10554c6e5fc7a01641f6a3e30ff797e5","entrenador-personal-lo-barnechea/index.html":"815d56bd0cea9a397c98e4fb21cf56739203a5c6","entrenador-personal-penalolen/index.html":"180d68cf0b81b4e573ea4357dd3fc41e9b917ea7","entrenador-personal-vitacura/index.html":"c99190be2780c97e54c5e4cf17a8782f6199c616","entrenamiento-personal-providencia/index.html":"5967fd7e345038ac24cdc75bdf3a93d547847a5e","personal-trainer-nunoa/index.html":"88a11c847f1f8f6dfe549c8140bfeddfa7b1347a","assets/norte-atlas-local.v1.css":"76bb4cd6ed9ea97c5356f2023b6a30cd3d4ad581"}
+        expected={str(ROOT/p) for p in approved}|{str(ROOT/p) for p in ("VERSION","CHANGELOG.md","_headers")}
+        for path, sha in approved.items():
+            assert blob((ROOT/path).read_bytes())==sha,("Atlas reviewed bytes drift",path)
+        for p in pages:
+            name=p.relative_to(ROOT).as_posix()
+            prior=subprocess.check_output(["git","show",certified+":"+p.as_posix()])
+            if name not in approved:
+                assert p.read_bytes()==prior,("Unexpected nonlocal HTML change",p)
+                continue
+            actual=p.read_bytes()
+            # Header, navigation, footer, scripts, metadata and JSON-LD stay byte-identical.
+            outside=lambda x:re.sub(rb"<main\b[\s\S]*?</main>",b"<main></main>",x,count=1)
+            link=b'<link rel="stylesheet" href="/assets/norte-atlas-local.v1.css">\n'
+            assert actual.count(link)==1,p
+            assert outside(actual.replace(link,b""))==outside(prior),("Shell or metadata drift",p)
+        old_headers=subprocess.check_output(["git","show",certified+":"+str(ROOT/"_headers")])
+        assert (ROOT/"_headers").read_bytes()==old_headers+b"\n/assets/norte-atlas-local.v1.css\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n  Content-Type: text/css; charset=utf-8\n"
+        changed=set(subprocess.check_output(["git","diff","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert changed==expected,("Atlas scope drift",changed-expected,expected-changed)
+        inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-atlas-local.v1.css")}
+        print("ATLAS_LOCAL_SCOPE_OK: 14 exact bilingual pages, original shell and metadata, scoped CSS, other pages unchanged")
+    if (ROOT/"VERSION").read_text().strip()=="6.43.41":
+        certified="c58d85dcdc98e4d52b636d247b7daa5f13185112"
+        approved={"en/personal-trainer-la-reina/index.html":"360a60cd9ce14d6a6bad0fdc305f515a2363f963","en/personal-trainer-las-condes/index.html":"539a934e3de24c848e5427705b7179258dcc0674","en/personal-trainer-lo-barnechea/index.html":"b5a624cd7dccf350104c6812bb9f3333c0750470","en/personal-trainer-nunoa/index.html":"6986dba1bc5acf5e1f0a8976d26d846dcbc90e52","en/personal-trainer-penalolen/index.html":"d38a979f9e859076fa1fba127a14c3beb26b27b4","en/personal-trainer-vitacura/index.html":"192cf11346f4884b5b79981174afe048d59ac657","en/personal-training-providencia/index.html":"897a0e56881696ae1533f2455289c282f63a712b","entrenador-personal-la-reina/index.html":"a540bb6523f553b32e8d54d22b65a844470238e4","entrenador-personal-las-condes/index.html":"096feeed7c75f25f02241ad777a8fad93fa594a1","entrenador-personal-lo-barnechea/index.html":"6256f4e9a35003c6e13fc185652f4676dc7f38c2","entrenador-personal-penalolen/index.html":"be754e97a7b6ab0635421fbf3040ae82e8fa08cf","entrenador-personal-vitacura/index.html":"1ade9a18e607636d83e62d0add88838f50b094c5","entrenamiento-personal-providencia/index.html":"c80eb842efd325b1a47d0eb2a5a21e4800232c2f","personal-trainer-nunoa/index.html":"72d7a02b66566da035cfa74d052c27634886077a","assets/norte-atlas-local.v2.css":"a548861e16c59a657265e12433ac6656f46a6fc9"}
+        expected={str(ROOT/p) for p in approved}|{str(ROOT/p) for p in ("VERSION","CHANGELOG.md","_headers")}
+        for path, sha in approved.items():
+            assert blob((ROOT/path).read_bytes())==sha,("Atlas Signature reviewed bytes drift",path)
+        for p in pages:
+            name=p.relative_to(ROOT).as_posix()
+            prior=subprocess.check_output(["git","show",certified+":"+p.as_posix()])
+            if name not in approved:
+                assert p.read_bytes()==prior,("Unexpected nonlocal HTML change",p)
+                continue
+            actual=p.read_bytes()
+            outside=lambda x:re.sub(rb"<main\b[\s\S]*?</main>",b"<main></main>",x,count=1)
+            assert actual.count(b"/assets/norte-atlas-local.v2.css")==1,p
+            assert outside(actual)==outside(prior).replace(b"/assets/norte-atlas-local.v1.css",b"/assets/norte-atlas-local.v2.css"),("Shell or metadata drift",p)
+            main=lambda x:re.search(rb"<main\b[\s\S]*?</main>",x).group()
+            hrefs=lambda x:re.findall(rb'<a\b[^>]*\bhref="([^"]+)"',main(x))
+            assert hrefs(actual)==hrefs(prior),("Destination drift",p)
+            faq=lambda x:re.search(rb'<section class="atlas-chapter answer-section"[\s\S]*?</section>',main(x)).group()
+            assert faq(actual)==faq(prior),("FAQ changed",p)
+        old_headers=subprocess.check_output(["git","show",certified+":"+str(ROOT/"_headers")])
+        assert (ROOT/"_headers").read_bytes()==old_headers+b"\n/assets/norte-atlas-local.v2.css\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n  Content-Type: text/css; charset=utf-8\n"
+        changed=set(subprocess.check_output(["git","diff","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert changed==expected,("Atlas Signature scope drift",changed-expected,expected-changed)
+        inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-atlas-local.v2.css")}
+        print("ATLAS_SIGNATURE_SCOPE_OK: 14 exact bilingual pages; identical shell, links and FAQ; nonlocal pages untouched")
     manifest=json.loads((ROOT/"manifest.webmanifest").read_text())
     assert len(manifest["icons"])==4
     assert {i["purpose"] for i in manifest["icons"]}=={"any","maskable"}
