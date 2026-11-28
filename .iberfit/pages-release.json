@@ -1,7 +1,9 @@
 {
   "schema": 1,
-  "mode": "preview",
+  "mode": "production",
   "source": "fbba5a161bb29d3a4bf7dba38540d04ebe7d7c76",
   "version": "6.43.38",
-  "previous_id": "40ca024c-15fe-473e-8f2b-d85cb09e1a12"
+  "previous_id": "40ca024c-15fe-473e-8f2b-d85cb09e1a12",
+  "preview_id": "026b9bac-d771-42bd-9b4d-280cec772702",
+  "approval": "Edición Institucional Refinada aprobada por propietario; continuación de publicación solicitada. Preview certificada en Actions 46162698350. Autorización efectiva mediante entorno protegido web-production."
 }
