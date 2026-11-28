@@ -90,6 +90,15 @@ body .site-header .lang-switch a:not(.active){color:#34483c!important}
 body .site-header .lang-switch a.active{color:#1f3d2b!important}
 body:not(.norte-home) main .hero .contact-direct-note{color:#d6ddd3!important}
 body:not(.norte-home) main .hero .contact-direct-note:before{background:#e0c889!important}
-body[data-page="local"] main .hero .local-service-chip{background:#192e24!important;border-color:#54675b!important}
-body[data-page="local"] main .hero .local-service-chip :is(span,strong){color:#f5f5f0!important}
-body[data-page="local"] main .hero .local-service-chip b{color:#e0c889!important;background:#13221c!important}
+body:is([data-page="local"],[data-page="local_en"]) main .hero .local-service-chip{background:#192e24!important;border-color:#54675b!important}
+body:is([data-page="local"],[data-page="local_en"]) main .hero .local-service-chip :is(span,strong){color:#f5f5f0!important}
+body:is([data-page="local"],[data-page="local_en"]) main .hero .local-service-chip b{color:#e0c889!important;background:#13221c!important}
+
+/* WCAG AA: exact residual contrast findings, Pages Release 360 run 46161084759.
+   Preserve existing layout, type sizes, hierarchy and all content. */
+body[data-page="iri"] main .proof-note{color:#45554c!important}
+body[data-page="iri"] main .price-panel .kicker{color:#e0c889!important}
+body:not(.norte-home) main .method-proof-copy>.kicker,
+body:not(.norte-home) main .app-story-copy>.kicker,
+body:not(.norte-home) main .online-semantic{color:#e0c889!important}
+body:not(.norte-home) main .method-proof-shot>figcaption>small{color:#d6ddd3!important}

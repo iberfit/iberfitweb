@@ -73,7 +73,7 @@ def check():
         for p in pages:
             prior = subprocess.check_output(["git","show",approved+":"+p.as_posix()]).decode("utf-8")
             assert p.read_bytes() == institutional_footer(prior).encode("utf-8"), ("Unexpected page edit", p)
-        assert blob((ASSETS/"norte-institutional-finish.v1.css").read_bytes()) == "ad70621da3f01fe7bec301179a20d46d63d65114", "Unapproved contrast stylesheet change"
+        assert blob((ASSETS/"norte-institutional-finish.v1.css").read_bytes()) == "bb552a88aaeff15b43dae6140d9658096d722a03", "Unapproved contrast stylesheet change"
         changed = set(subprocess.check_output(["git","diff","--name-only",approved,"--",str(ROOT)],text=True).splitlines())
         assert changed == expected, ("Institutional release scope drift", changed-expected, expected-changed)
         baseline = set(subprocess.check_output(["git","ls-tree","-r","--name-only",approved,"--",str(ROOT)],text=True).splitlines())
