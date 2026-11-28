@@ -31,6 +31,21 @@ def transform(html):
     html = html.replace('sizes="(max-width: 1100px) calc(100vw - 48px), 46vw"', 'sizes="(max-width: 1100px) calc(100vw - 40px), min(1280px, calc(100vw - 48px))"')
     return html
 
+def institutional_footer(html):
+    """Only replace the approved footer SVG's lazy loading; preserve every other byte."""
+    count = 0
+    def eager(match):
+        nonlocal count
+        tag = match.group()
+        if 'src="/assets/iberfit-firma-norte-oscuro.svg"' not in tag:
+            return tag
+        assert tag.count(' loading="lazy"') == 1, "Expected legacy lazy footer"
+        count += 1
+        return tag.replace(' loading="lazy"', ' loading="eager"')
+    result = re.sub(r'<img\b[^>]*>', eager, html)
+    assert count == 1, ("Expected one footer signature", count)
+    return result
+
 def check():
     if tuple(map(int,(ROOT/"VERSION").read_text().strip().split("."))) < (6,43,37): return
     original = Path("brand/2027/Principal_Dorado.svg").read_bytes()
@@ -54,13 +69,17 @@ def check():
             assert (ROOT/src.lstrip("/")).is_file(),(p,src)
     if (ROOT/"VERSION").read_text().strip()=="6.43.38":
         approved = "0295f39e4d0c1f77ef9da893c576d281454204ec"
-        expected = {str(ROOT / "VERSION"), str(ROOT / "CHANGELOG.md")}
+        expected = {str(ROOT / "VERSION"), str(ROOT / "CHANGELOG.md"), str(ASSETS / "norte-institutional-finish.v1.css")} | {p.as_posix() for p in pages}
+        for p in pages:
+            prior = subprocess.check_output(["git","show",approved+":"+p.as_posix()]).decode("utf-8")
+            assert p.read_bytes() == institutional_footer(prior).encode("utf-8"), ("Unexpected page edit", p)
+        assert blob((ASSETS/"norte-institutional-finish.v1.css").read_bytes()) == "ad70621da3f01fe7bec301179a20d46d63d65114", "Unapproved contrast stylesheet change"
         changed = set(subprocess.check_output(["git","diff","--name-only",approved,"--",str(ROOT)],text=True).splitlines())
         assert changed == expected, ("Institutional release scope drift", changed-expected, expected-changed)
         baseline = set(subprocess.check_output(["git","ls-tree","-r","--name-only",approved,"--",str(ROOT)],text=True).splitlines())
         actual = {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}
         assert actual == baseline, ("Institutional asset inventory drift", actual-baseline, baseline-actual)
-        print("INSTITUTIONAL_SCOPE_OK: exact approved website bytes, except version and changelog")
+        print("INSTITUTIONAL_SCOPE_OK: exact approved website with footer load and pinned contrast corrections")
     manifest=json.loads((ROOT/"manifest.webmanifest").read_text())
     assert len(manifest["icons"])==4
     assert {i["purpose"] for i in manifest["icons"]}=={"any","maskable"}

@@ -98,6 +98,8 @@ try{
             // resource indefinitely. Geometry/source checks remain mandatory.
             phase='brand mark '+i+' scroll';
             await mark.scrollIntoViewIfNeeded({timeout:8000});
+            phase='brand mark '+i+' load';
+            await page.waitForFunction(e=>e.complete&&e.naturalWidth>0&&!!e.currentSrc,await mark.elementHandle(),{timeout:8000});
             phase='brand mark '+i+' decode';
             await deadline(()=>mark.evaluate(e=>e.decode()),8000,phase);
             assert(await mark.evaluate((e,norte)=>{const path=new URL(e.currentSrc).pathname;return e.complete&&e.naturalWidth>0&&e.naturalHeight>0&&getComputedStyle(e).objectFit==='contain'&&(norte?Math.abs(e.naturalWidth/e.naturalHeight-660/140)<.05&&path==='/assets/iberfit-firma-norte-'+(e.closest('.site-footer')?'oscuro':'claro')+'.svg':e.naturalWidth===e.naturalHeight&&path==='/assets/iberfit-isotipo-2027.svg')},identityNorte),'brand geometry or source');
@@ -129,7 +131,8 @@ try{
         if(strictA11y || (representative.has(route) && width!==768)){
           await page.evaluate(axe.source);
           const report=await deadline(()=>page.evaluate(async()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})),20000,'axe');
-          accessibility=report.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length,targets:v.nodes.map(n=>n.target)}));
+          accessibility=report.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length,targets:v.nodes.map(n=>n.target),details:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
+          if(accessibility.length) console.error('PAGES_AXE_FINDINGS',JSON.stringify({route,width,accessibility}));
         }
         phase='keyboard';
         let keyboardChecks=0;

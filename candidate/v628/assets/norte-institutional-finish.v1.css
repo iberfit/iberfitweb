@@ -84,3 +84,12 @@ body .consent-banner .consent-actions :is(.btn,.consent-link):hover{background:#
  body[data-page="about"] main .origin-section .brand-journey--story article{min-height:0!important;min-width:0!important;max-width:none!important;width:auto!important;padding:16px 0!important;border:0!important;border-bottom:1px solid #546257!important;border-radius:0!important;background:none!important;box-shadow:none!important;scroll-snap-align:none!important}
  body[data-page="about"] main .origin-section .brand-journey--story article:last-child{border-bottom:0!important}
 }
+
+/* Institutional accessibility: legacy light-surface colors must not inherit the dark hero. */
+body .site-header .lang-switch a:not(.active){color:#34483c!important}
+body .site-header .lang-switch a.active{color:#1f3d2b!important}
+body:not(.norte-home) main .hero .contact-direct-note{color:#d6ddd3!important}
+body:not(.norte-home) main .hero .contact-direct-note:before{background:#e0c889!important}
+body[data-page="local"] main .hero .local-service-chip{background:#192e24!important;border-color:#54675b!important}
+body[data-page="local"] main .hero .local-service-chip :is(span,strong){color:#f5f5f0!important}
+body[data-page="local"] main .hero .local-service-chip b{color:#e0c889!important;background:#13221c!important}
