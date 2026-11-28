@@ -1,3 +1,22 @@
+## 6.43.38 — Edición Institucional Refinada (candidata)
+
+- Integración de la edición institucional aprobada en español e inglés: historia de marca, propuesta IRI independiente, modalidades y privacidad.
+- Conservación de las 33 páginas, fotografías existentes, identidad vectorial Norte y contratos de navegación y consentimiento.
+- Contrato de alcance exacto contra el commit de integración aprobado; pruebas históricas conservadas y auditoría de portada adaptada a la nueva composición.
+- Corrección de carga del logotipo del pie en las 33 páginas y contraste de selector de idioma, ayuda de contacto y fichas locales; sin modificar fotografías, geometría ni contenido.
+- Auditoría 96/96 sin fallos de navegación y 10 controles de teclado: corrección de los contrastes residuales documentados por axe en IRI, Método, Online y fichas locales en inglés; comprobación remota pendiente.
+- Certificación Chromium previa: 96/96 comprobaciones, 10 controles de teclado, cero fallos y cero incidencias axe. Revisión final de inglés: tres rótulos de modalidad y tres nombres accesibles traducidos, sin cambios de diseño.
+- Candidata pendiente de CI y certificación de publicación; sin cambio de solicitud de despliegue.
+
+## 6.43.37 — Norte y Huella óptica (candidata)
+
+- Sustitución de firma en 33 documentos HTML; variantes de contraste, iconos y manifest coordinados.
+- Consolidación de estilos de marca en una única definición versionada; sin cambios de navegación ni oferta.
+- Consolidación editorial: crema y piedra del sistema maestro, cabecera sin efectos superpuestos, fondo profundo en el pie, CTA verde sólido y tipografía/composición editorial ajustada; sin fuentes remotas ni cambios de fotografía.
+- Portada editorial bilingüe de apertura panorámica; capítulos de método y modalidades con jerarquía asimétrica en escritorio. Se conservan contenido, CTA, fotografías y orden móvil; se actualiza la selección responsive del recurso hero.
+- Método: numeración editorial de etapas, superficies sin gradientes innecesarios, información de cobertura visible en móvil y eliminación del desplazamiento lateral de las filas al pasar el cursor. Pruebas de composición y capturas bilingües en seis anchuras.
+- Validación de geometría, identidad y referencias en CI. Publicación sujeta a certificación y aprobación final.
+
 ## 6.43.36 — Identidad visual IBERFIT 2027
 
 - Isotipo plano aprobado en todas las cabeceras, pies e informes ilustrativos que referencian el activo; favicon, Apple Touch y manifest actualizados con rutas versionadas.

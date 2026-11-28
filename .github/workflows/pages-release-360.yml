@@ -21,6 +21,8 @@ jobs:
           persist-credentials: false
       - name: Isolated release-controller tests
         run: python3 .github/scripts/test_pages_release_360.py
+      - name: Validate Norte identity contract
+        run: python3 .github/scripts/qa_identity_norte.py
       - name: Validate release request
         if: github.event_name == 'push'
         run: |
@@ -48,8 +50,13 @@ jobs:
           python3 -m http.server 4173 --bind 127.0.0.1 --directory candidate/v628 > "$RUNNER_TEMP/http.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep .5; done
-          QA_OUT="$RUNNER_TEMP/audit-report" node "$RUNNER_TEMP/audit/audit.mjs"
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ >/dev/null 2>&1 && break; sleep .5; done
+          if ! curl -fsS --max-time 5 http://127.0.0.1:4173/VERSION; then
+            cat "$RUNNER_TEMP/http.log"
+            exit 1
+          fi
+          node --check "$RUNNER_TEMP/audit/audit.mjs"
+          QA_OUT="$RUNNER_TEMP/audit-report" timeout --signal=TERM --kill-after=10s 12m node "$RUNNER_TEMP/audit/audit.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
