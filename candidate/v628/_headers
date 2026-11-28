@@ -193,3 +193,28 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: text/css; charset=utf-8
+
+/assets/norte-international.v1.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: text/css; charset=utf-8
+
+/assets/norte-international.v1.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: text/javascript; charset=utf-8
+
+/assets/norte-institutional-shell.v1.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: text/css; charset=utf-8
+
+/assets/norte-institutional-finish.v1.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: text/css; charset=utf-8
+
+/assets/analytics.v64323.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: text/javascript; charset=utf-8

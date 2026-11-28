@@ -1,0 +1,827 @@
+.norte-international{--deep:#0B1310;--green:#1F3D2B;--gold:#B8973A;--lightgold:#E0C889;--cream:#F5F5F0;--stone:#E8E5DA;--ink:#17271e;--muted:#526158;--line:#c5c9bc;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.norte-international *{box-sizing:border-box}
+.norte-international{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.norte-international a{color:inherit;text-underline-offset:4px}
+.norte-international a:focus-visible,.norte-international summary:focus-visible,.norte-international input:focus-visible+label,.norte-international button:focus-visible{outline:2px solid #1f3d2b;outline-offset:3px;box-shadow:0 0 0 2px #f5f5f0}
+.norte-international img{display:block;width:100%;height:auto;max-width:100%}
+.norte-international figure,.norte-international blockquote{margin:0}
+.norte-international h1,.norte-international h2,.norte-international h3,.norte-international h4{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.06;margin:0 0 .5em;text-wrap:balance}
+.norte-international h2{font-size:clamp(2.2rem,4.2vw,4rem)}
+.norte-international h3{font-size:clamp(1.5rem,2.5vw,2.5rem)}
+.norte-international p{margin:0 0 1em}
+.norte-international small{font-size:.78rem}
+.norte-international .container{width:min(1320px,calc(100% - 96px));margin:auto;min-width:0}
+.norte-international .section{padding:clamp(56px,6.2vw,94px) 0}
+.norte-international .kicker,.norte-international .eyebrow,.norte-international .chapter-label{display:block;color:#705819;font-size:.72rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;margin:0 0 1rem}
+.norte-international .lead{font-size:clamp(1rem,1.35vw,1.17rem);line-height:1.65;color:var(--muted);max-width:50ch}
+.norte-international .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px;border:1px solid var(--gold);text-decoration:none;font-size:.88rem;font-weight:700;line-height:1.35;text-align:center;transition:background .2s,color .2s}
+.norte-international .btn-primary{background:var(--green);color:var(--cream)}
+.norte-international .btn-primary:hover{background:var(--deep)}
+.norte-international .btn-secondary{background:transparent;color:inherit}
+.norte-international .text-link,.norte-international .review-source-link{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--gold);text-decoration:none;font-weight:650;font-size:.9rem;line-height:1.45}
+.norte-international .text-link:after{content:" ↗";margin-left:.6em;color:#806216}
+.norte-international .hero{background:var(--deep);color:var(--cream);overflow:hidden}
+.norte-international .editorial-hero{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:0}
+.norte-international .cover-heading{position:relative;z-index:2;padding:65px 24px 42px 0;max-width:560px}
+.norte-international .cover-heading .eyebrow{color:var(--lightgold)}
+.norte-international .cover-heading h1{font-size:clamp(3.2rem,5.3vw,5.7rem);line-height:.99;letter-spacing:-.055em;margin:0 0 25px;text-wrap:initial}
+.norte-international .headline-main,.norte-international .headline-accent{display:block}
+.norte-international .headline-accent{color:var(--lightgold);font-weight:400}
+.norte-international .cover-heading .lead{color:#e4eae0;max-width:42ch}
+.norte-international .hero-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.norte-international .hero .btn-primary,.norte-international .cta-panel .btn-primary{background:var(--lightgold);color:var(--deep);border-color:var(--lightgold)}
+.norte-international .hero .btn-primary:hover,.norte-international .cta-panel .btn-primary:hover{background:#f3dfa4}
+.norte-international .hero .btn-secondary{border-color:#d7be7a;color:var(--cream)}
+.norte-international .hero-preview{display:block;width:100%;font-size:.83rem;color:var(--lightgold);margin-top:4px;padding:8px 0}
+.norte-international .hero-principles{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid #b8973a55;margin-top:20px;padding-top:15px;color:#d8e3d7;font-size:.76rem}
+.norte-international .hero-principles span:before{content:"·";color:var(--lightgold);margin-right:6px;font-weight:bold}
+.norte-international .editorial-hero-media{position:relative;align-self:stretch;margin-right:calc((min(1320px,100vw - 96px) - 100vw)/2);min-height:510px}
+.norte-international .editorial-hero-media picture{position:absolute;inset:0;display:flex;align-items:center;background:#0b1310}
+.norte-international .editorial-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.norte-international .editorial-hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1310 0%,#0b131055 12%,transparent 32%),linear-gradient(0deg,#0b1310aa,transparent 18%);pointer-events:none}
+.norte-international .editorial-hero-media figcaption{position:absolute;z-index:1;right:18px;bottom:14px;color:#fff;background:#0b1310d9;padding:5px 9px;font-size:.69rem}
+.norte-international .cover-context{grid-column:1/-1;display:grid;grid-template-columns:1.15fr .85fr;gap:25px;border-top:1px solid #b8973a55;padding:19px 0 23px}
+.norte-international .cover-context p{margin:0;color:#d4dfd5;font-size:.85rem}
+.norte-international .hero-meta{border-left:1px solid #b8973a55;padding-left:24px}
+.norte-international #sistema{position:relative;overflow:hidden;isolation:isolate;background:var(--green);color:var(--cream);padding:40px 0}
+.norte-international .trajectory-art{position:absolute;width:550px;right:-110px;top:-200px;opacity:.12;z-index:-1}
+.norte-international #sistema .container{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.15fr);gap:36px;align-items:center}
+.norte-international #sistema h2{font-size:clamp(1.9rem,2.7vw,2.9rem)}
+.norte-international #sistema .kicker{color:var(--lightgold)}
+.norte-international #sistema .lead{color:#d8e3d7;font-size:.92rem;margin:0}
+.norte-international .system-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.norte-international .system-stage{border-top:1px solid #b8973a99;padding:16px 8px 0 0;position:relative}
+.norte-international .system-stage>span{display:block;font:italic 2.8rem/1 var(--serif);color:var(--lightgold);margin-bottom:12px}
+.norte-international .system-stage h3{font-size:1.35rem}
+.norte-international .system-stage p{color:#d8e3d7;font-size:.84rem;margin:0;line-height:1.55}
+.norte-international #modalidades{background:#f8f6ef}
+.norte-international .section-intro{max-width:820px;margin:0 0 30px}
+.norte-international #modalidades .section-intro h2{max-width:20ch}
+.norte-international .modality-meta{font-size:.9rem;color:var(--muted);padding:8px 0}
+.norte-international .modality-meta span{display:block;margin-bottom:7px}
+.norte-international .modality-meta b{color:var(--green)}
+.norte-international details summary{cursor:pointer;list-style:none;min-height:44px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:650;font-size:.91rem}
+.norte-international details summary::-webkit-details-marker{display:none}
+.norte-international details summary:after{content:"+";color:#806216;font-size:1.2rem;flex:none}
+.norte-international details[open]>summary:after{content:"−"}
+.norte-international .modality-detail{border-top:1px solid var(--line)}
+.norte-international #iri{background:#eae6d9}
+.norte-international .evidence-split{display:grid;gap:28px}
+.norte-international .evidence-copy h2{max-width:17ch;margin-bottom:.25em}
+.norte-international .evidence-copy .lead{margin:0 0 10px}
+.norte-international .iri-standalone{font-size:.9rem;color:var(--muted);margin:0}
+.norte-international .iri-atlas{min-width:0}
+.norte-international .dossier-stage{display:grid;grid-template-columns:minmax(0,.69fr) minmax(0,1.5fr) minmax(0,1.12fr);gap:0;align-items:stretch;padding:16px 12px 24px 0;position:relative;isolation:isolate}
+.norte-international .dossier-cover{background:linear-gradient(130deg,#284b37,#10291e 70%);color:var(--cream);border:1px solid #687753;border-left:5px solid #ab9352;border-radius:3px 0 0 3px;box-shadow:0 18px 32px #14291e35,inset 5px 0 #0002;transform:rotate(-2deg);transform-origin:right center;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:440px;margin:12px -5px 14px 3px;padding:25px 19px;z-index:-1}
+.norte-international .cover-identity img{width:min(160px,100%)}
+.norte-international .cover-title,.norte-international .cover-bottom{position:relative;z-index:1}
+.norte-international .cover-title>span,.norte-international .cover-bottom>span:first-child{display:block;font-size:.67rem;text-transform:uppercase;letter-spacing:.1em;color:#dec786}
+.norte-international .cover-title strong{display:block;font:clamp(2rem,3.1vw,3rem)/1.02 var(--serif);letter-spacing:-.045em;color:#f0d49a;margin:15px 0}
+.norte-international .cover-title em{font-size:1.65em;font-style:normal}
+.norte-international .cover-title p{font-size:.87rem;color:#e1e5d8;max-width:14ch}
+.norte-international .cover-bottom>span:last-child{display:block;font-size:.79rem;line-height:1.7;margin-top:7px;color:#dce6d7}
+.norte-international .cover-lines{position:absolute;width:100%;height:auto;bottom:0;left:0;opacity:.65}
+.norte-international .atlas-sheet{background:#fffdf7;color:#17231c;min-width:0;position:relative;padding:clamp(15px,1.8vw,24px);border:1px solid #c8c2ad;box-shadow:3px 4px 0 #ddd9c9,6px 8px 0 #bdb8a4,10px 21px 35px #15281b25;display:flex;flex-direction:column;z-index:1}
+.norte-international .interpretation-disclosure{min-width:0;display:flex;flex-direction:column}
+.norte-international .interpretation-disclosure>summary{display:none}
+.norte-international .interpretation-disclosure>.interpretation-sheet{flex:1}
+.norte-international .interpretation-sheet{margin:15px 0 6px 7px;box-shadow:3px 4px 0 #ddd9c9,6px 8px 0 #c5bda8,10px 21px 35px #15281b20}
+.norte-international .atlas-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #c9cebf;padding-bottom:11px}
+.norte-international .atlas-head img{width:min(135px,48%);height:auto}
+.norte-international .atlas-head>div{text-align:right;display:grid;gap:2px}
+.norte-international .atlas-head b,.norte-international .sheet-kicker{font-size:.65rem;letter-spacing:.08em;color:var(--green);font-weight:750}
+.norte-international .atlas-head span:not(.sheet-kicker){font-size:.67rem;color:var(--muted)}
+.norte-international .atlas-title{padding:16px 0 13px}
+.norte-international .atlas-label{font-size:.66rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#705819}
+.norte-international .atlas-title h3{font-size:clamp(1.65rem,2.05vw,2.2rem);margin:5px 0}
+.norte-international .atlas-title p{font-size:.79rem;color:var(--muted);margin:0;line-height:1.45}
+.norte-international .atlas-band{background:var(--green);color:var(--cream);display:grid;grid-template-columns:1.4fr .6fr;gap:9px;padding:12px;border-left:3px solid var(--gold)}
+.norte-international .atlas-band>div+div{border-left:1px solid #b8973a88;padding-left:10px}
+.norte-international .atlas-band>div>span{display:block;color:#e5ca86;font-size:.61rem;font-weight:650;letter-spacing:.06em;margin-bottom:4px}
+.norte-international .atlas-band strong{display:block;font-size:.85rem;line-height:1.35}
+.norte-international .atlas-band strong span{font-weight:400;font-size:.72rem}
+.norte-international .atlas-data,.norte-international .atlas-analysis{padding:16px 0 12px;border-bottom:1px solid #d8dbcf}
+.norte-international .atlas-data-title{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.norte-international .atlas-muted{font-size:.68rem;color:var(--muted)}
+.norte-international .atlas-body{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center}
+.norte-international .atlas-donut{width:100%;height:auto}
+.norte-international .atlas-metrics,.norte-international .atlas-additional{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.norte-international .atlas-metrics>div{border-right:1px solid #d8dbcf;padding-right:4px}
+.norte-international .atlas-metrics>div:last-child{border:0}
+.norte-international .atlas-metrics small{display:block;font-size:.65rem;color:var(--muted);line-height:1.3}
+.norte-international .atlas-metrics strong{display:block;color:var(--green);font:clamp(1.15rem,1.65vw,1.65rem)/1.2 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.norte-international .atlas-metrics i{font:10px var(--sans);font-style:normal}
+.norte-international .atlas-additional{margin-top:10px;padding-top:8px;border-top:1px solid #d8dbcf;color:var(--muted);font-size:.64rem;line-height:1.4}
+.norte-international .atlas-additional b{display:block;color:var(--green);font-size:.79rem}
+.norte-international .measurement-note,.norte-international .atlas-map-note{font-size:.72rem;line-height:1.45;color:var(--muted);margin:10px 0 0}
+.norte-international .atlas-map{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:8px}
+.norte-international .atlas-map>div{display:grid;grid-template-columns:24px 1fr;gap:1px 4px;border-top:1px solid #d2d7c9;padding:8px 0;min-width:0}
+.norte-international .atlas-map>div.atlas-priority{border-top:2px solid #9b7726}
+.norte-international .atlas-map span{grid-row:1/3;font:italic 1.05rem var(--serif);color:#806216}
+.norte-international .atlas-map b{font-size:.75rem;color:var(--green);overflow-wrap:anywhere}
+.norte-international .atlas-map small{font-size:.68rem;color:var(--muted);line-height:1.35}
+.norte-international .atlas-foot{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;font-size:.64rem;color:var(--muted)}
+.norte-international .interpretation-rows>div{display:grid;grid-template-columns:25px 1fr;gap:8px;border-top:1px solid #d8dbcf;padding:11px 0}
+.norte-international .interpretation-rows>div>span{font:italic 1.2rem var(--serif);color:#806216}
+.norte-international .interpretation-rows b{font-size:.85rem;color:var(--green)}
+.norte-international .interpretation-rows p{font-size:.78rem;color:var(--muted);line-height:1.45;margin:3px 0 0}
+.norte-international .atlas-decision{border-top:1px solid #c9cebf;padding:13px 0 0}
+.norte-international .atlas-decision-body{display:grid;gap:11px;margin-top:8px}
+.norte-international .atlas-decision-body>div:first-child{border-left:2px solid var(--gold);padding-left:10px}
+.norte-international .atlas-decision-body small{font-size:.68rem;color:var(--muted)}
+.norte-international .atlas-decision-body strong{display:block;color:var(--green);font:1.35rem/1.15 var(--serif);margin:4px 0}
+.norte-international .atlas-decision-body p{font-size:.78rem;color:var(--muted);line-height:1.45;margin:0}
+.norte-international .atlas-private{display:grid;grid-template-columns:18px 1fr;gap:5px 7px;background:#e8e9dc;padding:12px;color:var(--green)}
+.norte-international .atlas-private b{font-size:.8rem}
+.norte-international .atlas-private span{grid-column:1/-1;font-size:.72rem;color:var(--muted);line-height:1.45}
+.norte-international .atlas-private i{height:3px;background:#c6cbb9;grid-column:1/-1;width:90%}
+.norte-international .atlas-private i:last-child{width:60%}
+.norte-international .iri-atlas>figcaption{border-top:1px solid #b4aa8c;padding:12px 0 0;color:var(--muted);font-size:.82rem}
+.norte-international .iri-atlas>figcaption b{color:var(--green);display:block;margin-bottom:3px}
+.norte-international .iri-detail{border-top:1px solid #b4aa8c;border-bottom:1px solid #b4aa8c}
+.norte-international .iri-value{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:10px 0}
+.norte-international .iri-value dt{font:1.3rem var(--serif);color:var(--green)}
+.norte-international .iri-value dd{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+.norte-international .dossier-index{padding:12px 0}
+.norte-international .dossier-eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#705819;font-weight:700}
+.norte-international .dossier-index ol{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:8px 0;font-size:.86rem}
+.norte-international .dossier-index b{color:#705819;margin-right:4px}
+.norte-international .iri-commercial{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.norte-international .iri-price{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.norte-international .iri-price small{display:block;color:#705819;text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:.7rem}
+.norte-international .iri-price strong{display:block;white-space:nowrap;font:clamp(2.3rem,4vw,3.7rem)/1.2 var(--serif)}
+.norte-international .iri-price strong span{font:.9rem var(--sans)}
+.norte-international .iri-price p{margin:0;color:var(--muted);font-size:.9rem;max-width:36ch;border-left:1px solid #b4aa8c;padding-left:18px}
+.norte-international .iri-choice{font-size:.83rem;color:var(--muted);margin:8px 0 0}
+.norte-international .iri-actions{display:grid;gap:2px;justify-items:start}
+.norte-international .iri-actions .btn{min-width:250px}
+.norte-international #practica{background:var(--deep);color:var(--cream)}
+.norte-international .chapter-label{color:var(--lightgold)}
+.norte-international .authenticity-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px 55px}
+.norte-international .authenticity-copy h2{max-width:19ch}
+.norte-international .authenticity-copy p{color:var(--muted)}
+.norte-international .authenticity-signoff{margin-top:15px;font-size:.92rem}
+.norte-international .authenticity-signoff strong{color:var(--green)}
+.norte-international .authenticity-line{border-top:1px solid #b4aa8c;padding:16px 0}
+.norte-international .authenticity-line strong{font:1.7rem var(--serif);color:var(--green)}
+.norte-international .authenticity-line p{font-size:.93rem;color:var(--muted);margin:3px 0}
+.norte-international .philosophy-photo{grid-column:1/-1}
+.norte-international .philosophy-photo img{aspect-ratio:3.2;object-fit:cover;object-position:center 52%}
+.norte-international .philosophy-photo figcaption{font-size:.74rem;color:var(--muted);padding-top:5px}
+.norte-international .review-proof{background:var(--stone)}
+.norte-international .review-showcase{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px 50px}
+.norte-international .review-intro h2{font-size:clamp(2.1rem,3.6vw,3.6rem)}
+.norte-international .review-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.norte-international .client-review{border-top:1px solid var(--gold);padding-top:12px}
+.norte-international .client-review-top{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:#705819}
+.norte-international .client-review blockquote{font:1.35rem/1.3 var(--serif);margin:16px 0}
+.norte-international .client-review footer{display:flex;gap:9px;align-items:center;font-size:.78rem}
+.norte-international .client-review footer div{display:grid}
+.norte-international .client-review footer div span{color:var(--muted);font-size:.72rem}
+.norte-international .review-avatar{border:1px solid #9fa69a;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:.7rem;flex:none}
+.norte-international .review-source-row{grid-column:2;display:flex;gap:12px;justify-content:space-between;align-items:start;border-top:1px solid var(--line);padding-top:12px;font-size:.8rem;color:var(--muted)}
+.norte-international .review-source-row p{margin:0}
+.norte-international .review-verified-badge{font-size:.72rem;white-space:normal;color:var(--green)}
+.norte-international .answer-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px 45px}
+.norte-international .answer-item{border-top:1px solid var(--line)}
+.norte-international .answer-item p{font-size:.93rem;color:var(--muted);padding:0 0 12px}
+.norte-international .answer-source-note{grid-column:2;font-size:.82rem;color:var(--muted);margin:0}
+.norte-international .cta-panel{background:var(--green);color:var(--cream);border-top:1px solid #b8973a66}
+.norte-international .cta-panel-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px}
+.norte-international .cta-panel .kicker{color:var(--lightgold)}
+.norte-international .cta-panel h2{max-width:21ch}
+.norte-international .cta-panel p{color:#d8e3d7;max-width:60ch;margin:0}
+@media (max-width:1100px){.norte-international .container{width:calc(100% - 64px)}
+.norte-international .mobile-links{position:absolute;right:32px;top:100%;background:var(--deep);color:var(--cream);border:1px solid #b8973a88;min-width:210px;padding:8px 14px;display:grid;box-shadow:0 10px 25px #0004}
+.norte-international .mobile-links a{min-height:44px;display:flex;align-items:center;text-decoration:none;border-bottom:1px solid #ffffff20}
+.norte-international .editorial-hero-media{margin-right:-32px}
+.norte-international .dossier-stage{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr) minmax(0,1.12fr)}
+.norte-international .atlas-body{grid-template-columns:68px minmax(0,1fr);gap:8px}
+.norte-international .atlas-metrics strong{font-size:1.15rem}
+.norte-international .atlas-sheet{padding:15px}
+.norte-international .dossier-cover{padding:20px 12px}
+.norte-international .cover-title strong{font-size:2rem}
+.norte-international .iri-commercial{gap:20px}
+.norte-international .iri-price{gap:15px}}
+@media (max-width:900px){.norte-international .editorial-hero{grid-template-columns:1fr 1fr}
+.norte-international .cover-heading{padding:42px 14px 35px 0}
+.norte-international .cover-heading h1{font-size:clamp(2.8rem,6vw,4.6rem)}
+.norte-international .editorial-hero-media{min-height:470px}
+.norte-international .hero-principles{gap:7px}
+.norte-international .hero-actions{align-items:stretch}
+.norte-international .hero-actions .btn{width:100%}
+.norte-international #sistema .container{grid-template-columns:1fr;gap:22px}
+.norte-international .system-rail{gap:10px}
+.norte-international .dossier-stage{grid-template-columns:1fr 1fr;gap:12px;padding:0 7px 20px 0}
+.norte-international .dossier-cover{grid-column:1/-1;min-height:150px;transform:none;margin:0;display:grid;grid-template-columns:.8fr 1.4fr .8fr;align-items:center;gap:15px;padding:18px 22px;border-radius:3px;z-index:0}
+.norte-international .cover-title strong{font-size:2.1rem;margin:4px 0}
+.norte-international .cover-title strong br{display:none}
+.norte-international .cover-title em{font-size:1em}
+.norte-international .cover-title p{margin:4px 0;max-width:none}
+.norte-international .cover-bottom>span:last-child{font-size:.75rem}
+.norte-international .cover-lines{width:180px;left:auto;right:0}
+.norte-international .interpretation-sheet{margin:0}
+.norte-international .iri-commercial{grid-template-columns:1fr}
+.norte-international .iri-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.norte-international .authenticity-grid{gap:24px}
+.norte-international .review-showcase{grid-template-columns:1fr;gap:20px}
+.norte-international .review-source-row{grid-column:1}
+.norte-international .answer-shell{gap:20px}}
+@media (max-width:650px){.norte-international .container{width:calc(100% - 36px)}
+.norte-international .section{padding:54px 0}
+.norte-international .mobile-links{right:18px}
+.norte-international .editorial-hero{grid-template-columns:1fr}
+.norte-international .cover-heading{padding:35px 0 24px;max-width:none}
+.norte-international .cover-heading h1{font-size:clamp(2.75rem,10.3vw,4.15rem);margin-bottom:18px}
+.norte-international .cover-heading .lead{font-size:1rem}
+.norte-international .hero-actions .btn{width:auto;flex:1 1 100%}
+.norte-international .hero-principles{margin-top:12px;padding-top:10px}
+.norte-international .editorial-hero-media{margin:0 -18px;min-height:0;aspect-ratio:4/3}
+.norte-international .editorial-hero-media picture{position:static;display:block;height:100%}
+.norte-international .editorial-hero-media img{height:100%;object-fit:contain;object-position:center}
+.norte-international .editorial-hero-media:after{background:linear-gradient(0deg,#0b131077,transparent 20%)}
+.norte-international .editorial-hero-media figcaption{bottom:8px;right:9px}
+.norte-international .cover-context{grid-template-columns:1fr;gap:10px;padding:16px 0}
+.norte-international .hero-meta{border-left:0;padding-left:0;border-top:1px solid #b8973a55;padding-top:10px}
+.norte-international .system-rail{grid-template-columns:1fr 1fr;gap:20px 14px}
+.norte-international .system-stage>span{font-size:2.1rem}
+.norte-international .system-stage h3{font-size:1.3rem}
+.norte-international #sistema{padding:34px 0}
+.norte-international .dossier-stage{grid-template-columns:1fr;gap:15px;padding:0 5px 18px 0}
+.norte-international .dossier-cover{grid-column:auto;grid-template-columns:1fr 1.2fr;min-height:150px;padding:16px;gap:12px}
+.norte-international .cover-bottom{display:none}
+.norte-international .cover-title strong{font-size:2rem}
+.norte-international .cover-title strong br{display:block}
+.norte-international .cover-title>span{font-size:.6rem}
+.norte-international .cover-title p{font-size:.74rem}
+.norte-international .cover-identity img{width:120px}
+.norte-international .cover-lines{width:135px;opacity:.45}
+.norte-international .interpretation-disclosure{border-top:1px solid #b4aa8c;border-bottom:1px solid #b4aa8c;padding:3px 0}
+.norte-international .interpretation-disclosure>summary{display:flex;min-height:48px;padding:5px 2px}
+.norte-international .interpretation-disclosure>.interpretation-sheet{margin:9px 0 8px}
+.norte-international .atlas-sheet{padding:16px}
+.norte-international .atlas-title h3{font-size:1.8rem}
+.norte-international .atlas-metrics strong{font-size:1.25rem}
+.norte-international .atlas-body{grid-template-columns:75px minmax(0,1fr);gap:8px}
+.norte-international .iri-value{grid-template-columns:1fr;gap:12px}
+.norte-international .iri-price{grid-template-columns:1fr;gap:8px}
+.norte-international .iri-price p{border-left:0;padding:0}
+.norte-international .iri-actions{display:grid;justify-items:stretch}
+.norte-international .iri-actions .btn{min-width:0}
+.norte-international .iri-actions .text-link{justify-self:start}
+.norte-international .authenticity-grid,.norte-international .review-showcase,.norte-international .answer-shell,.norte-international .cta-panel-inner{grid-template-columns:1fr;gap:22px}
+.norte-international .authenticity-grid .philosophy-photo img{aspect-ratio:1.65}
+.norte-international .review-cards{grid-template-columns:1fr;gap:20px}
+.norte-international .review-source-row{flex-direction:column}
+.norte-international .answer-source-note{grid-column:1}
+.norte-international .cta-panel-inner .btn{justify-self:start}}
+@media (max-width:360px){.norte-international .container{width:calc(100% - 28px)}
+.norte-international .editorial-hero-media{margin-inline:-14px}
+.norte-international .atlas-body{grid-template-columns:1fr}
+.norte-international .atlas-donut-wrap{width:83px;margin:auto}
+.norte-international .atlas-sheet{padding:12px}
+.norte-international .atlas-title h3{font-size:1.55rem}
+.norte-international .dossier-cover{padding:12px}
+.norte-international .cover-title strong{font-size:1.7rem}
+.norte-international .cover-title>span{letter-spacing:.03em}
+.norte-international .atlas-band strong{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.norte-international *,.norte-international *::before,.norte-international *::after{transition:none!important;animation:none!important}}
+.norte-international #modalidades .section-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:0 clamp(24px,6vw,90px);align-items:end;margin-bottom:34px;max-width:none}
+.norte-international #modalidades .section-intro .kicker{grid-column:1/-1}
+.norte-international #modalidades h2{margin:0;max-width:24ch}
+.norte-international .format-intro{color:var(--muted);max-width:34ch;margin:0 0 5px;font-size:1rem;line-height:1.6}
+.norte-international .modality-list{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);grid-template-areas:"presencial hibrida" "presencial online";gap:14px 26px;align-items:stretch}
+.norte-international .modality-row{min-width:0}
+.norte-international .format-presencial{grid-area:presencial;background:#e8e5da;display:flex;flex-direction:column}
+.norte-international .format-hibrida{grid-area:hibrida;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-top:1px solid #acb5a4;padding-top:14px;gap:20px}
+.norte-international .format-online{grid-area:online;background:#1f3d2b;color:var(--cream);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;padding:14px}
+.norte-international .modality-image{position:relative;overflow:hidden;min-width:0;margin:0}
+.norte-international .modality-image img{width:100%;height:100%;object-fit:cover;object-position:center;min-height:0}
+.norte-international .format-presencial .modality-image{aspect-ratio:1.64}
+.norte-international .format-presencial .modality-story{padding:25px 30px 24px;flex:1}
+.norte-international .format-hibrida .modality-image,.norte-international .format-online .modality-image{min-height:210px}
+.norte-international .format-hibrida .modality-image img{object-position:54% center}
+.norte-international .format-online .modality-image img{object-position:57% center}
+.norte-international .modality-image figcaption{position:absolute;bottom:0;left:0;background:#0b1310e8;color:white;font-size:.68rem;padding:5px 8px}
+.norte-international .modality-story{min-width:0;padding:9px 0;display:flex;flex-direction:column;align-items:flex-start}
+.norte-international .modality-number{font:italic 1.15rem var(--serif);color:#806216}
+.norte-international .modality-story>div>span{display:block;color:#705819;font-size:.67rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.norte-international .modality-story h3{font-size:clamp(2rem,3.3vw,3.4rem);margin:.1em 0 .15em;letter-spacing:-.045em}
+.norte-international .format-presencial h3{font-size:clamp(2.7rem,3.8vw,3.9rem)}
+.norte-international .format-promise{font-size:.8rem;line-height:1.45;letter-spacing:.025em;font-weight:700;margin:0 0 9px;color:#5d674f}
+.norte-international .modality-story>p{font-size:.94rem;line-height:1.5;margin:0 0 10px}
+.norte-international .modality-detail{width:100%;margin-top:auto}
+.norte-international .modality-story .text-link{min-height:44px;margin-top:4px}
+.norte-international .format-online .modality-number,.norte-international .format-online .modality-story>div>span,.norte-international .format-online .format-promise,.norte-international .format-online .text-link:after,.norte-international .format-online summary:after{color:var(--lightgold)}
+.norte-international .format-online .modality-detail{border-color:#7b907e}
+.norte-international .format-online .modality-meta,.norte-international .format-online .modality-meta b{color:#e5ecdf}
+.norte-international .format-online .modality-story{padding-right:8px}
+.norte-international .modality-detail summary{font-size:.81rem;gap:6px}
+.norte-international .modality-meta{overflow-wrap:anywhere}
+.norte-international .decision-heading{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin:32px 0 10px;border-top:1px solid var(--line);padding-top:18px}
+.norte-international .decision-heading .kicker,.norte-international .decision-heading p{margin:0}
+.norte-international .decision-heading p{font-family:var(--serif);font-size:1.35rem}
+.norte-international .intent-router{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.norte-international .intent-route{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-decoration:none;padding:20px 24px;background:#eeece3;border-left:3px solid var(--gold);transition:background .15s}
+.norte-international .intent-route:last-child{background:#e2e9df;border-left-color:var(--green)}
+.norte-international .intent-route:hover{background:#e4dec8}
+.norte-international .intent-route:last-child:hover{background:#d2dfd1}
+.norte-international .intent-route>span{color:#705819;text-transform:uppercase;letter-spacing:.1em;font-size:.67rem;font-weight:750}
+.norte-international .intent-route:last-child>span{color:var(--green)}
+.norte-international .intent-route strong{font:1.65rem/1.1 var(--serif);margin:5px 0 7px}
+.norte-international .intent-route small{font-size:.86rem;color:var(--muted);line-height:1.5}
+.norte-international .route-action{font-size:.83rem;margin-top:13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #8b753c;padding-bottom:3px}
+.norte-international .route-action span{color:#705819}
+.norte-international .iri-intro{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4.3vw,65px);align-items:start}
+.norte-international .iri-area-summary{background:#f6f3e9;padding:20px 24px;border-top:3px solid var(--gold)}
+.norte-international .iri-area-summary .kicker{margin:0 0 9px}
+.norte-international .iri-area-summary ol{list-style:none;padding:0;margin:0;counter-reset:area;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.norte-international .iri-area-summary li{counter-increment:area;display:flex;gap:10px;border-top:1px solid #ccc7b6;padding:9px 0;align-items:flex-start;min-width:0}
+.norte-international .iri-area-summary li:before{content:"0" counter(area);font:italic 1.2rem var(--serif);color:#806216;min-width:24px}
+.norte-international .iri-area-summary li div{min-width:0}
+.norte-international .iri-area-summary li strong{display:block;font-size:.88rem;font-weight:700;line-height:1.35}
+.norte-international .iri-area-summary li span{display:block;color:#526158;font-size:.76rem;line-height:1.4;margin-top:3px}
+.norte-international .iri-area-summary li:last-child{grid-column:1/-1}
+.norte-international .iri-area-summary li:last-child div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.norte-international .iri-area-summary li:last-child span{margin:0}
+.norte-international .evidence-process-section{background:var(--deep);color:var(--cream)}
+.norte-international .evidence-process{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:26px 54px;align-items:center}
+.norte-international .evidence-process-copy h2{max-width:17ch;margin-bottom:16px}
+.norte-international .evidence-process-copy .kicker,.norte-international .technology-roadmap .kicker{color:var(--lightgold)}
+.norte-international .evidence-process-copy .lead{color:#d4dfd5;margin:0;max-width:45ch}
+.norte-international .evidence-process-media{min-width:0}
+.norte-international .practice-photo-inner{aspect-ratio:1.65;overflow:hidden}
+.norte-international .practice-photo img{height:100%;object-fit:cover;object-position:center 52%}
+.norte-international .practice-photo figcaption{font-size:.73rem;color:#c3d0c3;margin-top:8px}
+.norte-international .technology-roadmap{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px 48px;align-items:start;border-top:1px solid #667565;padding-top:24px}
+.norte-international .technology-roadmap h3{font-size:clamp(1.65rem,2.4vw,2.4rem);margin:0 0 8px}
+.norte-international .technology-roadmap p{font-size:.87rem;color:#cbd7c9;margin:0}
+.norte-international .technology-roadmap ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.norte-international .technology-roadmap li{display:flex;gap:11px;border-top:1px solid #667565;padding:10px 0 0}
+.norte-international .technology-roadmap li>b{font:italic 1.2rem var(--serif);color:var(--lightgold)}
+.norte-international .technology-roadmap li strong,.norte-international .technology-roadmap li span{display:block}
+.norte-international .technology-roadmap li strong{font-size:.95rem}
+.norte-international .technology-roadmap li span{font-size:.8rem;color:#cbd7c9;line-height:1.4}
+.norte-international .technology-roadmap .technology-status{grid-column:1/-1;border-left:2px solid var(--gold);padding-left:12px;font-size:.78rem;color:#d6decf}
+@media (max-width:1050px){.norte-international .modality-list{grid-template-columns:1fr 1fr;gap:16px}
+.norte-international .format-presencial .modality-story{padding:20px}
+.norte-international .format-hibrida,.norte-international .format-online{grid-template-columns:1fr;gap:8px}
+.norte-international .format-hibrida .modality-image,.norte-international .format-online .modality-image{aspect-ratio:2.3;min-height:0}
+.norte-international .format-hibrida .modality-story,.norte-international .format-online .modality-story{padding:8px 0}
+.norte-international .format-presencial .modality-image{aspect-ratio:auto;flex:1;min-height:240px}
+.norte-international .format-presencial .modality-story{flex:none}
+.norte-international .format-hibrida .modality-story h3,.norte-international .format-online .modality-story h3{font-size:2.35rem}
+.norte-international .iri-area-summary{padding:17px}
+.norte-international .iri-area-summary ol{grid-template-columns:1fr}
+.norte-international .iri-area-summary li:last-child div{display:block}
+.norte-international .evidence-process{gap:22px 30px}}
+@media (max-width:700px){.norte-international #modalidades .section-intro{display:block;margin-bottom:22px}
+.norte-international #modalidades h2{margin-bottom:12px}
+.norte-international .format-intro{max-width:45ch}
+.norte-international .modality-list{grid-template-columns:1fr;grid-template-areas:"presencial" "hibrida" "online";gap:24px}
+.norte-international .format-presencial .modality-image{aspect-ratio:1.6;min-height:0;flex:none}
+.norte-international .format-presencial .modality-story{padding:19px}
+.norte-international .format-presencial h3{font-size:3rem}
+.norte-international .format-hibrida{grid-template-columns:1fr;padding-top:13px}
+.norte-international .format-hibrida .modality-image{aspect-ratio:1.75}
+.norte-international .format-online{grid-template-columns:1fr;padding:12px}
+.norte-international .format-online .modality-image{aspect-ratio:1.95}
+.norte-international .format-online .modality-story{padding:8px 6px}
+.norte-international .decision-heading{display:block;margin-top:27px}
+.norte-international .decision-heading .kicker{margin-bottom:5px}
+.norte-international .intent-router{grid-template-columns:1fr;gap:9px}
+.norte-international .intent-route{padding:16px 17px}
+.norte-international .intent-route strong{font-size:1.5rem}
+.norte-international .iri-intro{grid-template-columns:1fr;gap:18px}
+.norte-international .iri-area-summary ol{grid-template-columns:1fr 1fr;gap:0 10px}
+.norte-international .iri-area-summary li{gap:7px}
+.norte-international .iri-area-summary li:before{font-size:1rem;min-width:18px}
+.norte-international .iri-area-summary li span{font-size:.73rem}
+.norte-international .iri-area-summary li:last-child div{display:flex;gap:4px 10px}
+.norte-international .evidence-process{grid-template-columns:1fr;gap:20px}
+.norte-international .technology-roadmap{grid-template-columns:1fr;gap:15px}
+.norte-international .technology-roadmap ol{gap:12px}
+.norte-international .technology-roadmap li{gap:8px}
+.norte-international .technology-roadmap li span{font-size:.78rem}}
+@media (max-width:360px){.norte-international .iri-area-summary ol,.norte-international .technology-roadmap ol{grid-template-columns:1fr}
+.norte-international .iri-area-summary li:last-child div{display:block}}
+.norte-international .modality-fit{border-left:2px solid #8f793c;padding-left:11px;color:var(--muted);font-size:.85rem!important;line-height:1.5!important}
+.norte-international .modality-fit b{display:block;color:var(--green);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.norte-international .format-online .modality-fit{color:#e5ecdf;border-color:var(--lightgold)}
+.norte-international .format-online .modality-fit b{color:var(--lightgold)}
+.norte-international .format-presencial .modality-story>p:not(.modality-fit){max-width:42ch}
+.norte-international .modality-story .modality-detail{margin-top:auto;width:100%}
+.norte-international .system-stage:not(:last-child):after{content:"→";position:absolute;right:5px;top:15px;color:var(--lightgold);font-size:1rem}
+.norte-international .system-stage h3{line-height:1.17}
+.norte-international .hero-preview{text-decoration-thickness:1px;text-underline-offset:5px}
+.norte-international .hero-principles{font-size:.83rem}
+@media (max-width:650px){.norte-international .system-stage:not(:last-child):after{display:none}
+.norte-international .system-stage{padding-top:12px}
+.norte-international .modality-fit{font-size:.86rem!important}}
+.norte-international #iri .iri-commercial{background:#f5f3e9;border-top:1px solid #9b884d;border-bottom:1px solid #b4aa8c;padding:21px 24px;margin:24px 0 34px;gap:20px}
+.norte-international .iri-commercial .iri-price strong{color:var(--green)}
+.norte-international .iri-commercial .iri-choice{margin-bottom:0}
+.norte-international .sample-toolbar{display:flex;align-items:end;justify-content:space-between;gap:20px;border-top:1px solid #b4aa8c;padding:18px 0 10px}
+.norte-international .sample-toolbar .kicker{margin:0 0 6px}
+.norte-international .sample-toolbar h3{font-size:clamp(1.65rem,2.6vw,2.7rem);margin:0 0 5px}
+.norte-international .sample-toolbar p{font-size:.9rem;margin:0;color:var(--muted)}
+.norte-international .sample-read{font:700 .85rem/1.4 var(--sans);color:var(--green);background:transparent;border:1px solid #826b2d;min-height:44px;padding:10px 14px;cursor:pointer;flex:none}
+.norte-international .sample-read:hover{background:#ded9c7}
+.norte-international .sample-read:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.norte-international .sample-read[hidden]{display:none}
+.norte-international .dossier-stage.reading{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:1200px;margin:auto}
+.norte-international .dossier-stage.reading .dossier-cover{grid-column:1/-1;min-height:170px;transform:none;margin:0;display:grid;grid-template-columns:.75fr 1.35fr .75fr;align-items:center;gap:24px;padding:20px 28px;border-radius:3px;z-index:0}
+.norte-international .dossier-stage.reading .atlas-sheet{padding:clamp(18px,2.3vw,32px);margin:0}
+.norte-international .dossier-stage.reading .atlas-title p,.norte-international .dossier-stage.reading .measurement-note,.norte-international .dossier-stage.reading .atlas-map-note,.norte-international .dossier-stage.reading .atlas-decision-body p,.norte-international .dossier-stage.reading .atlas-private span,.norte-international .dossier-stage.reading .atlas-map small,.norte-international .dossier-stage.reading .interpretation-rows p{font-size:.91rem}
+.norte-international .dossier-stage.reading .atlas-map b,.norte-international .dossier-stage.reading .atlas-band strong{font-size:.98rem}
+.norte-international .dossier-stage.reading .atlas-metrics small,.norte-international .dossier-stage.reading .atlas-additional,.norte-international .dossier-stage.reading .atlas-label{font-size:.8rem}
+.norte-international .dossier-stage.reading .atlas-body{grid-template-columns:100px minmax(0,1fr)}
+.norte-international .dossier-stage.reading .atlas-metrics strong{font-size:1.5rem}
+@media (max-width:850px){.norte-international .sample-read{display:none}
+.norte-international .dossier-stage.reading{grid-template-columns:1fr}
+.norte-international .dossier-stage.reading .dossier-cover{grid-template-columns:1fr 1.2fr}
+.norte-international .dossier-stage.reading .atlas-body{grid-template-columns:80px minmax(0,1fr)}}
+@media (max-width:650px){.norte-international #iri .iri-commercial{padding:18px 16px;margin:18px 0 24px}
+.norte-international .sample-toolbar{display:block}
+.norte-international .sample-toolbar p{font-size:.86rem}
+.norte-international .atlas-map small,.norte-international .measurement-note,.norte-international .atlas-map-note,.norte-international .atlas-decision-body p,.norte-international .atlas-private span{font-size:.8rem}
+.norte-international .atlas-metrics small,.norte-international .atlas-label{font-size:.72rem}
+.norte-international .atlas-sheet{box-shadow:2px 3px 0 #ddd9c9,4px 6px 0 #bdb8a4,7px 14px 22px #15281b1c}}
+.norte-international .review-cards{align-items:stretch}
+.norte-international .client-review{display:flex;flex-direction:column;border-top:2px solid #9b884d;padding:18px 0 0}
+.norte-international .client-review blockquote{font-size:clamp(1.4rem,2.1vw,2rem);letter-spacing:-.025em;line-height:1.24;margin:18px 0 24px}
+.norte-international .client-review footer{margin-top:auto;padding-bottom:7px}
+.norte-international .review-source-row .review-verified-badge{white-space:nowrap}
+.norte-international .answer-detail summary{padding:10px 0;min-height:52px}
+.norte-international .answer-detail p{max-width:64ch;line-height:1.65}
+.norte-international .cta-panel-inner .btn{min-height:56px;max-width:100%}
+.norte-international .hero a:focus-visible,.norte-international #sistema a:focus-visible,.norte-international #practica a:focus-visible,.norte-international .format-online a:focus-visible,.norte-international .format-online summary:focus-visible,.norte-international .cta-panel a:focus-visible{outline-color:#e0c889;box-shadow:0 0 0 2px #0b1310}
+.norte-international .intent-route:focus-visible{outline-offset:-4px}
+@media (max-width:650px){.norte-international .review-cards{gap:26px}
+.norte-international .client-review blockquote{font-size:1.55rem}
+.norte-international .cta-panel-inner .btn{width:100%}
+.norte-international .review-source-row .review-verified-badge{white-space:normal}}
+.norte-international .decision-heading .kicker{color:#624d17}
+.norte-international .intent-route>span,.norte-international .intent-route .route-action{color:#624d17}
+.norte-international .intent-route:focus-visible{outline:2px solid #1f3d2b;outline-offset:3px}
+.norte-international .dossier-disclosure>summary{display:none}
+.norte-international .dossier-disclosure:not([open])>summary{display:block}
+.norte-international .dossier-disclosure[open]>.dossier-stage{display:grid}
+.norte-international .dossier-disclosure:not([open])>.dossier-stage{display:none}
+.norte-international .dossier-cover .cover-lines{opacity:.075;pointer-events:none;max-width:100%;width:100%;height:auto;left:auto;right:0;bottom:0}
+.norte-international .iri-return{text-align:right;margin:0 0 14px;font-size:.85rem}
+.norte-international .iri-return a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:850px){.norte-international .dossier-disclosure>summary,.norte-international .dossier-disclosure[open]>summary{display:list-item;cursor:pointer;padding:14px 12px;min-height:48px;border:1px solid #b4aa8c;background:#f6f3e9;color:#1f3d2b;font-weight:700;margin:0 0 12px}
+.norte-international .dossier-disclosure>summary:focus-visible{outline:2px solid #1f3d2b;outline-offset:3px}
+.norte-international .iri-return{text-align:left}}
+@media (prefers-reduced-motion:reduce){.norte-international *,.norte-international *::before,.norte-international *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.norte-international{--reading-gold:#705819;--paper:#f8f6ee;--soft-edge:14px}
+.norte-international .kicker,.norte-international .eyebrow{font-size:.76rem;letter-spacing:.13em}
+.norte-international .hero .eyebrow,.norte-international #sistema .kicker,.norte-international #practica .kicker,.norte-international .cta-panel .kicker{color:var(--lightgold)}
+.norte-international .btn{border-radius:3px}
+.norte-international .cover-heading h1{letter-spacing:-.052em;line-height:1.015}
+.norte-international .cover-heading .lead{max-width:40ch}
+.norte-international .editorial-hero-media:after{background:linear-gradient(90deg,#0b1310 0%,#0b131075 9%,transparent 24%),linear-gradient(0deg,#0b131088,transparent 16%)}
+.norte-international .hero-principles{gap:8px 14px}
+.norte-international #sistema{padding:clamp(40px,4.1vw,60px) 0}
+.norte-international #sistema .trajectory-art{width:clamp(210px,28vw,420px);top:auto;bottom:-43%;right:-3%;opacity:.048}
+.norte-international #sistema .container{position:relative;gap:clamp(22px,3vw,46px)}
+.norte-international .system-stage{border-top:1px solid #b8973a88;padding-top:17px}
+.norte-international .system-stage>span{font-size:clamp(1.7rem,2.7vw,2.6rem);line-height:1;color:var(--lightgold);display:block;margin-bottom:13px}
+.norte-international .system-stage h3{font-size:clamp(1.18rem,1.6vw,1.48rem);letter-spacing:-.024em;margin-bottom:8px}
+.norte-international .system-stage p{font-size:.88rem;line-height:1.53;max-width:28ch}
+.norte-international .system-stage:not(:last-child):after{top:20px;color:#e0c889}
+.norte-international #modalidades .section-intro{margin-bottom:38px}
+.norte-international .format-presencial{background:#e8e5da;border-radius:0 var(--soft-edge) 0 0;overflow:hidden}
+.norte-international .format-presencial .modality-image{aspect-ratio:auto;flex:1;min-height:280px}
+.norte-international .format-presencial .modality-image img{height:100%;object-fit:cover;object-position:center 44%}
+.norte-international .format-presencial .modality-story{flex:none;padding:24px 30px 25px}
+.norte-international .format-presencial .modality-story .modality-detail{margin-top:13px}
+.norte-international .format-hibrida .modality-image{border-radius:0 10px 0 0;overflow:hidden}
+.norte-international .format-online{border-radius:0 0 var(--soft-edge) 0;padding:16px;gap:20px}
+.norte-international .format-online .modality-image{border-radius:0 0 10px 0;overflow:hidden}
+.norte-international .modality-story h3{letter-spacing:-.038em}
+.norte-international .modality-fit{font-size:.91rem!important;line-height:1.48!important}
+.norte-international .modality-detail summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.norte-international .decision-heading{margin-top:35px;align-items:baseline}
+.norte-international .intent-router{gap:18px}
+.norte-international .intent-router .intent-route{position:relative;isolation:isolate;overflow:hidden;border-left:none;padding:24px 28px 22px;min-height:180px}
+.norte-international .intent-router .intent-route:first-child{background:var(--green);color:var(--cream);border-radius:0 22px 0 0}
+.norte-international .intent-router .intent-route:first-child:before{content:"";position:absolute;z-index:-1;right:-22px;bottom:-75px;width:230px;aspect-ratio:1;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ijg3IDUyIDUyMCA1MjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iSUJFUkZJVCDigJQgTm9ydGUiPjxnIHRyYW5zZm9ybT0icm90YXRlKDQuNTEzOTg4NDYgMzQ3IDMxMikiIGZpbGw9IiNCODk3M0EiPjxwYXRoIGQ9Ik0gMzQxLjQxNzIgODMuNTY4MiBBIDIyOC41IDIyOC41IDAgMCAxIDQwMC43MzAwIDUzNC4wOTMxIEwgNDA2LjE3NjggNDk0LjEyNzMgQSAxOTEuNSAxOTEuNSAwIDAgMCAzNjEuMzU4NCAxMjEuMDM5MCBaIi8+PHBhdGggZD0iTSAzNjQuNTMwMyA1MzkuODI2NiBBIDIyOC41IDIyOC41IDAgMCAxIDMxNy4xNzQ4IDg1LjQ1NDggTCAzMDcuMTg0OSAxMjQuNjg0NyBBIDE5MS41IDE5MS41IDAgMCAwIDMyMi4wMDQyIDUwMS44NjE3IFoiLz48cGF0aCBkPSJNMzIyIDMxMCBDMzA1IDI4NiAyNzcgMjc0IDI1MCAyNzggQzIzOCAyNzkgMjI2IDI4MyAyMTcgMjg5IEMyMjQgMjcxIDIyOSAyNTIgMjMwIDIzNCBDMjQwIDIzNyAyNTEgMjM2IDI1OSAyMzAgQzI2OSAyMjIgMjcxIDIwOCAyNzAgMTk2IEMyNDQgMTk4IDIyMyAyMDggMjA3IDIyNSBDMTg2IDI0NiAxNzYgMjY5IDE3NiAyOTIgQzE3NiAzMTcgMTkxIDMzMyAyMTcgMzM5IEMyNDggMzQ2IDI3MSAzNTQgMjg5IDM2NSBDMjk2IDM0NCAzMDcgMzI1IDMyMiAzMTAgWiIvPjxwYXRoIGQ9Ik0zMjkgODQgQzM0MiAxMTQgMzY1IDEzNyAzNzEgMTYzIEMzNzggMTkyIDM1OCAyMTYgMzQ3IDIzNyBDMzM3IDI1NyAzMzkgMjc0IDM0NSAyOTAgQzMxNCAyNzIgMjkzIDI0NyAyOTIgMjE2IEMyOTAgMTg3IDMwMyAxNTcgMzE1IDEzMSBDMzI0IDExMSAzMjggOTUgMzI5IDg0IFoiLz48cGF0aCBkPSJNMzY3IDE0MyBDMzkxIDE3MiA0MDUgMTk0IDQwNSAyMTggQzQwNSAyNDYgMzgyIDI2NSAzNTQgMjg3IEMzNDggMjcxIDM0OCAyNTYgMzU4IDIzOCBDMzc2IDIwNSAzODkgMTgyIDM2NyAxNDMgWiIvPjxwYXRoIGQ9Ik00MzcgNDIyIEM0NDcgNDI4IDQ1NSA0MzUgNDYyIDQ0NCBMNDUyIDQ1NCBDNDQyIDQ0OSA0MzMgNDQxIDQyOCA0MzQgWiIvPjxwYXRoIGQ9Ik0zNzYgNTM2IEMzMzAgNTA3IDMwMSA0NjcgMjk1IDQyMiBDMjg3IDM3NSAzMDIgMzMzIDMzNCAzMDQgQzM2NiAyNzQgNDA0IDI2MyA0NDYgMjU5IEM0NzQgMjU2IDQ5NiAyNTMgNTEwIDIzOSBDNTA3IDI2NiA1MDAgMjg3IDQ4MCAzMDMgQzQ1NiAzMjIgNDIxIDMyNyAzOTAgMzUyIEMzNTYgMzc5IDM0MyA0MjAgMzUxIDQ2NyBDMzU1IDQ5MyAzNjUgNTE3IDM3NiA1MzYgWiIvPjxwYXRoIGQ9Ik0zOTAgNTM3IEMzNzYgNTEzIDM2OCA0ODYgMzcxIDQ1OCBDMzc0IDQxOCAzOTIgMzg2IDQyNSAzNjQgQzQ1MCAzNDggNDc4IDMzOCA0OTMgMzE5IEM0ODggMzU3IDQ3NSAzODUgNDUzIDQwOSBDNDI4IDQzNCA0MTAgNDU0IDQwMCA0ODIgQzM5MyA1MDEgMzkwIDUxOSAzOTAgNTM3IFoiLz48L2c+PC9zdmc+") center/contain no-repeat;opacity:.065;pointer-events:none}
+.norte-international .intent-router .intent-route:first-child>span,.norte-international .intent-router .intent-route:first-child .route-action{color:var(--lightgold)}
+.norte-international .intent-router .intent-route:first-child small{color:#e0e8dd}
+.norte-international .intent-router .intent-route:first-child:hover{background:#294a37}
+.norte-international .intent-router .intent-route:first-child:focus-visible{outline:2px solid var(--lightgold);outline-offset:-5px}
+.norte-international .intent-router .intent-route:last-child{background:transparent;border:1px solid #acb5a4;border-radius:0 0 22px 0}
+.norte-international .intent-router .intent-route:last-child:hover{background:#e8e5da}
+.norte-international .intent-router .intent-route strong{font-size:clamp(1.6rem,2.3vw,2.2rem);margin:8px 0 8px;letter-spacing:-.025em;line-height:1.12}
+.norte-international .intent-router .intent-route small{font-size:.93rem;max-width:47ch}
+.norte-international .intent-router .route-action{margin-top:auto;padding-top:12px;min-height:44px}
+.norte-international #iri .iri-intro{align-items:start;gap:clamp(26px,4.5vw,65px)}
+.norte-international .iri-area-summary{padding:0;background:transparent;border-top:0}
+.norte-international .iri-area-summary .kicker{color:var(--reading-gold);margin:0 0 14px}
+.norte-international .iri-area-summary ol{gap:0 20px}
+.norte-international .iri-area-summary li{position:relative;gap:12px;padding:15px 0;border-top:1px solid #bcbfae;min-height:78px}
+.norte-international .iri-area-summary li:before{content:none}
+.norte-international .area-glyph{width:30px;height:30px;flex:0 0 30px;color:#705819;margin-top:2px}
+.norte-international .iri-area-summary li strong{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:1.18rem;line-height:1.18;color:var(--ink)}
+.norte-international .iri-area-summary li span{font-size:.88rem;line-height:1.42;color:#45554c;margin-top:5px}
+.norte-international .iri-area-summary li:last-child div{display:block}
+.norte-international .iri-area-summary li:last-child span{margin-top:5px}
+.norte-international #iri .iri-commercial{background:var(--green);color:var(--cream);border:0;border-radius:0 14px 0 0;padding:clamp(21px,2.5vw,34px);margin:28px 0 35px}
+.norte-international #iri .iri-commercial .iri-price strong,.norte-international #iri .iri-commercial .iri-price small,.norte-international #iri .iri-commercial .iri-price strong span{color:var(--lightgold)}
+.norte-international #iri .iri-commercial .iri-price p,.norte-international #iri .iri-commercial .iri-choice{color:#e0e8dd}
+.norte-international #iri .iri-commercial .iri-price p{border-color:#b8973a88}
+.norte-international #iri .iri-commercial .btn-primary{background:var(--lightgold);color:var(--deep);border-color:var(--lightgold)}
+.norte-international #iri .iri-commercial .btn-primary:hover{background:#f3dfa4}
+.norte-international #iri .iri-commercial .text-link,.norte-international #iri .iri-commercial .text-link:after{color:var(--cream)}
+.norte-international #iri .iri-commercial a:focus-visible{outline-color:var(--lightgold);box-shadow:0 0 0 2px var(--deep)}
+.norte-international .sample-toolbar h3{letter-spacing:-.035em}
+.norte-international .dossier-cover .cover-lines{opacity:.07}
+.norte-international .cta-panel{isolation:isolate;position:relative;overflow:hidden;padding:clamp(62px,6.6vw,100px) 0}
+.norte-international .cta-panel:before{content:"";position:absolute;z-index:-1;right:-70px;bottom:-58%;width:clamp(270px,47vw,650px);aspect-ratio:1;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ijg3IDUyIDUyMCA1MjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iSUJFUkZJVCDigJQgTm9ydGUiPjxnIHRyYW5zZm9ybT0icm90YXRlKDQuNTEzOTg4NDYgMzQ3IDMxMikiIGZpbGw9IiNCODk3M0EiPjxwYXRoIGQ9Ik0gMzQxLjQxNzIgODMuNTY4MiBBIDIyOC41IDIyOC41IDAgMCAxIDQwMC43MzAwIDUzNC4wOTMxIEwgNDA2LjE3NjggNDk0LjEyNzMgQSAxOTEuNSAxOTEuNSAwIDAgMCAzNjEuMzU4NCAxMjEuMDM5MCBaIi8+PHBhdGggZD0iTSAzNjQuNTMwMyA1MzkuODI2NiBBIDIyOC41IDIyOC41IDAgMCAxIDMxNy4xNzQ4IDg1LjQ1NDggTCAzMDcuMTg0OSAxMjQuNjg0NyBBIDE5MS41IDE5MS41IDAgMCAwIDMyMi4wMDQyIDUwMS44NjE3IFoiLz48cGF0aCBkPSJNMzIyIDMxMCBDMzA1IDI4NiAyNzcgMjc0IDI1MCAyNzggQzIzOCAyNzkgMjI2IDI4MyAyMTcgMjg5IEMyMjQgMjcxIDIyOSAyNTIgMjMwIDIzNCBDMjQwIDIzNyAyNTEgMjM2IDI1OSAyMzAgQzI2OSAyMjIgMjcxIDIwOCAyNzAgMTk2IEMyNDQgMTk4IDIyMyAyMDggMjA3IDIyNSBDMTg2IDI0NiAxNzYgMjY5IDE3NiAyOTIgQzE3NiAzMTcgMTkxIDMzMyAyMTcgMzM5IEMyNDggMzQ2IDI3MSAzNTQgMjg5IDM2NSBDMjk2IDM0NCAzMDcgMzI1IDMyMiAzMTAgWiIvPjxwYXRoIGQ9Ik0zMjkgODQgQzM0MiAxMTQgMzY1IDEzNyAzNzEgMTYzIEMzNzggMTkyIDM1OCAyMTYgMzQ3IDIzNyBDMzM3IDI1NyAzMzkgMjc0IDM0NSAyOTAgQzMxNCAyNzIgMjkzIDI0NyAyOTIgMjE2IEMyOTAgMTg3IDMwMyAxNTcgMzE1IDEzMSBDMzI0IDExMSAzMjggOTUgMzI5IDg0IFoiLz48cGF0aCBkPSJNMzY3IDE0MyBDMzkxIDE3MiA0MDUgMTk0IDQwNSAyMTggQzQwNSAyNDYgMzgyIDI2NSAzNTQgMjg3IEMzNDggMjcxIDM0OCAyNTYgMzU4IDIzOCBDMzc2IDIwNSAzODkgMTgyIDM2NyAxNDMgWiIvPjxwYXRoIGQ9Ik00MzcgNDIyIEM0NDcgNDI4IDQ1NSA0MzUgNDYyIDQ0NCBMNDUyIDQ1NCBDNDQyIDQ0OSA0MzMgNDQxIDQyOCA0MzQgWiIvPjxwYXRoIGQ9Ik0zNzYgNTM2IEMzMzAgNTA3IDMwMSA0NjcgMjk1IDQyMiBDMjg3IDM3NSAzMDIgMzMzIDMzNCAzMDQgQzM2NiAyNzQgNDA0IDI2MyA0NDYgMjU5IEM0NzQgMjU2IDQ5NiAyNTMgNTEwIDIzOSBDNTA3IDI2NiA1MDAgMjg3IDQ4MCAzMDMgQzQ1NiAzMjIgNDIxIDMyNyAzOTAgMzUyIEMzNTYgMzc5IDM0MyA0MjAgMzUxIDQ2NyBDMzU1IDQ5MyAzNjUgNTE3IDM3NiA1MzYgWiIvPjxwYXRoIGQ9Ik0zOTAgNTM3IEMzNzYgNTEzIDM2OCA0ODYgMzcxIDQ1OCBDMzc0IDQxOCAzOTIgMzg2IDQyNSAzNjQgQzQ1MCAzNDggNDc4IDMzOCA0OTMgMzE5IEM0ODggMzU3IDQ3NSAzODUgNDUzIDQwOSBDNDI4IDQzNCA0MTAgNDU0IDQwMCA0ODIgQzM5MyA1MDEgMzkwIDUxOSAzOTAgNTM3IFoiLz48L2c+PC9zdmc+") center/contain no-repeat;opacity:.052;pointer-events:none}
+.norte-international .cta-panel h2{max-width:19ch;line-height:1.07}
+.norte-international .cta-panel-inner .btn{min-width:220px}
+@media (min-width:1051px){.norte-international .format-presencial .modality-image{min-height:390px}
+.norte-international .format-presencial .modality-story{padding:28px 30px}
+.norte-international .format-presencial .modality-story h3{font-size:clamp(3rem,4vw,4.1rem)}}
+@media (max-width:1050px){.norte-international .format-presencial .modality-image{min-height:240px}
+.norte-international .format-presencial .modality-story{padding:20px}
+.norte-international .iri-area-summary ol{grid-template-columns:1fr 1fr}
+.norte-international .iri-area-summary li{min-height:0}
+.norte-international .system-stage p{font-size:.86rem}}
+@media (max-width:700px){.norte-international .format-presencial .modality-image{aspect-ratio:1.55;min-height:0;flex:none}
+.norte-international .format-presencial .modality-story{padding:19px}
+.norte-international .format-online{padding:12px;gap:10px}
+.norte-international .intent-router{gap:12px}
+.norte-international .intent-router .intent-route{padding:20px;min-height:0}
+.norte-international .iri-area-summary ol{grid-template-columns:1fr 1fr;gap:0 12px}
+.norte-international .iri-area-summary li{gap:8px;padding:12px 0}
+.norte-international .area-glyph{width:24px;height:24px;flex-basis:24px}
+.norte-international .iri-area-summary li strong{font-size:1.07rem}
+.norte-international .iri-area-summary li span{font-size:.82rem}
+.norte-international .cta-panel-inner .btn{min-width:0}
+.norte-international .system-stage>span{font-size:1.9rem;margin-bottom:9px}
+.norte-international .editorial-hero-media:after{background:linear-gradient(0deg,#0b131077,transparent 22%)}}
+@media (max-width:360px){.norte-international .iri-area-summary ol{grid-template-columns:1fr}
+.norte-international .iri-area-summary li{padding:10px 0}
+.norte-international .area-glyph{width:25px;height:25px;flex-basis:25px}}
+.norte-international #modalidades .section-intro{margin-bottom:26px}
+.norte-international #modalidades .start-guide{display:grid;grid-template-columns:minmax(145px,.55fr) minmax(0,2fr);align-items:center;gap:24px;padding:18px 0 22px;border-top:1px solid #b8b9aa;border-bottom:1px solid #b8b9aa;margin-bottom:36px}
+.norte-international #modalidades .decision-heading{display:block;border:0;padding:0;margin:0;align-self:center}
+.norte-international #modalidades .decision-heading .kicker{display:block;margin-bottom:5px;color:#624d17}
+.norte-international #modalidades .decision-heading p{font-size:1.45rem;line-height:1.18;max-width:12ch}
+.norte-international #modalidades .intent-router{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.norte-international #modalidades .intent-router .intent-route{background:transparent;color:var(--green);border:0;border-radius:0;min-height:0;padding:8px 20px;justify-content:flex-start;box-shadow:none;border-left:1px solid #b8b9aa;display:flex;flex-direction:column;align-items:start}
+.norte-international #modalidades .intent-router .intent-route:before{display:none}
+.norte-international #modalidades .intent-router .intent-route>span{color:#624d17;font-size:.7rem}
+.norte-international #modalidades .intent-router .intent-route strong{font-size:clamp(1.25rem,1.7vw,1.7rem);margin:5px 0;line-height:1.16}
+.norte-international #modalidades .intent-router .intent-route small{color:#45554c;font-size:.91rem;line-height:1.4}
+.norte-international #modalidades .intent-router .route-action{color:#624d17;font-size:.86rem;padding:8px 0 0;margin:0;min-height:44px;display:flex;gap:6px;align-items:center}
+.norte-international #modalidades .intent-router .intent-route:hover{background:#e8e5da}
+.norte-international #modalidades .intent-router .intent-route:focus-visible{outline:2px solid #624d17;outline-offset:2px;box-shadow:none}
+.norte-international #modalidades .modality-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:none;gap:clamp(18px,2.5vw,36px);align-items:stretch}
+.norte-international #modalidades .modality-row{grid-area:auto;display:flex;flex-direction:column;gap:0;padding:0;background:transparent;color:var(--ink);border:0;border-radius:0;overflow:visible;min-width:0}
+.norte-international #modalidades .modality-image{flex:none;min-height:0;aspect-ratio:1.36;border-radius:0 20px 0 0;overflow:hidden;width:100%}
+.norte-international #modalidades .format-hibrida .modality-image{border-radius:0}
+.norte-international #modalidades .format-online .modality-image{border-radius:0 0 20px 0}
+.norte-international #modalidades .modality-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;min-height:0}
+.norte-international #modalidades .modality-story{flex:1;display:flex;flex-direction:column;padding:19px 0 0;align-items:flex-start;gap:0;min-width:0}
+.norte-international #modalidades .modality-number{font-size:1.5rem;line-height:1;color:#705819;margin-bottom:9px}
+.norte-international #modalidades .modality-story>div>span{color:#624d17;font-size:.71rem;line-height:1.35;min-height:2.7em;letter-spacing:.05em}
+.norte-international #modalidades .modality-story h3{font-size:clamp(2.15rem,3.2vw,3.35rem);margin:6px 0 8px;line-height:1.04;color:var(--green)}
+.norte-international #modalidades .format-promise{font-size:1rem;color:var(--green);line-height:1.35;font-weight:700;margin:0 0 9px}
+.norte-international #modalidades .modality-story>p{font-size:1rem;line-height:1.45;color:#45554c;max-width:none}
+.norte-international #modalidades .modality-story .modality-fit{border-left:0;padding:0;margin:8px 0 15px;color:#45554c;font-size:.93rem!important;line-height:1.45!important}
+.norte-international #modalidades .modality-fit b{color:#624d17;display:block;margin-bottom:3px}
+.norte-international #modalidades .modality-detail{margin-top:auto;width:100%;border-color:#b8b9aa}
+.norte-international #modalidades .modality-detail summary,.norte-international #modalidades .modality-meta,.norte-international #modalidades .modality-meta b{color:var(--green)}
+.norte-international #modalidades .modality-detail summary:after,.norte-international #modalidades .text-link:after{color:#624d17}
+.norte-international #modalidades .modality-story .text-link{color:var(--green);margin-top:5px;min-height:44px}
+.norte-international #modalidades .modality-story :is(a,summary):focus-visible{outline-color:#624d17;box-shadow:none}
+.norte-international #iri .evidence-split{gap:34px}
+.norte-international #iri .iri-intro{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(25px,5vw,78px);align-items:start}
+.norte-international #iri .evidence-copy h2{max-width:16ch}
+.norte-international #iri .iri-deliverables{margin-top:25px;border-top:1px solid #aeb2a0;padding-top:18px}
+.norte-international #iri .iri-deliverables h3{font:1.7rem/1.12 var(--serif);color:var(--green);margin:0 0 7px}
+.norte-international #iri .iri-deliverables>p{color:#45554c;font-size:1rem;line-height:1.45;margin:0 0 13px}
+.norte-international #iri .iri-value{grid-template-columns:1fr;gap:0;margin:0;counter-reset:deliverable}
+.norte-international #iri .iri-value>div{position:relative;counter-increment:deliverable;padding:10px 0 10px 37px;border-top:1px solid #c5c7b7}
+.norte-international #iri .iri-value>div:before{content:"0" counter(deliverable);position:absolute;left:0;top:11px;color:#624d17;font:italic 1.15rem var(--serif)}
+.norte-international #iri .iri-value dt{font:1.25rem/1.15 var(--serif);color:var(--green)}
+.norte-international #iri .iri-value dd{font-size:.94rem;line-height:1.45;color:#45554c;margin:4px 0 0}
+.norte-international #iri .iri-commercial{display:flex;flex-direction:column;align-items:stretch;gap:18px;margin:0;padding:clamp(24px,3.1vw,44px);border-radius:0 30px 0 0;position:relative;isolation:isolate;overflow:hidden}
+.norte-international #iri .iri-commercial:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green);pointer-events:none}
+.norte-international #iri .iri-offer-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--lightgold);margin:0 0 15px}
+.norte-international #iri .iri-price{display:block;gap:0}
+.norte-international #iri .iri-price small{color:#e0e8dd;font-size:.77rem;letter-spacing:.04em}
+.norte-international #iri .iri-price strong{font-size:clamp(3rem,5.2vw,5rem);line-height:1.1;letter-spacing:-.05em;margin:8px 0 15px}
+.norte-international #iri .iri-price strong span{font-size:1rem;letter-spacing:0}
+.norte-international #iri .iri-price p{max-width:none;border:0;padding:0;margin:0;font-size:.92rem;line-height:1.45}
+.norte-international #iri .iri-price-includes{font-size:1.08rem;line-height:1.45;color:var(--cream);padding:18px 0 0;border-top:1px solid #8b9e85;margin:18px 0 0}
+.norte-international #iri .iri-choice{font-size:.91rem;line-height:1.45;margin:13px 0 0}
+.norte-international #iri .iri-actions{gap:7px;justify-items:stretch}
+.norte-international #iri .iri-actions .btn{min-width:0;width:100%;white-space:normal;line-height:1.35;text-align:center;justify-content:center}
+.norte-international #iri .iri-actions .text-link{justify-self:start;min-height:44px;display:flex;align-items:center;line-height:1.35}
+.norte-international #iri .iri-area-summary{padding:19px 0 0;border-top:1px solid #aeb2a0}
+.norte-international #iri .iri-area-summary .kicker{margin-bottom:16px;color:#624d17}
+.norte-international #iri .iri-area-summary ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.norte-international #iri .iri-area-summary li{display:flex;flex-direction:column;gap:10px;border-top:1px solid #b7baa8;padding:14px 0 0;min-height:0;grid-column:auto}
+.norte-international #iri .iri-area-summary .area-glyph{width:32px;height:32px;flex-basis:auto;color:#705819}
+.norte-international #iri .iri-area-summary li strong{font-size:1.2rem;line-height:1.16}
+.norte-international #iri .iri-area-summary li span{font-size:.92rem;line-height:1.4;color:#45554c}
+.norte-international #iri .sample-toolbar{margin-top:0}
+.norte-international #iri .iri-atlas figcaption{line-height:1.5}
+@media (max-width:1000px){.norte-international #modalidades .start-guide{grid-template-columns:1fr;gap:12px}
+.norte-international #modalidades .decision-heading p{max-width:none}
+.norte-international #modalidades .intent-router .intent-route:first-child{border-left:0;padding-left:0}
+.norte-international #modalidades .modality-story>div>span{min-height:3.9em}
+.norte-international #iri .iri-area-summary ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.norte-international #modalidades .modality-list{grid-template-columns:1fr;gap:30px}
+.norte-international #modalidades .modality-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:18px;padding-bottom:18px;border-bottom:1px solid #b8b9aa}
+.norte-international #modalidades .modality-image{aspect-ratio:1.04}
+.norte-international #modalidades .modality-story{padding:0}
+.norte-international #modalidades .modality-story>div>span{min-height:0}
+.norte-international #iri .iri-intro{grid-template-columns:1fr;gap:24px}
+.norte-international #iri .iri-commercial{margin:0}
+.norte-international #iri .iri-area-summary ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+.norte-international #iri .evidence-split{gap:24px}}
+@media (max-width:500px){.norte-international #modalidades .start-guide{padding:14px 0 17px;margin-bottom:24px}
+.norte-international #modalidades .intent-router{grid-template-columns:1fr}
+.norte-international #modalidades .intent-router .intent-route{border-left:0;padding:12px 0 0}
+.norte-international #modalidades .intent-router .intent-route+ .intent-route{border-top:1px solid #c5c7b7;padding-top:14px}
+.norte-international #modalidades .modality-row{display:flex;gap:12px;padding-bottom:19px}
+.norte-international #modalidades .modality-image{aspect-ratio:1.65}
+.norte-international #modalidades .modality-story{padding:0;width:100%}
+.norte-international #modalidades .modality-number{margin-bottom:5px}
+.norte-international #modalidades .modality-story h3{font-size:2.45rem}
+.norte-international #modalidades .modality-story .modality-fit{margin:2px 0 8px}
+.norte-international #iri .iri-area-summary ol{grid-template-columns:1fr;gap:0}
+.norte-international #iri .iri-area-summary li{flex-direction:row;gap:13px;padding:11px 0}
+.norte-international #iri .iri-area-summary .area-glyph{flex:0 0 28px;width:28px;height:28px}
+.norte-international #iri .iri-area-summary li strong{font-size:1.19rem}
+.norte-international #iri .iri-area-summary li span{font-size:.9rem}
+.norte-international #iri .iri-commercial{padding:22px 20px}
+.norte-international #iri .iri-price strong{font-size:3.5rem}
+.norte-international #iri .iri-deliverables{margin-top:18px}}
+@media (prefers-reduced-motion:reduce){.norte-international #modalidades *,.norte-international #iri *{scroll-behavior:auto!important;transition:none!important}}
+.norte-international #iri .dossier-disclosure>summary .dossier-summary-title{display:block;min-width:0;padding-right:6px}
+.norte-international #iri .dossier-summary-title small{display:block;text-transform:uppercase;font-size:.66rem;letter-spacing:.1em;color:#624d17;font-weight:700;line-height:1.4}
+.norte-international #iri .dossier-summary-title strong{display:block;font:1.24rem/1.2 var(--serif);color:var(--green);margin-top:4px}
+@media (max-width:850px){.norte-international #iri .dossier-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px;border:1px solid #aeb2a0;background:#f6f3e9;border-left:4px solid #705819}
+.norte-international #iri .dossier-disclosure>summary:after{flex:none;align-self:center}}
+@media (max-width:500px){.norte-international #iri .iri-deliverables>p{margin-bottom:8px}
+.norte-international #iri .iri-value>div{padding:9px 0 9px 30px}
+.norte-international #iri .iri-value dd{font-size:.9rem;line-height:1.4}
+.norte-international #iri .iri-commercial{gap:10px}
+.norte-international #iri .iri-price strong{margin:5px 0 10px}
+.norte-international #iri .iri-price-includes{margin:12px 0 0;padding-top:12px}
+.norte-international #iri .iri-actions{gap:0}
+.norte-international #iri .iri-actions .text-link{min-height:44px}
+.norte-international #iri .iri-choice{margin:10px 0 0}
+.norte-international #iri .iri-area-summary li{padding:8px 0}
+.norte-international #iri .iri-area-summary li span{margin-top:3px}
+.norte-international #iri .iri-return{margin:12px 0}
+.norte-international #iri .sample-toolbar p{margin-bottom:0}}
+.norte-international #iri .iri-intro{align-items:start;gap:clamp(28px,4.5vw,68px)}
+.norte-international #iri .evidence-copy h2{max-width:17ch}
+.norte-international #iri .iri-commercial{border-radius:0 22px 0 0;padding:clamp(23px,3vw,40px);box-shadow:0 12px 26px #14271b13}
+.norte-international #iri .iri-price-includes{font:clamp(1.35rem,2.05vw,1.85rem)/1.18 var(--serif);border:0;padding:0;margin:0 0 18px;color:var(--cream);max-width:27ch}
+.norte-international #iri .iri-price{padding-top:16px;border-top:1px solid #829781}
+.norte-international #iri .iri-price strong{font-size:clamp(3rem,5vw,4.6rem);font-variant-numeric:lining-nums tabular-nums}
+.norte-international #iri .iri-price p,.norte-international #iri .iri-choice{color:#e0e8dd}
+.norte-international #iri .iri-deliverables h3{font-size:1.65rem}
+.norte-international #iri .sample-toolbar{margin-top:8px;padding-top:24px;border-top:1px solid #aeb2a0;align-items:end}
+.norte-international #iri .sample-toolbar h3{max-width:28ch}
+.norte-international #iri .iri-atlas{margin-top:0;padding:clamp(12px,2vw,30px);background:#deded0;border-radius:0 24px 0 0;border:1px solid #c6c9b7}
+.norte-international #iri .dossier-stage{gap:clamp(8px,1vw,16px)}
+.norte-international #iri .dossier-cover{background:#163726;box-shadow:2px 7px 15px #0b131035;border-left:3px solid #b8973a}
+.norte-international #iri .dossier-cover .cover-lines{opacity:.055}
+.norte-international #iri .atlas-sheet{background:#fffef9;box-shadow:2px 3px 0 #d6d2c3,4px 6px 0 #bebba8,8px 15px 26px #15281b20}
+.norte-international #iri .sample-label{font-size:.85rem;color:#34483c;font-weight:600;margin-bottom:12px}
+.norte-international #iri .iri-area-summary{margin-top:4px;padding-top:22px}
+.norte-international #iri .iri-area-summary li{gap:8px}
+.norte-international #iri .iri-journey{border-top:1px solid #aeb2a0;border-bottom:1px solid #aeb2a0;padding:0;color:var(--green)}
+.norte-international #iri .iri-journey summary{cursor:pointer;padding:15px 4px;min-height:48px;font-weight:650;line-height:1.4}
+.norte-international #iri .iri-journey ol{margin:0;padding:0 4px 18px;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.norte-international #iri .iri-journey li{display:grid;gap:5px;line-height:1.45}
+.norte-international #iri .iri-journey li strong{font:1.24rem/1.15 var(--serif)}
+.norte-international #iri .iri-journey li span{color:#45554c;font-size:.94rem}
+.norte-international #modalidades .format-help{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:24px 0 0;padding:16px 0 0;border-top:1px solid #b8b9aa;color:var(--green)}
+.norte-international #modalidades .format-help p{margin:0;font-size:.98rem;line-height:1.45;color:#45554c}
+.norte-international #modalidades .format-help strong{display:block;color:var(--green)}
+.norte-international #modalidades .format-help a{flex:none;min-height:44px;display:inline-flex;align-items:center;color:var(--green)}
+.norte-international #contacto .final-actions{display:grid;gap:13px;justify-items:stretch;min-width:0}
+.norte-international #contacto .final-actions .text-link{color:#f5f5f0;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+.norte-international #contacto .final-actions .btn{width:100%;text-align:center;justify-content:center}
+.norte-international #experiencias .review-source-row p{line-height:1.5}
+.norte-international :where(a,button,summary):focus-visible{outline:2px solid #705819;outline-offset:4px}
+.norte-international #sistema :where(a,button,summary):focus-visible,.norte-international #contacto :where(a,button,summary):focus-visible,.norte-international #iri .iri-commercial :where(a,button,summary):focus-visible{outline-color:#e0c889}
+@media (max-width:850px){.norte-international #iri .iri-atlas{padding:12px;border-radius:0 14px 0 0}
+.norte-international #iri .sample-toolbar{padding-top:18px}
+.norte-international #iri .dossier-stage{padding:0}
+.norte-international #iri .iri-journey ol{grid-template-columns:1fr;gap:12px}}
+@media (max-width:500px){.norte-international #iri .iri-price-includes{font-size:1.32rem;margin-bottom:12px}
+.norte-international #iri .iri-commercial{gap:8px}
+.norte-international #iri .sample-toolbar{margin-top:0}
+.norte-international #iri .sample-toolbar h3{font-size:1.65rem}
+.norte-international #iri .iri-atlas{padding:9px}
+.norte-international #modalidades .format-help{flex-direction:column;align-items:start;gap:5px}
+.norte-international #iri .iri-journey summary{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.norte-international *,.norte-international *::before,.norte-international *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* International 360: shared semantic refinements, existing page structure retained. */
+.site-header .brand:focus-visible,.site-footer a:focus-visible,main a:focus-visible,main button:focus-visible,main summary:focus-visible{outline:2px solid #705819;outline-offset:4px}.site-header a:focus-visible,.site-header button:focus-visible{outline-color:#e0c889}.norte-international{width:100%;max-width:none;padding:0;overflow:visible}.norte-international .container{max-width:1320px}.norte-international .hero{min-height:0;padding:0}.norte-international .hero .hero-grid{min-height:0}.norte-international .hero .hero-grid:before,.norte-international .hero:before{display:none}.norte-international .section .section-intro{max-width:900px}.norte-international .reveal{opacity:1;transform:none}.norte-international #respuestas-rapidas .answer-list{display:grid;gap:0}.norte-international #respuestas-rapidas .answer-item{padding:12px 0;border-bottom:1px solid #c5c9bc}.norte-international #respuestas-rapidas .answer-item h3{font:1.22rem/1.2 var(--serif)}.norte-international #respuestas-rapidas .answer-item p{font-size:.95rem;line-height:1.55}.norte-international :is(#inicio,#sistema,#modalidades,#iri,#practica,#filosofia,#experiencias,#respuestas-rapidas,#contacto,#muestra-iri,#contratar-iri){scroll-margin-top:110px}.norte-international .hero-preview{padding:8px 0}.norte-international .modality-row .modality-story{min-width:0}.norte-international #iri .iri-journey summary{min-height:48px}.norte-international .text-link[href$="/#orientador"]{white-space:normal}.norte-international .norte-dossier-detail .sample-toolbar{margin-top:0}.norte-international .norte-dossier-detail .iri-atlas{margin-bottom:12px}.norte-evidence-photo{margin:0;max-width:100%;overflow:hidden}.norte-evidence-photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:0 16px 0 0}.norte-evidence-photo figcaption{font-size:.86rem;line-height:1.5;padding:10px 0;color:#45554c}.norte-platform-note{padding:12px 0;border-top:1px solid #b8b9aa;margin:18px 0 0;font-size:.95rem;line-height:1.5;color:#45554c}.norte-international .iri-atlas{max-width:100%}.norte-international .atlas-head img{max-width:100%}.norte-international .atlas-sheet header{position:static}.norte-international .atlas-sheet footer{position:static}.norte-international .client-review{min-width:0}.norte-international .final-actions{max-width:100%}.norte-international .section{overflow:visible}.norte-international #sistema,.norte-international .hero,.norte-international #contacto{overflow:hidden}
+@media(max-width:700px){.norte-international .container{max-width:calc(100% - 32px)}.norte-international .hero .container{width:calc(100% - 32px)}.norte-international .hero .editorial-hero-media{margin-right:0}.norte-international .norte-dossier-detail .container{width:calc(100% - 32px)}}
+
+.norte-report-native{background:#fffdf7!important;border:1px solid #b8b9aa!important;border-radius:0 18px 0 0!important;box-shadow:3px 4px 0 #d6d2c3,7px 12px 22px #15281b16!important}.norte-report-native .report-disclaimer{color:#45554c!important}.norte-report-native :is(h3,h4){color:#1f3d2b}.norte-platform-note{color:inherit}.app-story-section .norte-evidence-photo,.method-proof-section .norte-evidence-photo{max-width:100%}.norte-evidence-photo small{display:block;margin-top:5px;color:inherit}.app-story-section .norte-evidence-photo img{height:auto!important;object-fit:cover!important}.norte-international .dossier-stage img{max-width:100%}.norte-international .atlas-metrics strong{overflow-wrap:anywhere}.norte-international #sistema,.norte-international #contacto.cta-panel{background:var(--deep)}
+.norte-international #iri .iri-intro{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.norte-international #iri .iri-intro .iri-deliverables{margin:0;padding:0;border:0;min-width:0}
+.norte-international #iri .iri-commercial{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:clamp(18px,4vw,52px);background:var(--deep);box-shadow:none;padding:clamp(22px,3vw,42px);margin:0;color:var(--cream);border-radius:0 18px 0 0}
+.norte-international #iri .iri-commercial:before{background:var(--deep)}
+.norte-international #iri .iri-price-includes{font:clamp(1.25rem,2vw,1.75rem)/1.24 var(--serif);margin:0 0 12px;max-width:36ch;color:var(--cream)}
+.norte-international #iri .iri-price{padding:10px 0 0;border-top:1px solid #829781;display:block}
+.norte-international #iri .iri-price>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.norte-international #iri .iri-price small{font-size:.82rem;color:#e0e8dd}
+.norte-international #iri .iri-price strong{display:inline;margin:0;font:600 1.12rem/1.35 var(--sans);letter-spacing:0;color:var(--lightgold);font-variant-numeric:tabular-nums}
+.norte-international #iri .iri-price strong span{font:inherit;font-size:.82rem}
+.norte-international #iri .iri-price p{margin:6px 0 0;font-size:.9rem}
+.norte-international #iri .iri-choice{margin:8px 0 0;font-size:.9rem}
+.norte-international #iri .iri-actions{display:grid;gap:3px}
+.norte-international #iri .iri-actions .btn{min-height:48px}
+.norte-international #iri .iri-actions .text-link{font-size:.88rem}
+@media (max-width:760px){.norte-international #iri .iri-intro,.norte-international #iri .iri-commercial{grid-template-columns:1fr;gap:20px}
+.norte-international #iri .iri-commercial{padding:22px 20px}
+.norte-international #iri .iri-intro .iri-deliverables{border-top:1px solid #aeb2a0;padding-top:15px}}
+.norte-fee-note{font-size:1rem!important;font-weight:600!important;letter-spacing:0!important;line-height:1.5!important}
+
+.norte-international #sistema .system-stage{border-top-color:#59685d}
+.norte-international #sistema .system-stage>span{color:#c9d0c5}
+.norte-international #sistema .system-stage:not(:last-child):after{color:#a1afa0}
+.norte-international #sistema .trajectory-art{opacity:.035}
+.norte-international #sistema .system-stage p{font-size:.94rem;line-height:1.5;color:#d2ddd2}
+.norte-international #modalidades .modality-number{color:#526158}
+.norte-international #modalidades .modality-story>div>span{color:#526158}
+.norte-international #modalidades .modality-fit b{color:#34483c}
+.norte-international #modalidades .intent-router .intent-route>span{color:#45554c}
+.norte-international #modalidades .intent-router .route-action{color:#1f3d2b}
+.norte-international #modalidades .intent-router .intent-route:hover{background:#e5e6db}
+.norte-international #iri .iri-deliverables h3{font-size:clamp(1.65rem,2.35vw,2.15rem);letter-spacing:-.035em}
+.norte-international #iri .iri-value dt{font-size:1.33rem}
+.norte-international #iri .iri-value>div:before{color:#526158}
+.norte-international #iri .iri-area-summary .area-glyph{color:#45554c}
+.norte-international #iri .dossier-cover{background:#0b1310;border-left-color:#9c8145}
+.norte-international #iri .dossier-cover .cover-lines{opacity:.045}
+.norte-international #iri .iri-atlas{background:#dedfd3;box-shadow:none}
+.norte-international #iri .sample-label{font-weight:600;letter-spacing:.01em}
+.norte-international #iri .iri-atlas figcaption{font-size:.81rem;line-height:1.5;color:#45554c}
+.norte-international #iri .iri-price strong{font:600 1.06rem/1.35 var(--sans);color:#f5f5f0}
+.norte-international #iri .iri-price strong span{font-size:.76rem}
+.norte-international #iri .iri-price small{color:#ccd7cd}
+.norte-international #iri .iri-commercial .btn-primary{background:#f5f5f0;color:#0b1310;border-color:#f5f5f0}
+.norte-international #iri .iri-commercial .btn-primary:hover{background:#e1e4da;color:#0b1310}
+.norte-international #iri .iri-commercial .text-link{border-color:#819083}
+.norte-international #iri .mobile-dossier-cover{display:none}
+.norte-international #iri .dossier-disclosure[open] .mobile-dossier-cover{display:none}
+.norte-international #practica .technology-roadmap li b{color:#c0cdc0}
+.norte-international #practica .technology-roadmap li{border-color:#637267}
+.norte-international #practica .technology-status{font-size:.84rem;color:#c3d0c3}
+.norte-international #filosofia .authenticity-line{border-color:#b9c0b2}
+.norte-international #experiencias .client-review{border-top:1px solid #a6afa0}
+.norte-international #experiencias .review-stars{color:#705819}
+.norte-international #experiencias .review-verified-badge{color:#45554c}
+.norte-international #experiencias .client-review blockquote{letter-spacing:-.015em}
+.norte-international #contacto .cta-panel-inner .btn-primary{background:#f5f5f0;color:#0b1310;border-color:#f5f5f0}
+.norte-international #contacto .cta-panel-inner .btn-primary:hover{background:#e0e4da}
+.norte-international #contacto.cta-panel:before{opacity:.035}
+@media (max-width:850px){.norte-international #iri .dossier-disclosure:not([open])>summary{display:grid;grid-template-columns:76px minmax(0,1fr) 18px;gap:12px;align-items:center;background:#f5f5f0;border:1px solid #aeb2a0;border-left:0;padding:10px}
+.norte-international #iri .dossier-disclosure:not([open])>summary:after{grid-column:3;grid-row:1}
+.norte-international #iri .dossier-disclosure:not([open]) .mobile-dossier-cover{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;min-height:108px;padding:8px 6px 7px 8px;background:#0b1310;color:#f5f5f0;border-left:2px solid #b8973a;box-shadow:2px 3px 0 #c1c3b7;text-align:left}
+.norte-international #iri .mini-cover-brand{font:700 7px/1.1 var(--sans);letter-spacing:.08em;color:#e0c889}
+.norte-international #iri .mini-cover-title{font:12px/1.1 var(--serif);letter-spacing:-.03em}
+.norte-international #iri .mini-cover-title em{display:block;font:26px/.95 var(--serif);color:#e0c889;margin-top:4px}
+.norte-international #iri .mini-cover-foot{font:6px/1.2 var(--sans);color:#cbd6cb}
+.norte-international #iri .dossier-summary-title strong{font-size:1.15rem}
+.norte-international #iri .dossier-summary-title small{font-size:.65rem;color:#45554c}
+.norte-international #iri .sample-label{margin:0 0 8px}
+.norte-international #iri .iri-atlas figcaption{font-size:.79rem}
+.norte-international #iri .iri-return{margin:6px 0}
+.norte-international #iri .iri-return a{font-size:.85rem}}
+@media (max-width:500px){.norte-international #iri .iri-deliverables>p{font-size:.91rem}
+.norte-international #iri .iri-value dd{font-size:.93rem}
+.norte-international #iri .iri-value dt{font-size:1.18rem}
+.norte-international #iri .iri-value>div{padding-top:8px;padding-bottom:8px}
+.norte-international #iri .evidence-split{gap:22px}
+.norte-international #iri .sample-toolbar{padding-top:14px}
+.norte-international #iri .iri-area-summary li{padding:8px 0}
+.norte-international #iri .iri-commercial{gap:15px}
+.norte-international #iri .iri-price strong{font-size:1rem}
+.norte-international #sistema .system-stage p{font-size:.9rem}}/* Native-shell integration: remove the inherited wordmark background; retain the institutional artwork and a contained mobile review rail. */
+.norte-international #filosofia.authenticity-editorial::after{content:none}
+@media(max-width:760px){.norte-international #experiencias .review-pair{margin-inline:0;max-width:100%;min-width:0;padding-inline:0}.norte-international #experiencias .review-showcase{min-width:0}}
+/* Keep the existing swipe affordance inside the review chapter's viewport. */
+.norte-international #experiencias.review-proof{overflow-x:clip}
+
+/* Native integration: explicitly establish the approved editorial canvas. */
+.norte-international .headline-main{color:var(--cream)}
+.norte-international .hero .btn-primary{background:var(--lightgold);color:var(--deep);border-color:var(--lightgold)}
+.norte-international .hero .btn-secondary{background:transparent;color:var(--cream)}

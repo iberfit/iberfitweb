@@ -1,0 +1,86 @@
+/* Institutional finish: shared tokens, secondary pages and privacy. Home hero intentionally untouched. */
+:root{--institutional-ink:#0b1310;--institutional-paper:#f5f5f0;--institutional-stone:#e8e5da;--institutional-gold-text:#624d17;--institutional-serif:Georgia,"Times New Roman",serif;--institutional-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:not(.norte-home){font-family:var(--institutional-sans);color:var(--institutional-ink);background:var(--institutional-paper)}
+body:not(.norte-home) main :is(h1,h2,h3,h4){font-family:var(--institutional-serif);font-weight:400;letter-spacing:-.035em;text-wrap:balance}
+body:not(.norte-home) main .section{padding-block:clamp(44px,5vw,78px)}
+body:not(.norte-home) main .section-cream{background:var(--institutional-stone)}
+body:not(.norte-home) main .hero{background:var(--institutional-ink);color:var(--institutional-paper)}
+body:not(.norte-home) main .hero :is(h1,h2,.lead,.hero-support,.hero-meta){color:var(--institutional-paper)}
+body:not(.norte-home) main .hero .eyebrow{color:#e0c889}
+body:not(.norte-home) main .hero .btn-primary,body:not(.norte-home) main .cta-panel .btn-primary{background:#e0c889;color:#0b1310;border-color:#e0c889}
+body:not(.norte-home) main .hero .btn-secondary{color:#f5f5f0;border-color:#aeb9ac;background:transparent}
+body:not(.norte-home) main .hero .norte-platform-note{color:#e1e5db;border-color:#6c7b70}
+body:not(.norte-home) main .cta-panel{background:#0b1310;color:#f5f5f0}
+body:not(.norte-home) main .cta-panel :is(h2,p){color:#f5f5f0}
+body:not(.norte-home) main .cta-panel .kicker{color:#e0c889}
+body:not(.norte-home) main .section:not(.cta-panel):not(.origin-section):not(.decision-section):not(.review-proof):not(.section-dark) .kicker{color:#624d17}
+body:not(.norte-home) main .page-breadcrumbs{font-family:var(--institutional-sans)}
+/* One restrained, equally weighted consent interface; all four original options remain. */
+body .consent-banner{background:#f5f5f0;color:#0b1310;border:1px solid #aeb7a9;box-shadow:0 6px 24px #0b131020;backdrop-filter:none;max-width:1080px;border-radius:9px;padding:12px 16px;gap:16px;bottom:10px}
+body .consent-banner strong{font:650 .91rem/1.25 var(--institutional-sans);color:#0b1310}
+body .consent-banner p{color:#34483c;font-size:.79rem;line-height:1.35;margin:3px 0 0;max-width:48ch}
+body .consent-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;flex:0 0 auto}
+body .consent-actions :is(.btn,.consent-link){min-height:44px;min-width:0;width:auto;white-space:normal;font:650 .77rem/1.2 var(--institutional-sans);padding:7px 10px;border:1px solid #65766a;border-radius:4px;background:transparent;color:#0b1310;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:none;transform:none}
+body .consent-actions :is(.btn,.consent-link):hover{background:#e0e5db;color:#0b1310}
+body .consent-actions :is(.btn,.consent-link):focus-visible{outline:2px solid #0b1310;outline-offset:2px}
+body .consent-dialog{font-family:var(--institutional-sans)}
+body .consent-dialog h2{font-family:var(--institutional-serif)}
+@media(max-width:850px){body .consent-banner{display:grid;gap:7px;max-width:520px;padding:9px 11px;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:48dvh;overflow:auto}body .consent-actions{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}body .consent-actions :is(.btn,.consent-link){padding:6px 5px;font-size:.75rem;min-height:44px}body .consent-banner p{font-size:.76rem;max-width:none}}
+/* Authenticity: use only the already documented professional trajectory. */
+.norte-international .authority-note{border-top:1px solid #aeb7a9;padding:12px 0 0;margin:15px 0 12px;color:#34483c;font-size:.93rem;line-height:1.5}
+/* Report detail: a publication-like presentation without revealing individual results. */
+body:not(.norte-home) main .norte-report-native{border-radius:2px!important;padding:clamp(16px,2.2vw,32px)!important;box-shadow:3px 4px 0 #d6d2c3,6px 8px 0 #c3c0af,0 12px 24px #0b131015!important}
+body:not(.norte-home) main .norte-report-native .report-head{border-bottom:1px solid #b8b9aa;padding-bottom:12px}
+body:not(.norte-home) main .norte-report-native .report-head h3{font-size:clamp(1.6rem,2.2vw,2.15rem);line-height:1.15}
+body:not(.norte-home) main .norte-report-native .report-metric{border-radius:0;box-shadow:none}
+body:not(.norte-home) main .iri-detail-cover{background:#0b1310;color:#f5f5f0;border-left:3px solid #b8973a;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-bottom:12px;position:relative;overflow:hidden}
+body:not(.norte-home) main .iri-detail-cover::after{content:"";position:absolute;inset:0 0 0 auto;width:45%;background:url('/assets/iberfit-isotipo-norte-dorado.svg') center/contain no-repeat;opacity:.07;pointer-events:none}
+body:not(.norte-home) main .iri-detail-cover span{font:650 .72rem/1.4 var(--institutional-sans);letter-spacing:.07em;text-transform:uppercase;color:#e0c889}
+body:not(.norte-home) main .iri-detail-cover strong{font:400 1.85rem/1.15 var(--institutional-serif);display:block;margin-top:6px;color:#f5f5f0}
+body:not(.norte-home) main .iri-detail-cover b{font:400 2.5rem/1 var(--institutional-serif);color:#e0c889;z-index:1}
+body:not(.norte-home) main .iri-detail-fee{font:600 1rem/1.45 var(--institutional-sans);color:inherit;margin:10px 0}
+body:not(.norte-home) main .iri-detail-fee small{font-size:.82rem;font-weight:400}
+.norte-international #iri .dossier-cover{border-radius:2px 0 0 2px;box-shadow:0 8px 20px #0b131023,inset 5px 0 #ffffff08}
+.norte-international #iri .atlas-sheet{box-shadow:2px 3px 0 #d6d2c3,4px 6px 0 #c3c0af,0 10px 22px #0b13101b}
+/* Mobile rhythm: no change to approved hero, or concealment of important content. */
+@media(max-width:760px){.norte-international .section:not(.hero){padding-block:40px}.norte-international #modalidades .section-intro{margin-bottom:19px}.norte-international #modalidades .start-guide{margin-bottom:20px}.norte-international #modalidades .modality-list{gap:20px}.norte-international #modalidades .modality-row{padding-bottom:15px}.norte-international #modalidades .format-help{margin-top:16px}.norte-international #iri .iri-intro{gap:16px}.norte-international #iri .iri-area-summary{padding-top:12px}.norte-international #iri .iri-area-summary li{padding-block:7px}.norte-international #iri .iri-commercial{padding:18px 16px;gap:12px}.norte-international #iri .iri-journey summary{padding-block:12px}.norte-international #practica .technology-roadmap{padding-top:16px;gap:10px}.norte-international #filosofia .authenticity-line{padding:10px 0}.norte-international #experiencias .review-cards{gap:16px}body:not(.norte-home) main .section{padding-block:38px}body:not(.norte-home) main .iri-detail-cover{padding:14px 12px} }
+@media(prefers-reduced-motion:reduce){body .consent-banner,body .consent-dialog{transition:none;animation:none}}
+
+/* Origin: one editorial chapter, no cards, no biographical invention. */
+body[data-page="about"] main .origin-section{background:#0b1310;color:#f5f5f0;padding-block:clamp(52px,7vw,100px)}
+body[data-page="about"] main .origin-section:before{width:clamp(200px,40vw,550px);height:clamp(200px,40vw,550px);top:auto;bottom:-120px;right:-100px;background:url('/assets/iberfit-isotipo-norte-dorado.svg') center/contain no-repeat;opacity:.045;border:0;border-radius:0;box-shadow:none;pointer-events:none}
+body[data-page="about"] main .origin-section .container{position:relative}
+body[data-page="about"] main .origin-section .kicker,body:not(.norte-home) main :is(.decision-section,.review-proof,.section-dark) .kicker{color:#e0c889}
+body[data-page="about"] main .origin-section h2{max-width:15ch;font-size:clamp(2.55rem,4.7vw,4.25rem);line-height:1.04;color:#f5f5f0}
+body[data-page="about"] main .origin-section .founder-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(25px,5vw,85px)}
+body[data-page="about"] main .origin-section .founder-copy{border-left:0;padding-left:0}
+body[data-page="about"] main .origin-section .founder-copy p{font:400 clamp(1rem,1.25vw,1.125rem)/1.65 var(--institutional-sans);color:#d6ddd3}
+body[data-page="about"] main .origin-section .founder-copy p:first-child{font:400 clamp(1.3rem,2vw,1.65rem)/1.4 var(--institutional-serif);color:#f5f5f0}
+body[data-page="about"] main .origin-section .origin-manifesto{background:transparent;border:0;border-block:1px solid #77816c;border-radius:0;box-shadow:none;padding:20px 0;margin:32px 0 26px}
+body[data-page="about"] main .origin-section .origin-manifesto span{color:#e0c889}
+body[data-page="about"] main .origin-section .origin-manifesto p{color:#f5f5f0;font:400 clamp(1.35rem,2.8vw,2.1rem)/1.25 var(--institutional-serif);margin:0}
+body[data-page="about"] main .brand-journey--story{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;margin:24px 0 32px}
+body[data-page="about"] main .brand-journey--story:before,body[data-page="about"] main .brand-journey--story article:before{display:none}
+body[data-page="about"] main .brand-journey--story article{border:0;border-right:1px solid #546257;border-radius:0;background:none;box-shadow:none;min-height:0;padding:0 18px;transform:none;transition:none}
+body[data-page="about"] main .brand-journey--story article:first-child{padding-left:0}
+body[data-page="about"] main .brand-journey--story article:last-child{padding-right:0;border-right:0}
+body[data-page="about"] main .brand-journey--story .journey-head{min-height:0;margin-bottom:14px;gap:8px}
+body[data-page="about"] main .brand-journey--story .journey-flag-img{width:36px;height:24px;border-radius:2px;box-shadow:none;opacity:.9}
+body[data-page="about"] main .brand-journey--story .journey-phase{color:#d1d9ce;letter-spacing:.035em}
+body[data-page="about"] main .brand-journey--story strong{font:400 1.7rem/1.15 var(--institutional-serif);color:#f5f5f0}
+body[data-page="about"] main .brand-journey--story .journey-current strong{color:#e0c889}
+body[data-page="about"] main .brand-journey--story p{color:#d6ddd3!important;font-size:.95rem!important;line-height:1.55!important}
+body[data-page="about"] main .origin-section .journey-outro{border-color:#77816c;padding-top:22px;gap:28px}
+body[data-page="about"] main .origin-section .journey-outro p{color:#d6ddd3;font-size:1rem;line-height:1.6}
+/* Neutral privacy choices, equally legible, preserve separate audience option. */
+body .consent-banner .consent-actions :is(.btn,.consent-link){background:#f5f5f0!important;color:#0b1310!important;border:1px solid #65766a!important;box-shadow:none!important;transform:none!important}
+body .consent-banner .consent-actions :is(.btn,.consent-link):hover{background:#e0e5db!important}
+.norte-international .authority-note{font-weight:650;letter-spacing:.035em;color:#624d17;font-size:.81rem}
+@media(max-width:850px){body[data-page="about"] main .origin-section .founder-grid{grid-template-columns:1fr;gap:12px}body[data-page="about"] main .brand-journey--story{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}body[data-page="about"] main .brand-journey--story article:nth-child(2){border:0}body[data-page="about"] main .brand-journey--story article:nth-child(3){padding-left:0}}
+@media(max-width:480px){body[data-page="about"] main .brand-journey--story{grid-template-columns:1fr;gap:0;margin:20px 0}body[data-page="about"] main .brand-journey--story article{padding:16px 0!important;border:0!important;border-bottom:1px solid #546257!important}body[data-page="about"] main .brand-journey--story article:last-child{border-bottom:0!important}body[data-page="about"] main .brand-journey--story .journey-head{margin-bottom:8px}body[data-page="about"] main .origin-section .origin-manifesto{margin:20px 0 8px}body[data-page="about"] main .origin-section .journey-outro{gap:10px}}
+/* Keep the institutional story readable as a continuous chapter, not a swipe rail. */
+@media(max-width:640px){
+ body[data-page="about"] main .origin-section .brand-journey--story{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:0!important;width:100%;margin:20px 0!important;padding:0!important;overflow:visible!important;scroll-snap-type:none!important}
+ body[data-page="about"] main .origin-section .brand-journey--story article{min-height:0!important;min-width:0!important;max-width:none!important;width:auto!important;padding:16px 0!important;border:0!important;border-bottom:1px solid #546257!important;border-radius:0!important;background:none!important;box-shadow:none!important;scroll-snap-align:none!important}
+ body[data-page="about"] main .origin-section .brand-journey--story article:last-child{border-bottom:0!important}
+}
