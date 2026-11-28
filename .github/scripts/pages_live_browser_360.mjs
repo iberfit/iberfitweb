@@ -126,6 +126,21 @@ try{
         assert.equal(assets.length,0,'essential asset error: '+JSON.stringify(assets));
         // Broad synthetic failure budgets, not claims of field Core Web Vitals.
         assert(state.domReady!==null && state.domReady<=15000,'DOM readiness budget');
+        phase='mobile dock';
+        let dockChecks=0;
+        if(observedVersion==='6.43.39' && width===390 && await page.locator('body:not(.norte-home) .device-dock').count()){
+          const dock=page.locator('.device-dock');
+          await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+          await page.waitForFunction(()=>{const e=document.querySelector('.device-dock');return !e.classList.contains('is-visible')&&getComputedStyle(e).visibility==='hidden'&&getComputedStyle(e).pointerEvents==='none';},{},{timeout:3000});
+          await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+          await page.waitForFunction(()=>document.querySelector('.device-dock').classList.contains('is-visible'),{},{timeout:3000});
+          const state=await dock.evaluate(e=>({opacity:getComputedStyle(e).opacity,visibility:getComputedStyle(e).visibility,transition:getComputedStyle(e).transitionProperty,pointerEvents:getComputedStyle(e).pointerEvents}));
+          assert.equal(state.opacity,'1','dock must not fade');
+          assert.equal(state.visibility,'visible','dock visibility');
+          assert.equal(state.pointerEvents,'auto','dock hit testing');
+          assert(!state.transition.includes('opacity')&&!state.transition.includes('all'),'dock must not animate opacity');
+          dockChecks=1;
+        }
         phase='accessibility';
         let accessibility=[];
         if(strictA11y || (representative.has(route) && width!==768)){
@@ -157,7 +172,11 @@ try{
           await page.locator('.site-header .brand').screenshot({path:out+'/brand-'+width+'.png'});
           await page.locator('.site-footer .footer-brand').screenshot({path:out+'/footer-brand-'+width+'.png'});
         }
-        results.push({route,width,...state,accessibility,keyboardChecks});
+        if(observedVersion==='6.43.39' && (width===390||width===1440) && ['/entrenador-personal-las-condes/','/entrenador-personal-vitacura/','/entrenamiento-personal-providencia/','/en/personal-trainer-las-condes/'].includes(route)){
+          const name=route.replace(/^\//,'').replace(/\/$/,'').replaceAll('/','-');
+          await page.locator('.hero').screenshot({path:out+'/local-'+name+'-'+width+'.png',timeout:8000});
+        }
+        results.push({route,width,...state,accessibility,keyboardChecks,dockChecks});
         },45000,route+' '+width);
         console.log('PAGES_ROUTE_OK',JSON.stringify({route,width,keyboardChecks:results.at(-1).keyboardChecks,axeViolations:results.at(-1).accessibility.length}));
       }catch(e){
@@ -184,5 +203,6 @@ if(failures.length)throw new Error(JSON.stringify(failures.slice(0,10)));
 assert.equal(results.length,routes.length*widths.length,'incomplete route/viewport audit');
 if(strictA11y){
   assert(results.some(x=>x.keyboardChecks>0),'keyboard checks missing');
+  if(observedVersion==='6.43.39')assert(results.some(x=>x.dockChecks>0),'mobile dock checks missing');
   assert.equal(accessibility.length,0,'Accessibility regression: '+JSON.stringify(accessibility.slice(0,8)));
 }

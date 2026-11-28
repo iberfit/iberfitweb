@@ -1,3 +1,9 @@
+## 6.43.39 — Norte · capítulos locales y navegación móvil (candidata)
+
+- Las siete comunas, en español e inglés, adoptan una composición editorial común, con jerarquía de portada, lista de entornos sin tarjetas y secciones legibles. Se conservan todas las palabras, fotografías, enlaces y datos estructurados.
+- La navegación móvil no reduce su opacidad al aparecer; el estado oculto no recibe foco. Corrige la incidencia de contraste transitorio detectada en el run 46165277070.
+- Activo de estilos v2 con URL versionada; v1 permanece intacto. Candidata independiente, pendiente de certificación y preview.
+
 ## 6.43.38 — Edición Institucional Refinada (candidata)
 
 - Integración de la edición institucional aprobada en español e inglés: historia de marca, propuesta IRI independiente, modalidades y privacidad.

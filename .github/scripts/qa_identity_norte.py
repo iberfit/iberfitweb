@@ -86,6 +86,23 @@ def check():
         actual = {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}
         assert actual == baseline, ("Institutional asset inventory drift", actual-baseline, baseline-actual)
         print("INSTITUTIONAL_SCOPE_OK: exact approved website with footer load and pinned contrast corrections")
+    if (ROOT/"VERSION").read_text().strip()=="6.43.39":
+        certified = "fbba5a161bb29d3a4bf7dba38540d04ebe7d7c76"
+        expected = {str(ROOT / n) for n in ("VERSION","CHANGELOG.md","_headers","assets/norte-institutional-finish.v2.css")} | {p.as_posix() for p in pages}
+        for p in pages:
+            prior = subprocess.check_output(["git","show",certified+":"+p.as_posix()])
+            assert prior.count(b"/assets/norte-institutional-finish.v1.css")==1,p
+            assert p.read_bytes()==prior.replace(b"/assets/norte-institutional-finish.v1.css",b"/assets/norte-institutional-finish.v2.css"),("Unexpected HTML change",p)
+        assert blob((ASSETS/"norte-institutional-finish.v2.css").read_bytes())=="a4b2f5d415e0b0ef6939be28949770999593e0c7", "Unreviewed v2 CSS"
+        old_headers=subprocess.check_output(["git","show",certified+":"+str(ROOT/"_headers")])
+        block=b"/assets/norte-institutional-finish.v1.css\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n  Content-Type: text/css; charset=utf-8\n"
+        assert old_headers.count(block)==1
+        assert (ROOT/"_headers").read_bytes()==old_headers.replace(block,block+b"\n"+block.replace(b".v1.css",b".v2.css"))
+        changed=set(subprocess.check_output(["git","diff","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert changed==expected,("Local scope drift",changed-expected,expected-changed)
+        inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-institutional-finish.v2.css")}
+        print("NORTE_LOCAL_SCOPE_OK: exact certified HTML except versioned stylesheet; no removed assets")
     manifest=json.loads((ROOT/"manifest.webmanifest").read_text())
     assert len(manifest["icons"])==4
     assert {i["purpose"] for i in manifest["icons"]}=={"any","maskable"}

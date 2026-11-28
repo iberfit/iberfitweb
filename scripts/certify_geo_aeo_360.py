@@ -94,6 +94,9 @@ def main():
         if tuple(map(int, version.split("."))) >= (6, 43, 38):
             original = subprocess.check_output(["git", "show", "0295f39e4d0c1f77ef9da893c576d281454204ec:" + (ROOT/path).as_posix()])
             original = runpy.run_path(".github/scripts/qa_identity_norte.py")["institutional_footer"](original.decode("utf-8")).encode("utf-8")
+        if version == "6.43.39":
+            assert original.count(b"/assets/norte-institutional-finish.v1.css")==1
+            original=original.replace(b"/assets/norte-institutional-finish.v1.css",b"/assets/norte-institutional-finish.v2.css")
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
