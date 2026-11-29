@@ -184,6 +184,53 @@ try {
   assert.equal(await noAudiencePage.evaluate(()=>window.dataLayer.map(x=>Array.from(x)).filter(x=>x[0]==='event'&&['acquisition_context','contact_intent','generate_lead'].includes(x[1])).length),0);
   await noAudience.close();
   results.push({acquisition:'necessary-only consent denies attribution'});
+
+  // Brand & Growth P1: a single real guide CTA click must not double-count Meta Lead.
+  // Every external request is blocked; no actual contact or analytics delivery.
+  for(const [route,width] of [['/contacto/',390],['/en/contact/',1440]]){
+    for(const [audience,marketing] of [[false,false],[true,false],[false,true],[true,true]]){
+      const c=await browser.newContext({viewport:{width,height:1000}});
+      try{
+        await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+        await c.addInitScript(({audience,marketing})=>localStorage.setItem('iberfit_consent_v2',JSON.stringify({version:'2026-07-12-v2',analytics:audience,marketing})),{audience,marketing});
+        const page=await c.newPage();
+        await page.goto(base+route,{waitUntil:'load'});
+        const en=route.startsWith('/en/');
+        const goal=en?'Develop strength or performance':'Desarrollar fuerza o rendimiento';
+        if(width<=720) await page.locator('#objetivo + .choice-grid button').filter({hasText:goal}).click();
+        else await page.locator('#objetivo').selectOption({label:goal});
+        await page.locator('[data-step="1"] [data-next-step]').click();
+        await page.locator('[data-step="2"] [data-next-step]').click();
+        await page.locator('[data-step="3"] button[type="submit"]').click();
+        const link=page.locator('[data-orientador-whatsapp]');
+        await link.waitFor({state:'visible'});
+        // Prevent navigation, not the click handlers. The real DOM event still propagates.
+        await page.evaluate(()=>document.addEventListener('click',e=>{
+          if(e.target.closest('a[href*="wa.me"],a[href^="mailto:"]')) e.preventDefault();
+        },true));
+        const read=()=>page.evaluate(()=>({
+          meta:(window.fbq?.queue||[]).map(x=>Array.from(x)).filter(x=>x[0]==='track'&&x[1]==='Lead'),
+          ga:(window.dataLayer||[]).map(x=>Array.from(x)).filter(x=>x[0]==='event')
+        }));
+        const before=await read();
+        await link.click();
+        const after=await read();
+        const added=after.ga.slice(before.ga.length);
+        assert.equal(added.filter(x=>x[1]==='whatsapp_click').length,audience?1:0,'GA WhatsApp click '+route);
+        assert.equal(added.filter(x=>x[1]==='format_guide_whatsapp_open').length,audience?1:0,'GA guide diagnostic '+route);
+        assert.equal(added.filter(x=>x[1]==='contact_intent').length,audience?1:0,'GA intent '+route);
+        assert.equal(added.filter(x=>x[1]==='generate_lead').length,audience?1:0,'GA unique lead '+route);
+        assert.equal(after.meta.length-before.meta.length,marketing?1:0,'Meta Lead per actual guide click '+route+' consent '+audience+'/'+marketing);
+        // A second click is a separate intent, but must not become a second GA session lead.
+        await link.click();
+        const again=await read(),second=again.ga.slice(after.ga.length);
+        assert.equal(second.filter(x=>x[1]==='contact_intent').length,audience?1:0);
+        assert.equal(second.filter(x=>x[1]==='generate_lead').length,0);
+        assert.equal(again.meta.length-after.meta.length,marketing?1:0);
+        results.push({growth:'guide click integrity',route,width,audience,marketing});
+      }finally{await c.close();}
+    }
+  }
 }finally{await browser.close();}
 fs.writeFileSync(out+'/metrics.json',JSON.stringify(results,null,2));
 console.log('COMMERCIAL_BROWSER_OK',results.length);
