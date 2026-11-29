@@ -233,3 +233,8 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: text/css; charset=utf-8
+
+/assets/analytics.v64342.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: text/javascript; charset=utf-8

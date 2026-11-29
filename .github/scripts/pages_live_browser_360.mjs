@@ -128,7 +128,7 @@ try{
         assert(state.domReady!==null && state.domReady<=15000,'DOM readiness budget');
         phase='mobile dock';
         let dockChecks=0;
-        if(['6.43.39','6.43.40','6.43.41'].includes(observedVersion) && width===390 && await page.locator('body:not(.norte-home) .device-dock').count()){
+        if(['6.43.39','6.43.40','6.43.41','6.43.42'].includes(observedVersion) && width===390 && await page.locator('body:not(.norte-home) .device-dock').count()){
           const dock=page.locator('.device-dock');
           await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           await page.waitForFunction(()=>{const e=document.querySelector('.device-dock');return !e.classList.contains('is-visible')&&getComputedStyle(e).visibility==='hidden'&&getComputedStyle(e).pointerEvents==='none';},{},{timeout:3000});
@@ -143,12 +143,12 @@ try{
         }
         phase='Atlas local';
         let atlasChecks=0;
-        if(['6.43.40','6.43.41'].includes(observedVersion) && await page.locator('main.atlas-local').count()){
+        if(['6.43.40','6.43.41','6.43.42'].includes(observedVersion) && await page.locator('main.atlas-local').count()){
           const main=page.locator('main.atlas-local');
           assert.equal(await main.locator('.atlas-communes a').count(),7,'Atlas local navigation');
           assert.equal(await main.locator('a[data-track="cta_local_availability"]').count(),2,'Atlas contact tracking');
           assert.equal(await main.locator('.atlas-iri-feature a').count(),1,'optional IRI link');
-          if(observedVersion==='6.43.41'){
+          if(['6.43.41','6.43.42'].includes(observedVersion)){
             assert.equal(await main.locator('.atlas-report-spread').count(),1,'Signature report spread');
             assert.equal(await main.locator('.atlas-report-page li').count(),5,'IRI five assessment areas');
             assert.equal(await main.locator('.atlas-method .atlas-step').count(),3,'session decision stages');
@@ -199,10 +199,10 @@ try{
           await page.locator('.site-header .brand').screenshot({path:out+'/brand-'+width+'.png'});
           await page.locator('.site-footer .footer-brand').screenshot({path:out+'/footer-brand-'+width+'.png'});
         }
-        if(['6.43.39','6.43.40','6.43.41'].includes(observedVersion) && (width===390||width===1440) && ['/entrenador-personal-las-condes/','/entrenador-personal-vitacura/','/entrenamiento-personal-providencia/','/en/personal-trainer-las-condes/'].includes(route)){
+        if(['6.43.39','6.43.40','6.43.41','6.43.42'].includes(observedVersion) && (width===390||width===1440) && ['/entrenador-personal-las-condes/','/entrenador-personal-vitacura/','/entrenamiento-personal-providencia/','/en/personal-trainer-las-condes/'].includes(route)){
           const name=route.replace(/^\//,'').replace(/\/$/,'').replaceAll('/','-');
-          await page.locator(['6.43.40','6.43.41'].includes(observedVersion)?'.atlas-cover':'.hero').screenshot({path:out+'/local-'+name+'-'+width+'.png',timeout:8000});
-          if(observedVersion==='6.43.41'&&route==='/entrenador-personal-las-condes/')await page.locator('.atlas-iri-feature').screenshot({path:out+'/local-iri-'+width+'.png',timeout:8000});
+          await page.locator(['6.43.40','6.43.41','6.43.42'].includes(observedVersion)?'.atlas-cover':'.hero').screenshot({path:out+'/local-'+name+'-'+width+'.png',timeout:8000});
+          if(['6.43.41','6.43.42'].includes(observedVersion)&&route==='/entrenador-personal-las-condes/')await page.locator('.atlas-iri-feature').screenshot({path:out+'/local-iri-'+width+'.png',timeout:8000});
         }
         results.push({route,width,...state,accessibility,keyboardChecks,dockChecks,atlasChecks});
         },45000,route+' '+width);
@@ -231,7 +231,7 @@ if(failures.length)throw new Error(JSON.stringify(failures.slice(0,10)));
 assert.equal(results.length,routes.length*widths.length,'incomplete route/viewport audit');
 if(strictA11y){
   assert(results.some(x=>x.keyboardChecks>0),'keyboard checks missing');
-  if(['6.43.39','6.43.40','6.43.41'].includes(observedVersion))assert(results.some(x=>x.dockChecks>0),'mobile dock checks missing');
-  if(['6.43.40','6.43.41'].includes(observedVersion))assert.equal(results.filter(x=>x.atlasChecks===1).length,42,'Incomplete bilingual Atlas route checks');
+  if(['6.43.39','6.43.40','6.43.41','6.43.42'].includes(observedVersion))assert(results.some(x=>x.dockChecks>0),'mobile dock checks missing');
+  if(['6.43.40','6.43.41','6.43.42'].includes(observedVersion))assert.equal(results.filter(x=>x.atlasChecks===1).length,42,'Incomplete bilingual Atlas route checks');
   assert.equal(accessibility.length,0,'Accessibility regression: '+JSON.stringify(accessibility.slice(0,8)));
 }

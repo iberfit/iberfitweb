@@ -156,6 +156,26 @@ def check():
         inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
         assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"norte-atlas-local.v2.css")}
         print("ATLAS_SIGNATURE_SCOPE_OK: 14 exact bilingual pages; identical shell, links and FAQ; nonlocal pages untouched")
+    if (ROOT/"VERSION").read_text().strip()=="6.43.42":
+        certified="9e80c9c43c0eb7feb8af2da86034c1bf7e0080f2"
+        old=b"/assets/analytics.v64323.js"
+        new=b"/assets/analytics.v64342.js"
+        for p in pages:
+            prior=subprocess.check_output(["git","show",certified+":"+p.as_posix()])
+            assert prior.count(old)==1 and p.read_bytes()==prior.replace(old,new),("Non-analytics page change",p)
+        prior_js=subprocess.check_output(["git","show",certified+":"+str(ASSETS/"analytics.v64323.js")])
+        before=b'["whatsapp_click","contact_email_click","format_guide_whatsapp_open"].includes(e)'
+        after=b'["whatsapp_click","contact_email_click"].includes(e)'
+        assert prior_js.count(before)==1
+        assert (ASSETS/"analytics.v64342.js").read_bytes()==prior_js.replace(before,after)
+        old_headers=subprocess.check_output(["git","show",certified+":"+str(ROOT/"_headers")])
+        assert (ROOT/"_headers").read_bytes()==old_headers+b"\n/assets/analytics.v64342.js\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n  Content-Type: text/javascript; charset=utf-8\n"
+        expected={p.as_posix() for p in pages}|{str(ROOT/p) for p in ("VERSION","CHANGELOG.md","_headers","assets/analytics.v64342.js")}
+        changed=set(subprocess.check_output(["git","diff","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert changed==expected,("Growth P1 scope drift",changed-expected,expected-changed)
+        inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"analytics.v64342.js")}
+        print("GROWTH_META_SCOPE_OK: 33 exact pages; only script URL changed, previous asset preserved")
     manifest=json.loads((ROOT/"manifest.webmanifest").read_text())
     assert len(manifest["icons"])==4
     assert {i["purpose"] for i in manifest["icons"]}=={"any","maskable"}

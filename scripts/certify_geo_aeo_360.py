@@ -111,6 +111,10 @@ def main():
                 original=actual
             else:
                 original=subprocess.check_output(["git","show","c58d85dcdc98e4d52b636d247b7daa5f13185112:"+str(ROOT/path)])
+        if version == "6.43.42":
+            original=subprocess.check_output(["git","show","9e80c9c43c0eb7feb8af2da86034c1bf7e0080f2:"+str(ROOT/path)])
+            assert original.count(b"/assets/analytics.v64323.js")==1
+            original=original.replace(b"/assets/analytics.v64323.js",b"/assets/analytics.v64342.js")
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
