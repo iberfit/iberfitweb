@@ -73,7 +73,7 @@ def last_content_change(page: Path) -> str:
     old = b"/assets/analytics.v64323.js"
     new = b"/assets/analytics.v64342.js"
     actual = page.read_bytes()
-    if actual.count(new) == 1:
+    if actual.count(new) == 1 and git_output("ls-tree", baseline, "--", relative):
         prior = subprocess.run(
             ["git", "-C", str(ROOT), "show", baseline + ":" + relative],
             capture_output=True, check=True,
