@@ -1,9 +1,7 @@
 {
   "schema": 1,
-  "mode": "production",
-  "source": "9e80c9c43c0eb7feb8af2da86034c1bf7e0080f2",
-  "version": "6.43.41",
-  "previous_id": "40ca024c-15fe-473e-8f2b-d85cb09e1a12",
-  "preview_id": "672494fa-fc6f-4ae4-8e03-922e46119f8d",
-  "approval": "Propietario aprobó la dirección Atlas Signature y solicitó continuar la publicación. Preview certificada en Actions 46181178019. Revisión visual final y autorización efectiva mediante entorno protegido web-production."
+  "mode": "preview",
+  "source": "ceb04f554b1076b3e71f5a5c34ed80ae875dea52",
+  "version": "6.43.42",
+  "previous_id": "b047fd1f-2669-4cf7-97ae-7bc7db91d424"
 }

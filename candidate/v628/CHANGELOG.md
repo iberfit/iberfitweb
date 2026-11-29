@@ -1,3 +1,9 @@
+## 6.43.42 — Growth P1 · integridad de medición (candidata)
+
+- Evita el doble evento Meta Lead en el clic de WhatsApp del orientador; mantiene los eventos GA4, consentimiento y atribución existentes.
+- Activo analítico inmutable versionado; 33 páginas solo cambian la URL del script. Contrato exacto contra Atlas Signature 6.43.41 y auditoría de navegador preservada.
+- Pruebas de clic real ES/EN con cuatro combinaciones de consentimiento y bloqueo de tráfico externo. Pendiente certificación y publicación protegida.
+
 ## 6.43.41 — Atlas local · refinamiento Signature (candidata)
 
 - Afinada la jerarquía de portada y el encuadre fotográfico de las 14 páginas locales. Mensajes de apertura propios de cada comuna, sin inventar cobertura ni disponibilidad.

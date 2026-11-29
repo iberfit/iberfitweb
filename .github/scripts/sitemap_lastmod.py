@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Update candidate/v628/sitemap.xml using actual HTML modification dates.
 
-Use committed per-page Git history, not the build date. An uncommitted HTML
+Use committed per-page Git history, not the build date. The exact approved
+analytics-only migration preserves the prior editorial lastmod. An uncommitted HTML
 change in the current release is dated to the UTC release day. This tool
 does not update unrelated URLs or touch any page content.
 
@@ -64,6 +65,25 @@ def page_for_url(url: str) -> Path:
 
 def last_content_change(page: Path) -> str:
     relative = page.relative_to(ROOT).as_posix()
+    # Approved analytics-only migration: exact byte comparison, not a date
+    # exemption for arbitrary edits. Keep the prior editorial date only while
+    # this page equals certified Atlas with exactly the new script URL.
+    # Any other edit (including text, metadata or links) uses normal history.
+    baseline = "9e80c9c43c0eb7feb8af2da86034c1bf7e0080f2"
+    old = b"/assets/analytics.v64323.js"
+    new = b"/assets/analytics.v64342.js"
+    actual = page.read_bytes()
+    if actual.count(new) == 1 and git_output("ls-tree", baseline, "--", relative):
+        prior = subprocess.run(
+            ["git", "-C", str(ROOT), "show", baseline + ":" + relative],
+            capture_output=True, check=True,
+        ).stdout
+        if prior.count(old) == 1 and actual == prior.replace(old, new):
+            change = git_output("log", "-1", "--format=%cs", baseline, "--", relative)
+            parsed = date.fromisoformat(change)
+            if parsed > datetime.now(timezone.utc).date():
+                raise ValueError(f"Future-dated editorial baseline: {relative} -> {change}")
+            return parsed.isoformat()
     status = git_output("status", "--porcelain", "--", relative)
     if status:
         # Changed in this release but not yet committed: date of publication.

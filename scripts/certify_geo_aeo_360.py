@@ -98,19 +98,21 @@ def main():
             assert original.count(b"/assets/norte-institutional-finish.v1.css")==1
             original=original.replace(b"/assets/norte-institutional-finish.v1.css",b"/assets/norte-institutional-finish.v2.css")
         if version == "6.43.40":
-            import hashlib
             if path == "entrenador-personal-las-condes/index.html":
                 assert hashlib.sha1(b"blob "+str(len(actual)).encode()+b"\0"+actual).hexdigest()=="973d6ebd10554c6e5fc7a01641f6a3e30ff797e5", "Atlas Las Condes bytes changed"
                 original=actual
             else:
                 original=subprocess.check_output(["git","show","cd7da679971eae4d0a64ae220a45025eeaf6a6c5:"+str(ROOT/path)])
         if version == "6.43.41":
-            import hashlib
             if path == "entrenador-personal-las-condes/index.html":
                 assert hashlib.sha1(b"blob "+str(len(actual)).encode()+b"\0"+actual).hexdigest()=="096feeed7c75f25f02241ad777a8fad93fa594a1", "Atlas Signature Las Condes bytes changed"
                 original=actual
             else:
                 original=subprocess.check_output(["git","show","c58d85dcdc98e4d52b636d247b7daa5f13185112:"+str(ROOT/path)])
+        if version == "6.43.42":
+            original=subprocess.check_output(["git","show","9e80c9c43c0eb7feb8af2da86034c1bf7e0080f2:"+str(ROOT/path)])
+            assert original.count(b"/assets/analytics.v64323.js")==1
+            original=original.replace(b"/assets/analytics.v64323.js",b"/assets/analytics.v64342.js")
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
