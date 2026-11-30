@@ -1,7 +1,9 @@
 {
   "schema": 1,
-  "mode": "preview",
+  "mode": "production",
   "source": "ceb04f554b1076b3e71f5a5c34ed80ae875dea52",
   "version": "6.43.42",
-  "previous_id": "b047fd1f-2669-4cf7-97ae-7bc7db91d424"
+  "previous_id": "b047fd1f-2669-4cf7-97ae-7bc7db91d424",
+  "preview_id": "5a87b046-dc67-4373-9095-93392814b7ad",
+  "approval": "Continuación del macrobloque Growth P1 solicitada por propietario. Corrección certificada en Actions 46320454312 y preview 46324093420. Autorización efectiva de producción mediante entorno protegido web-production."
 }
