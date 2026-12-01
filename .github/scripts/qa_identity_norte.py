@@ -46,6 +46,20 @@ def institutional_footer(html):
     assert count == 1, ("Expected one footer signature", count)
     return result
 
+def growth_home_metadata(html, name):
+    """Only the approved search description; preserve all other bytes."""
+    descriptions = {
+        "index.html": ("Diagnóstico, planificación, control y seguimiento. Entrenamiento presencial en comunas seleccionadas de Santiago y entrenamiento personal online desde cualquier lugar.", "Entrenamiento personal a domicilio en Santiago, híbrido y online. Diagnóstico, planificación, control y seguimiento profesional, adaptados a ti."),
+        "en/index.html": ("Assessment, individual planning and ongoing review. In-person training in selected areas of Santiago and online personal training worldwide.", "Personal training at home in selected areas of Santiago, hybrid and online. Professional assessment, individual planning and ongoing review."),
+    }
+    if name not in descriptions:
+        return html
+    before, after = descriptions[name]
+    old = ('<meta content="' + before + '" name="description"/>').encode("utf-8")
+    new = ('<meta content="' + after + '" name="description"/>').encode("utf-8")
+    assert html.count(old) == 1, ("Unexpected description", name)
+    return html.replace(old, new)
+
 def check():
     if tuple(map(int,(ROOT/"VERSION").read_text().strip().split("."))) < (6,43,37): return
     original = Path("brand/2027/Principal_Dorado.svg").read_bytes()
@@ -176,6 +190,24 @@ def check():
         inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
         assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory|{str(ASSETS/"analytics.v64342.js")}
         print("GROWTH_META_SCOPE_OK: 33 exact pages; only script URL changed, previous asset preserved")
+    if (ROOT/"VERSION").read_text().strip()=="6.43.43":
+        certified="ceb04f554b1076b3e71f5a5c34ed80ae875dea52"
+        for p in pages:
+            prior=subprocess.check_output(["git","show",certified+":"+p.as_posix()])
+            assert p.read_bytes()==growth_home_metadata(prior,p.relative_to(ROOT).as_posix()),("Unexpected change outside SEO description",p)
+        expected={str(ROOT/p) for p in ("index.html","en/index.html","VERSION","CHANGELOG.md","sitemap.xml")}
+        changed=set(subprocess.check_output(["git","diff","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert changed==expected,("Growth home metadata scope drift",changed-expected,expected-changed)
+        inventory=set(subprocess.check_output(["git","ls-tree","-r","--name-only",certified,"--",str(ROOT)],text=True).splitlines())
+        assert {p.as_posix() for p in ROOT.rglob("*") if p.is_file()}==inventory
+        old_sitemap=ET.fromstring(subprocess.check_output(["git","show",certified+":"+str(ROOT/"sitemap.xml")]))
+        new_sitemap=ET.parse(ROOT/"sitemap.xml").getroot()
+        for url in (old_sitemap,new_sitemap):
+            for item in url:
+                if item.find("{*}loc").text in ("https://iberfit.cl/","https://iberfit.cl/en/"):
+                    item.find("{*}lastmod").text="approved"
+        assert ET.tostring(old_sitemap)==ET.tostring(new_sitemap),"Unrelated sitemap change"
+        print("GROWTH_HOME_METADATA_OK: 2 approved descriptions; 33 pages visually identical, all other public assets preserved")
     manifest=json.loads((ROOT/"manifest.webmanifest").read_text())
     assert len(manifest["icons"])==4
     assert {i["purpose"] for i in manifest["icons"]}=={"any","maskable"}
