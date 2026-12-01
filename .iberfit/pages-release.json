@@ -1,7 +1,9 @@
 {
   "schema": 1,
-  "mode": "preview",
+  "mode": "production",
   "source": "a216a4b06b7717b4ba8998f2b9fcced2fea04b6d",
   "version": "6.43.43",
-  "previous_id": "f787d640-db28-43e1-b6b7-f3197d3d0ca6"
+  "previous_id": "f787d640-db28-43e1-b6b7-f3197d3d0ca6",
+  "preview_id": "e6c72fca-6822-42a5-90b0-3a59e0890e38",
+  "approval": "Propietario aprobó preservar estética y lema y optimizar descripción SEO; autorización efectiva mediante entorno protegido web-production. Preview certificada Actions 46546584864."
 }
