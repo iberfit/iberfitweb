@@ -1,3 +1,9 @@
+## 6.43.43 — Growth · descripción SEO de portada ES/EN (candidata)
+
+- Descripción de búsqueda que explicita entrenamiento a domicilio, híbrido y online. Títulos de marca, lema, contenido visible, enlaces, datos estructurados y metadatos sociales intactos.
+- Contrato de bytes exactos contra 6.43.42; fechas lastmod de las dos portadas actualizadas mediante historial Git, resto de rutas preservadas.
+- Mantiene los controles Atlas y las pruebas de integridad de conversión. Pendiente certificación y publicación protegida.
+
 ## 6.43.42 — Growth P1 · integridad de medición (candidata)
 
 - Evita el doble evento Meta Lead en el clic de WhatsApp del orientador; mantiene los eventos GA4, consentimiento y atribución existentes.

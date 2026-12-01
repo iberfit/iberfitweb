@@ -1,9 +1,7 @@
 {
   "schema": 1,
-  "mode": "production",
-  "source": "ceb04f554b1076b3e71f5a5c34ed80ae875dea52",
-  "version": "6.43.42",
-  "previous_id": "b047fd1f-2669-4cf7-97ae-7bc7db91d424",
-  "preview_id": "5a87b046-dc67-4373-9095-93392814b7ad",
-  "approval": "Continuación del macrobloque Growth P1 solicitada por propietario. Corrección certificada en Actions 46320454312 y preview 46324093420. Autorización efectiva de producción mediante entorno protegido web-production."
+  "mode": "preview",
+  "source": "a216a4b06b7717b4ba8998f2b9fcced2fea04b6d",
+  "version": "6.43.43",
+  "previous_id": "f787d640-db28-43e1-b6b7-f3197d3d0ca6"
 }
