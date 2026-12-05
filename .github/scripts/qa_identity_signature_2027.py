@@ -10,6 +10,8 @@ VERSION="6.43.44"
 MANIFEST=Path("brand/2027/web-signature-migration.json")
 MASTERS=Path("brand/2027/signature-icons")
 A=ROOT/"assets"
+CSS_OLD="ux.v64322.norte.css"
+CSS_NEW="ux.v64322.signature-2027.css"
 CHANGELOG=b"## 6.43.44 \xe2\x80\x94 Identidad oficial 2027 (candidata)\n\n- Sustituci\xc3\xb3n exclusiva de firmas, isotipos y accesos directos Signature; URLs versionadas y preservaci\xc3\xb3n de los activos hist\xc3\xb3ricos.\n- Contenido, estructura, SEO, accesibilidad, enlaces y funcionalidad preservados. Certificaci\xc3\xb3n y publicaci\xc3\xb3n protegidas pendientes.\n\n"
 
 def git(*args):
@@ -29,7 +31,7 @@ def digest(b): return hashlib.sha256(b).hexdigest()
 def transform(b):
     for a in specs():
         b=b.replace(("/assets/"+a["old"]).encode(),("/assets/"+a["destination"]).encode())
-    return b
+    return b.replace(("/assets/"+CSS_OLD).encode(),("/assets/"+CSS_NEW).encode())
 
 def verify_assets():
     for a in specs():
@@ -48,6 +50,8 @@ def verify_assets():
         assert new[:9]==g and new[9:]==old[8:] and len(new)==16
     for n in ("icon-signature-2027.svg","icon-signature-2027-maskable.svg"):
         assert paths(A/n)==g
+    assert (A/CSS_NEW).read_bytes()==transform(prior(A/CSS_OLD))
+    assert (A/CSS_OLD).read_bytes()==prior(A/CSS_OLD)
     m=json.loads(transform(prior(ROOT/"manifest.webmanifest")))
     assert len(m["icons"])==4
     for i in m["icons"]:
@@ -103,9 +107,12 @@ def active_reference_check(pages):
         names.update(re.findall(rb'/assets/[^"\'\s<>),]+\.(?:css|js)',data))
     for name in names:
         p=ROOT/name.decode().lstrip("/")
-        if p.is_file():
+        if p==A/CSS_NEW and not p.exists():
+            b=transform(prior(A/CSS_OLD))
+        else:
+            assert p.is_file(),("Missing active asset",str(p))
             b=p.read_bytes()
-            assert transform(b)==b,("Identity reference in active immutable CSS/JS; review separately",str(p))
+        assert transform(b)==b,("Identity reference in active immutable CSS/JS; review separately",str(p))
     print("SIGNATURE_ACTIVE_CSS_JS_OK",len(names))
 
 def apply(binary_dir):
@@ -125,6 +132,7 @@ def apply(binary_dir):
     for a in specs():
         target=A/a["destination"]
         if target.suffix!=".svg":target.write_bytes((binary_dir/target.name).read_bytes())
+    (A/CSS_NEW).write_bytes(transform(prior(A/CSS_OLD)))
     for p,b in pages.items():p.write_bytes(b)
     (ROOT/"manifest.webmanifest").write_bytes(transform(prior(ROOT/"manifest.webmanifest")))
     (ROOT/"VERSION").write_text(VERSION+"\n")
@@ -141,13 +149,14 @@ def check():
     assert (ROOT/"CHANGELOG.md").read_bytes()==CHANGELOG+prior(ROOT/"CHANGELOG.md")
     verify_assets()
     expected={p.as_posix() for p in pages}|{(ROOT/n).as_posix() for n in ("VERSION","CHANGELOG.md","manifest.webmanifest")}|{(A/a["destination"]).as_posix() for a in specs()}
+    expected.add((A/CSS_NEW).as_posix())
     actual=set(git("diff","--name-only",BASE,"--",str(ROOT)).decode().splitlines())
     assert actual==expected,("Unexpected public changes",actual-expected,expected-actual)
     original=set(git("ls-tree","-r","--name-only",BASE,"--",str(ROOT)).decode().splitlines())
     inventory={p.as_posix() for p in ROOT.rglob("*") if p.is_file()}
-    assert inventory==original|{(A/a["destination"]).as_posix() for a in specs()}
+    assert inventory==original|{(A/a["destination"]).as_posix() for a in specs()}|{(A/CSS_NEW).as_posix()}
     assert (ROOT/"sitemap.xml").read_bytes()==prior(ROOT/"sitemap.xml")
-    print("SIGNATURE_IDENTITY_OK: 33 exact pages; 14 verified new assets; historical assets and sitemap unchanged")
+    print("SIGNATURE_IDENTITY_OK: 33 exact pages; 14 verified brand assets plus exact versioned CSS; historical assets and sitemap unchanged")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
