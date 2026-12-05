@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "staging-only; no active URL migration or publication",
+  "prior_release": "6.43.43",
+  "prior_source": "0c2c75e9b7d162110a15caa1e1c66f7a13c74448",
+  "asset_root": "candidate/v628/assets/",
+  "assets": [
+    {
+      "old": "iberfit-firma-norte-claro.svg",
+      "destination": "iberfit-firma-oficial-2027-claro.svg",
+      "source": "identidad/iberfit-firma-oficial-claro.svg",
+      "sha256": "1cf80e5d32a36a235ff30aed74546422a1c08e6021dfb5509417ff29d96c8473"
+    },
+    {
+      "old": "iberfit-firma-norte-oscuro.svg",
+      "destination": "iberfit-firma-oficial-2027-oscuro.svg",
+      "source": "identidad/iberfit-firma-oficial-oscuro.svg",
+      "sha256": "40d81fbfc19028a35fe7bb4bd0bc74ca3dc3e3b9f141e9f55dd45c3a5ac2bf27"
+    },
+    {
+      "old": "iberfit-isotipo-norte-dorado.svg",
+      "destination": "iberfit-isotipo-oficial-2027-dorado.svg",
+      "source": "identidad/iberfit-isotipo-oficial-dorado.svg",
+      "sha256": "54324a9d28c5ff670306f724a0a5a54017885e9a0a6860c7d0130596460a9353"
+    },
+    {
+      "old": "iberfit-isotipo-norte-verde.svg",
+      "destination": "iberfit-isotipo-oficial-2027-verde.svg",
+      "source": "identidad/iberfit-isotipo-oficial-verde.svg",
+      "sha256": "8e3272e5a23e3d76ecce09c2afe5ec44c0b6eec8230ebb1970acefbedcd487a2"
+    },
+    {
+      "old": "icon-norte.svg",
+      "destination": "icon-signature-2027.svg",
+      "source": "iconos/any.svg",
+      "sha256": "3dca5a6077cdf162ab320b48f44258f80b974a9e75e12655369bf1f1f2d67bde"
+    },
+    {
+      "old": "icon-norte-maskable.svg",
+      "destination": "icon-signature-2027-maskable.svg",
+      "source": "iconos/maskable.svg",
+      "sha256": "cc13bfccb26277b910ccd6f6b73d17c1918319e11a7752ac842745c80ec94bbd"
+    },
+    {
+      "old": "favicon-norte.ico",
+      "destination": "favicon-signature-2027.ico",
+      "source": "iconos/favicon.ico",
+      "sha256": "6fd153164be5f13d6d558e280b6a64fc1025b7b29ef232aa7784c2eaee3977cc"
+    },
+    {
+      "old": "favicon-norte-48x48.png",
+      "destination": "favicon-signature-2027-48x48.png",
+      "source": "iconos/favicon-48.png",
+      "sha256": "795d719c0178280630e371a9ff9cc408c33ce362d08eb8792fc7efb96d1046ec"
+    },
+    {
+      "old": "favicon-norte-96x96.png",
+      "destination": "favicon-signature-2027-96x96.png",
+      "source": "iconos/favicon-96.png",
+      "sha256": "f7ca1b48a28dbe92d5024bd155cdd5dccc671cef931379c28e9f6b3327db346f"
+    },
+    {
+      "old": "favicon-norte-192x192.png",
+      "destination": "favicon-signature-2027-192x192.png",
+      "source": "iconos/any-192.png",
+      "sha256": "ec3dd193128b1d978e42254a7ed2f80220dad43bdcf272cb9271cc4c742c158f"
+    },
+    {
+      "old": "favicon-norte-512x512.png",
+      "destination": "favicon-signature-2027-512x512.png",
+      "source": "iconos/any-512.png",
+      "sha256": "77299fe14680fca7f1c6985e59b4f5d7a86f75057f8e7aa9513fb1de0ec34ae7"
+    },
+    {
+      "old": "apple-touch-icon-norte.png",
+      "destination": "apple-touch-icon-signature-2027.png",
+      "source": "iconos/apple-180.png",
+      "sha256": "ea0e65301095bea0672485de3f112aa4ebdb0f00c39ff5eb8b78821dbd933fac"
+    },
+    {
+      "old": "icon-norte-maskable-192.png",
+      "destination": "icon-signature-2027-maskable-192.png",
+      "source": "iconos/maskable-192.png",
+      "sha256": "54956ec21716df7fae106fd5cd1d4c916520b628533550f05fe3655d6f9b9248"
+    },
+    {
+      "old": "icon-norte-maskable-512.png",
+      "destination": "icon-signature-2027-maskable-512.png",
+      "source": "iconos/maskable-512.png",
+      "sha256": "31b6407afe154bd5cad6e9c040e635ae86a599f40804b9ad72a944ac9279dec4"
+    }
+  ],
+  "policy": "Versioned URLs avoid 30-day cache. Preserve old paths and historical guards. Switch all live consumers atomically only after all binaries and new release guard are present. Source provenance: approved generated raster, reconstructed vector candidate. No changes to commercial copy, layout, functionality, SEO other than logo asset URLs."
+}
