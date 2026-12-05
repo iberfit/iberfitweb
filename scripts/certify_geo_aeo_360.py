@@ -116,6 +116,9 @@ def main():
         if version == "6.43.43":
             original=subprocess.check_output(["git","show","ceb04f554b1076b3e71f5a5c34ed80ae875dea52:"+str(ROOT/path)])
             original=runpy.run_path(".github/scripts/qa_identity_norte.py")["growth_home_metadata"](original,path)
+        if version == "6.43.44":
+            original = subprocess.check_output(["git","show","0c2c75e9b7d162110a15caa1e1c66f7a13c74448:"+str(ROOT/path)])
+            original = runpy.run_path(".github/scripts/qa_identity_signature_2027.py")["transform"](original)
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
