@@ -1,7 +1,9 @@
 {
   "schema": 1,
-  "mode": "preview",
+  "mode": "production",
   "source": "7a4364bc2676e601657cc05f76518b3688aba1b4",
   "version": "6.43.44",
-  "previous_id": "87b61287-613c-438d-9d7d-f8262dbf3c8d"
+  "previous_id": "87b61287-613c-438d-9d7d-f8262dbf3c8d",
+  "preview_id": "d717391c-1243-498b-976d-83573ed5a9c7",
+  "approval": "Dirección aprobó la nueva identidad y solicitó continuar la integración web. Preview certificada Actions 47479672838. Autorización efectiva de producción mediante entorno protegido web-production."
 }
