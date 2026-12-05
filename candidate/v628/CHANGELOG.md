@@ -1,3 +1,8 @@
+## 6.43.44 — Identidad oficial 2027 (candidata)
+
+- Sustitución exclusiva de firmas, isotipos y accesos directos Signature; URLs versionadas y preservación de los activos históricos.
+- Contenido, estructura, SEO, accesibilidad, enlaces y funcionalidad preservados. Certificación y publicación protegidas pendientes.
+
 ## 6.43.43 — Growth · descripción SEO de portada ES/EN (candidata)
 
 - Descripción de búsqueda que explicita entrenamiento a domicilio, híbrido y online. Títulos de marca, lema, contenido visible, enlaces, datos estructurados y metadatos sociales intactos.
