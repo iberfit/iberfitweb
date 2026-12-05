@@ -15,6 +15,7 @@ if(process.env.EXPECTED_VERSION)assert.equal(observedVersion,process.env.EXPECTE
 const [major,minor,patch]=observedVersion.split('.').map(Number);
 const identity2027=major>6||(major===6&&(minor>43||(minor===43&&patch>=36)));
 const identityNorte=major>6||(major===6&&(minor>43||(minor===43&&patch>=37)));
+const identitySignature=observedVersion==='6.43.44';
 const strictA11y=major>6||(major===6&&(minor>43||(minor===43&&patch>=33)));
 const sitemap = await fetch(new URL('/sitemap.xml',base));
 assert(sitemap.ok,'sitemap unavailable');
@@ -102,7 +103,7 @@ try{
             await page.waitForFunction(e=>e.complete&&e.naturalWidth>0&&!!e.currentSrc,await mark.elementHandle(),{timeout:8000});
             phase='brand mark '+i+' decode';
             await deadline(()=>mark.evaluate(e=>e.decode()),8000,phase);
-            assert(await mark.evaluate((e,norte)=>{const path=new URL(e.currentSrc).pathname;return e.complete&&e.naturalWidth>0&&e.naturalHeight>0&&getComputedStyle(e).objectFit==='contain'&&(norte?Math.abs(e.naturalWidth/e.naturalHeight-660/140)<.05&&path==='/assets/iberfit-firma-norte-'+(e.closest('.site-footer')?'oscuro':'claro')+'.svg':e.naturalWidth===e.naturalHeight&&path==='/assets/iberfit-isotipo-2027.svg')},identityNorte),'brand geometry or source');
+            assert(await mark.evaluate((e,{norte,signature})=>{const path=new URL(e.currentSrc).pathname;return e.complete&&e.naturalWidth>0&&e.naturalHeight>0&&getComputedStyle(e).objectFit==='contain'&&(norte?Math.abs(e.naturalWidth/e.naturalHeight-660/140)<.05&&path==='/assets/iberfit-firma-'+(signature?'oficial-2027-':'norte-')+(e.closest('.site-footer')?'oscuro':'claro')+'.svg':e.naturalWidth===e.naturalHeight&&path==='/assets/iberfit-isotipo-2027.svg')},{norte:identityNorte,signature:identitySignature}),'brand geometry or source');
           }
           if(route==='/'&&width===390){
             const icons=await page.evaluate(async()=>{
@@ -114,7 +115,7 @@ try{
               }));
             });
             assert.equal(icons.length,identityNorte?4:2);
-            for(const [src,size,declared,purpose] of icons){assert(identityNorte?/\/(?:favicon-norte-|icon-norte-maskable-)/.test(src):src.includes('favicon-2027-'));assert.equal(size,declared);if(identityNorte)assert(['any','maskable'].includes(purpose))}
+            for(const [src,size,declared,purpose] of icons){assert(identitySignature?/\/(?:favicon-signature-2027-|icon-signature-2027-maskable-)/.test(src):identityNorte?/\/(?:favicon-norte-|icon-norte-maskable-)/.test(src):src.includes('favicon-2027-'));assert.equal(size,declared);if(identityNorte)assert(['any','maskable'].includes(purpose))}
             if(identityNorte)assert.equal(icons.filter(i=>i[3]==='maskable').length,2);
           }
         }
@@ -128,7 +129,7 @@ try{
         assert(state.domReady!==null && state.domReady<=15000,'DOM readiness budget');
         phase='mobile dock';
         let dockChecks=0;
-        if(['6.43.39','6.43.40','6.43.41','6.43.42','6.43.43'].includes(observedVersion) && width===390 && await page.locator('body:not(.norte-home) .device-dock').count()){
+        if(['6.43.39','6.43.40','6.43.41','6.43.42','6.43.43','6.43.44'].includes(observedVersion) && width===390 && await page.locator('body:not(.norte-home) .device-dock').count()){
           const dock=page.locator('.device-dock');
           await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           await page.waitForFunction(()=>{const e=document.querySelector('.device-dock');return !e.classList.contains('is-visible')&&getComputedStyle(e).visibility==='hidden'&&getComputedStyle(e).pointerEvents==='none';},{},{timeout:3000});
@@ -143,12 +144,12 @@ try{
         }
         phase='Atlas local';
         let atlasChecks=0;
-        if(['6.43.40','6.43.41','6.43.42','6.43.43'].includes(observedVersion) && await page.locator('main.atlas-local').count()){
+        if(['6.43.40','6.43.41','6.43.42','6.43.43','6.43.44'].includes(observedVersion) && await page.locator('main.atlas-local').count()){
           const main=page.locator('main.atlas-local');
           assert.equal(await main.locator('.atlas-communes a').count(),7,'Atlas local navigation');
           assert.equal(await main.locator('a[data-track="cta_local_availability"]').count(),2,'Atlas contact tracking');
           assert.equal(await main.locator('.atlas-iri-feature a').count(),1,'optional IRI link');
-          if(['6.43.41','6.43.42','6.43.43'].includes(observedVersion)){
+          if(['6.43.41','6.43.42','6.43.43','6.43.44'].includes(observedVersion)){
             assert.equal(await main.locator('.atlas-report-spread').count(),1,'Signature report spread');
             assert.equal(await main.locator('.atlas-report-page li').count(),5,'IRI five assessment areas');
             assert.equal(await main.locator('.atlas-method .atlas-step').count(),3,'session decision stages');
@@ -199,10 +200,10 @@ try{
           await page.locator('.site-header .brand').screenshot({path:out+'/brand-'+width+'.png'});
           await page.locator('.site-footer .footer-brand').screenshot({path:out+'/footer-brand-'+width+'.png'});
         }
-        if(['6.43.39','6.43.40','6.43.41','6.43.42','6.43.43'].includes(observedVersion) && (width===390||width===1440) && ['/entrenador-personal-las-condes/','/entrenador-personal-vitacura/','/entrenamiento-personal-providencia/','/en/personal-trainer-las-condes/'].includes(route)){
+        if(['6.43.39','6.43.40','6.43.41','6.43.42','6.43.43','6.43.44'].includes(observedVersion) && (width===390||width===1440) && ['/entrenador-personal-las-condes/','/entrenador-personal-vitacura/','/entrenamiento-personal-providencia/','/en/personal-trainer-las-condes/'].includes(route)){
           const name=route.replace(/^\//,'').replace(/\/$/,'').replaceAll('/','-');
-          await page.locator(['6.43.40','6.43.41','6.43.42','6.43.43'].includes(observedVersion)?'.atlas-cover':'.hero').screenshot({path:out+'/local-'+name+'-'+width+'.png',timeout:8000});
-          if(['6.43.41','6.43.42','6.43.43'].includes(observedVersion)&&route==='/entrenador-personal-las-condes/')await page.locator('.atlas-iri-feature').screenshot({path:out+'/local-iri-'+width+'.png',timeout:8000});
+          await page.locator(['6.43.40','6.43.41','6.43.42','6.43.43','6.43.44'].includes(observedVersion)?'.atlas-cover':'.hero').screenshot({path:out+'/local-'+name+'-'+width+'.png',timeout:8000});
+          if(['6.43.41','6.43.42','6.43.43','6.43.44'].includes(observedVersion)&&route==='/entrenador-personal-las-condes/')await page.locator('.atlas-iri-feature').screenshot({path:out+'/local-iri-'+width+'.png',timeout:8000});
         }
         results.push({route,width,...state,accessibility,keyboardChecks,dockChecks,atlasChecks});
         },45000,route+' '+width);
@@ -231,7 +232,7 @@ if(failures.length)throw new Error(JSON.stringify(failures.slice(0,10)));
 assert.equal(results.length,routes.length*widths.length,'incomplete route/viewport audit');
 if(strictA11y){
   assert(results.some(x=>x.keyboardChecks>0),'keyboard checks missing');
-  if(['6.43.39','6.43.40','6.43.41','6.43.42','6.43.43'].includes(observedVersion))assert(results.some(x=>x.dockChecks>0),'mobile dock checks missing');
-  if(['6.43.40','6.43.41','6.43.42','6.43.43'].includes(observedVersion))assert.equal(results.filter(x=>x.atlasChecks===1).length,42,'Incomplete bilingual Atlas route checks');
+  if(['6.43.39','6.43.40','6.43.41','6.43.42','6.43.43','6.43.44'].includes(observedVersion))assert(results.some(x=>x.dockChecks>0),'mobile dock checks missing');
+  if(['6.43.40','6.43.41','6.43.42','6.43.43','6.43.44'].includes(observedVersion))assert.equal(results.filter(x=>x.atlasChecks===1).length,42,'Incomplete bilingual Atlas route checks');
   assert.equal(accessibility.length,0,'Accessibility regression: '+JSON.stringify(accessibility.slice(0,8)));
 }
