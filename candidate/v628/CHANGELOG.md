@@ -1,3 +1,9 @@
+## 6.43.47 — Acquisition Intelligence 360 (candidata)
+
+- Amplía la clasificación propia de fuentes a redes, vídeo y buscadores, conservando consentimiento, minimización y categorías históricas.
+- Pruebas de referencia, campañas, navegación, revocación y dominios engañosos. No modifica atribución nativa GA4 ni datos históricos.
+- HTML, sitemap, identidad, eventos de conversión y rutas preservados. Sin publicación automática.
+
 ## 6.43.46 — Authority & Distribution 360 · IndexNow (candidata)
 
 - Integra IndexNow en el ciclo protegido de publicación para notificar a Bing y motores participantes únicamente después de una publicación de producción verificada.
