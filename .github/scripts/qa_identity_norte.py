@@ -61,9 +61,14 @@ def growth_home_metadata(html, name):
     return html.replace(old, new)
 
 def check():
-    if (ROOT/"VERSION").read_text().strip()=="6.43.44":
+    version = (ROOT/"VERSION").read_text().strip()
+    if version=="6.43.44":
         import runpy
         runpy.run_path(".github/scripts/qa_identity_signature_2027.py")["check"]()
+        return
+    if version=="6.43.45":
+        import runpy
+        runpy.run_path(".github/scripts/qa_v64345_ai_discoverability_360.py")["main"]()
         return
     if tuple(map(int,(ROOT/"VERSION").read_text().strip().split("."))) < (6,43,37): return
     original = Path("brand/2027/Principal_Dorado.svg").read_bytes()
