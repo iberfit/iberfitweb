@@ -15,7 +15,7 @@ if(process.env.EXPECTED_VERSION)assert.equal(observedVersion,process.env.EXPECTE
 const [major,minor,patch]=observedVersion.split('.').map(Number);
 const identity2027=major>6||(major===6&&(minor>43||(minor===43&&patch>=36)));
 const identityNorte=major>6||(major===6&&(minor>43||(minor===43&&patch>=37)));
-const identitySignature=observedVersion==='6.43.44';
+const identitySignature=major>6||(major===6&&(minor>43||(minor===43&&patch>=44)));
 const strictA11y=major>6||(major===6&&(minor>43||(minor===43&&patch>=33)));
 const sitemap = await fetch(new URL('/sitemap.xml',base));
 assert(sitemap.ok,'sitemap unavailable');
