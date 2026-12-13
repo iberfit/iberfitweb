@@ -16,11 +16,17 @@ window.IBERFIT_ANALYTICS = Object.freeze({
     'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','perplexity.ai':'perplexity',
     'gemini.google.com':'gemini','copilot.microsoft.com':'copilot','claude.ai':'claude',
     'google.com':'google','google.cl':'google','bing.com':'bing',
-    'instagram.com':'instagram','facebook.com':'facebook'
+    'instagram.com':'instagram','facebook.com':'facebook','fb.com':'facebook',
+    'tiktok.com':'tiktok','youtube.com':'youtube','youtu.be':'youtube',
+    'linkedin.com':'linkedin','lnkd.in':'linkedin','pinterest.com':'pinterest',
+    'reddit.com':'reddit','duckduckgo.com':'duckduckgo','search.yahoo.com':'yahoo',
+    'google.co.uk':'google','google.es':'google','google.de':'google'
   });
   const tags = Object.freeze({...hosts,chatgpt:'chatgpt',openai:'chatgpt',perplexity:'perplexity',
     gemini:'gemini',copilot:'copilot',claude:'claude',google:'google',bing:'bing',
-    instagram:'instagram',facebook:'facebook',google_business_profile:'google_business_profile'});
+    instagram:'instagram',facebook:'facebook',tiktok:'tiktok',youtube:'youtube',
+    linkedin:'linkedin',pinterest:'pinterest',reddit:'reddit',duckduckgo:'duckduckgo',yahoo:'yahoo',
+    google_business_profile:'google_business_profile'});
   const allowed = new Set([...Object.values(tags),'direct','other_external','internal_unknown']);
   const permitted = () => {
     try {
@@ -36,8 +42,9 @@ window.IBERFIT_ANALYTICS = Object.freeze({
     try {
       if(!document.referrer) return null;
       const r=new URL(document.referrer),h=r.hostname.toLowerCase();
+      if(r.protocol!=='https:'&&r.protocol!=='http:') return null;
       if(r.origin===location.origin||h==='iberfit.cl'||h.endsWith('.iberfit.cl')) return null;
-      for(const domain of Object.keys(hosts)){
+      for(const domain of Object.keys(hosts).sort((a,b)=>b.length-a.length)){
         if(h===domain||h.endsWith('.'+domain)) return hosts[domain];
       }
       return 'other_external';

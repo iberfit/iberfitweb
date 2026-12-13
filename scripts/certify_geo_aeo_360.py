@@ -124,6 +124,8 @@ def main():
             original = runpy.run_path(".github/scripts/qa_v64345_ai_discoverability_360.py")["transform_page"](original, path).encode("utf-8")
         if version == "6.43.46":
             original = subprocess.check_output(["git","show","3110eb366da336f37c57f66e0421d4333b041707:"+str(ROOT/path)])
+        if version == "6.43.47":
+            original = subprocess.check_output(["git","show","54e4bca93e54c77579707dc88bc1ee7ff711207e:"+str(ROOT/path)])
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
