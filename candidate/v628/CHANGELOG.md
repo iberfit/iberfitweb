@@ -1,3 +1,10 @@
+## 6.43.46 — Authority & Distribution 360 · IndexNow (candidata)
+
+- Integra IndexNow en el ciclo protegido de publicación para notificar a Bing y motores participantes únicamente después de una publicación de producción verificada.
+- La primera publicación con IndexNow registra las 32 URLs canónicas actuales; las siguientes calculan URLs añadidas, modificadas, renombradas o eliminadas desde el SHA fuente exacto y evitan reenvíos indiscriminados.
+- Aloja una clave pública de verificación en el dominio y genera evidencia de cada envío. Errores externos transitorios (429/5xx/red) no alteran ni revierten una producción sana; errores de contrato 400/403/422 sí quedan señalados.
+- Mantiene byte a byte las 33 páginas HTML, sitemap, robots, llms.txt, datos estructurados, diseño, analítica, precios y navegación de 6.43.45. Sin cambios visibles.
+
 ## 6.43.45 — AI Discoverability 360 · entidad y citabilidad universal (candidata)
 
 - Refuerza la entidad IBERFIT en las 32 URLs canónicas ES/EN como servicio de entrenamiento personal con base en Santiago de Chile, enlazando únicamente perfiles sociales oficiales verificados y sin inventar razón social, RUT, sede ni datos legales.

@@ -188,6 +188,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -209,9 +210,27 @@ jobs:
           "$RUNNER_TEMP/audit/node_modules/.bin/playwright" install chromium
           cp .github/scripts/pages_live_browser_360.mjs "$RUNNER_TEMP/audit/audit.mjs"
           QA_OUT="$RUNNER_TEMP/audit-report" node "$RUNNER_TEMP/audit/audit.mjs"
+      - name: Notify IndexNow after verified production publication
+        run: |
+          set -euo pipefail
+          evidence=release-evidence/pages-release-evidence.json
+          mode="$(jq -r .mode "$evidence")"
+          if [ "$mode" = production ]; then
+            source="$(jq -r .source "$evidence")"
+            python3 .github/scripts/indexnow_submit.py --source "$source" --evidence "$RUNNER_TEMP/indexnow-evidence.json"
+          else
+            printf '%s\n' '{"mode":"preview","skipped":true,"reason":"preview_not_indexed"}' > "$RUNNER_TEMP/indexnow-evidence.json"
+            echo "INDEXNOW_SKIPPED_PREVIEW"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pages-live-audit
           path: ${{ runner.temp }}/audit-report/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: indexnow-evidence
+          path: ${{ runner.temp }}/indexnow-evidence.json
           if-no-files-found: warn
