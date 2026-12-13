@@ -44,13 +44,14 @@ def main() -> None:
     assert changed == expected_changed, ("Public scope drift", changed - expected_changed, expected_changed - changed)
 
     module = runpy.run_path(".github/scripts/indexnow_submit.py")
-    payload, meta = module["payload_for"]("HEAD")
+    payload, meta = module["payload_for"]("HEAD", BASELINE)
     sitemap = [
         n.text
         for n in ET.parse(ROOT / "sitemap.xml").findall("{*}url/{*}loc")
         if n.text
     ]
     assert meta["bootstrap"] is True
+    assert meta["previous_source"] == BASELINE
     assert meta["url_count"] == 32
     assert payload["host"] == "iberfit.cl"
     assert payload["key"] == KEY
@@ -59,7 +60,7 @@ def main() -> None:
 
     workflow = Path(".github/workflows/pages-release-360.yml").read_text()
     assert "Notify IndexNow after verified production publication" in workflow
-    assert "python3 .github/scripts/indexnow_submit.py --source" in workflow
+    assert "--previous-source" in workflow
     assert "preview_not_indexed" in workflow
     assert "indexnow-evidence" in workflow
 
