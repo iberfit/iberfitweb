@@ -50,6 +50,10 @@ class ReleaseTests(unittest.TestCase):
     def test_production_success(self):
         self.assertEqual(self.run_release()["id"],NEW)
         self.assertEqual(self.cf.rollbacks,[])
+    def test_previous_production_source_is_exact(self):
+        self.assertEqual(m.deployment_source(self.cf,OLD),"b"*40)
+        self.cf.old["deployment_trigger"]["metadata"]["commit_hash"]="invalid"
+        with self.assertRaises(RuntimeError):m.deployment_source(self.cf,OLD)
     def test_changed_base_stops(self):
         self.cf.current=dep(OTHER)
         with self.assertRaises(RuntimeError):self.run_release()
