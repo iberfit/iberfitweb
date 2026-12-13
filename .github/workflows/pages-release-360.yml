@@ -217,7 +217,9 @@ jobs:
           mode="$(jq -r .mode "$evidence")"
           if [ "$mode" = production ]; then
             source="$(jq -r .source "$evidence")"
-            python3 .github/scripts/indexnow_submit.py --source "$source" --evidence "$RUNNER_TEMP/indexnow-evidence.json"
+            previous_source="$(jq -r .previous_source "$evidence")"
+            [[ "$previous_source" =~ ^[0-9a-f]{40}$ ]]
+            python3 .github/scripts/indexnow_submit.py --source "$source" --previous-source "$previous_source" --evidence "$RUNNER_TEMP/indexnow-evidence.json"
           else
             printf '%s\n' '{"mode":"preview","skipped":true,"reason":"preview_not_indexed"}' > "$RUNNER_TEMP/indexnow-evidence.json"
             echo "INDEXNOW_SKIPPED_PREVIEW"
