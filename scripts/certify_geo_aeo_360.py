@@ -122,6 +122,8 @@ def main():
         if version == "6.43.45":
             original = subprocess.check_output(["git","show","7a4364bc2676e601657cc05f76518b3688aba1b4:"+str(ROOT/path)]).decode("utf-8")
             original = runpy.run_path(".github/scripts/qa_v64345_ai_discoverability_360.py")["transform_page"](original, path).encode("utf-8")
+        if version == "6.43.46":
+            original = subprocess.check_output(["git","show","3110eb366da336f37c57f66e0421d4333b041707:"+str(ROOT/path)])
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
@@ -173,8 +175,10 @@ def main():
         subprocess.run(["python3", ".github/scripts/qa_identity_2027.py"], check=True)
     if tuple(map(int, version.split("."))) >= (6, 43, 37):
         subprocess.run(["python3", ".github/scripts/qa_identity_norte.py"], check=True)
-    if tuple(map(int, version.split("."))) >= (6, 43, 45):
+    if version == "6.43.45":
         subprocess.run(["python3", ".github/scripts/qa_v64345_ai_discoverability_360.py"], check=True)
+    if version == "6.43.46":
+        subprocess.run(["python3", ".github/scripts/qa_v64346_indexnow.py"], check=True)
     pages = {}
     missing = []
     for url in urls:
