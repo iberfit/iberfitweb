@@ -54,6 +54,13 @@ def unpack(package, manifest, dest, request):
 def meta(d):
     return d.get("deployment_trigger", {}).get("metadata", {})
 
+def deployment_source(cf, deployment_id):
+    d=cf.call("/deployments/"+deployment_id)
+    require(d.get("id")==deployment_id and d.get("environment")=="production" and d.get("latest_stage",{}).get("status")=="success","Previous production deployment unavailable")
+    source=meta(d).get("commit_hash")
+    require(isinstance(source,str) and SHA.fullmatch(source),"Previous production source unavailable")
+    return source
+
 def verified(d, environment, source, branch=None):
     return d.get("environment")==environment and d.get("latest_stage", {}).get("status")=="success" and meta(d).get("commit_hash")==source and (branch is None or meta(d).get("branch")==branch)
 
@@ -232,8 +239,10 @@ def main():
         return
     require(os.environ.get("CLOUDFLARE_API_TOKEN"),"Missing Cloudflare token")
     unpack(args.package,args.hashes,args.dest,request)
-    d=promote(Cloudflare(os.environ["CLOUDFLARE_API_TOKEN"]),request,Path(args.dest))
-    evidence={"mode":request["mode"],"source":request["source"],"version":request["version"],"deployment_id":d["id"],"url":immutable_url(d),"previous_id":request["previous_id"]}
+    cf=Cloudflare(os.environ["CLOUDFLARE_API_TOKEN"])
+    previous_source=deployment_source(cf,request["previous_id"])
+    d=promote(cf,request,Path(args.dest))
+    evidence={"mode":request["mode"],"source":request["source"],"version":request["version"],"deployment_id":d["id"],"url":immutable_url(d),"previous_id":request["previous_id"],"previous_source":previous_source}
     Path("pages-release-evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
     print(json.dumps(evidence))
 if __name__=="__main__":
