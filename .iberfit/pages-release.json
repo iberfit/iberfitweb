@@ -1,9 +1,7 @@
 {
   "schema": 1,
-  "mode": "production",
-  "source": "3110eb366da336f37c57f66e0421d4333b041707",
-  "version": "6.43.45",
-  "previous_id": "2c88d784-ff15-44a4-b005-1ae66c51013b",
-  "preview_id": "c6f15eb3-966f-47a5-8847-a5241caecdf6",
-  "approval": "Dirección solicitó el 13/12/2026 avanzar de forma autónoma y llevar AI Discoverability 360 a su máximo nivel. Preview 6.43.45 certificada en Pages Release 360 run 49134497906. Promoción protegida con rollback exacto a producción 6.43.44."
+  "mode": "preview",
+  "source": "0655f2b110e2c9cbade0e742c220b61f1992da3f",
+  "version": "6.43.46",
+  "previous_id": "2c2293b7-c210-4b87-aa7d-75fbe3f8a29c"
 }
