@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import subprocess
 import sys
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -33,11 +33,36 @@ def show(ref: str, path: str) -> str:
     return subprocess.check_output(["git", "show", f"{ref}:{path}"], text=True)
 
 
+class CanonicalParser(HTMLParser):
+    """Read link attributes independently of their serialization order."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.urls: list[str | None] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag != "link":
+            return
+        rel = [value for name, value in attrs if name == "rel"]
+        if not any("canonical" in (value or "").lower().split() for value in rel):
+            return
+        href = [value for name, value in attrs if name == "href"]
+        if len(rel) != 1 or len(href) != 1:
+            raise RuntimeError("Ambiguous canonical link attributes")
+        self.urls.append(href[0])
+
+
 def canonical(html: str) -> str:
-    match = re.search(r'<link rel="canonical" href="(https://iberfit\.cl/[^"]*)"', html)
-    if not match:
-        raise RuntimeError("Canonical iberfit.cl URL missing")
-    return match.group(1)
+    parser = CanonicalParser()
+    parser.feed(html)
+    parser.close()
+    if len(parser.urls) != 1 or not parser.urls[0]:
+        raise RuntimeError("Expected exactly one canonical iberfit.cl URL")
+    url = parser.urls[0]
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.netloc != HOST or not parts.path.startswith("/") or parts.query or parts.fragment:
+        raise RuntimeError(f"Invalid canonical iberfit.cl URL: {url}")
+    return url
 
 
 def sitemap_urls(ref: str) -> list[str]:
