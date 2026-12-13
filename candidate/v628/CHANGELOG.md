@@ -1,3 +1,11 @@
+## 6.43.45 — AI Discoverability 360 · entidad y citabilidad universal (candidata)
+
+- Refuerza la entidad IBERFIT en las 32 URLs canónicas ES/EN como servicio de entrenamiento personal con base en Santiago de Chile, enlazando únicamente perfiles sociales oficiales verificados y sin inventar razón social, RUT, sede ni datos legales.
+- Declara de forma explícita acceso para buscadores y agentes de búsqueda/grounding de OpenAI, Anthropic, Perplexity, Google, Bing y Apple; la política de entrenamiento permanece separada.
+- Fija en origen `Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference` para permitir búsqueda, contexto y citación sin autorizar entrenamiento.
+- Corrige `llms.txt` para que el Diagnóstico IRI quede inequívocamente opcional e independiente y para desambiguar IBERFIT frente a homónimos internacionales.
+- No modifica contenido visible, diseño, precios, cobertura, navegación, analítica ni funcionalidad. Incluye contrato reproducible AI DISCOVERABILITY 360 y mantiene el pipeline protegido de publicación.
+
 ## 6.43.44 — Identidad oficial 2027 (candidata)
 
 - Sustitución exclusiva de firmas, isotipos y accesos directos Signature; URLs versionadas y preservación de los activos históricos.
