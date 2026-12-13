@@ -51,6 +51,27 @@ def main() -> None:
     urls = [x.text for x in ET.parse(ROOT / "sitemap.xml").findall("{*}url/{*}loc")]
     assert len(urls) == len(set(urls)) == 32
 
+    # Preserve the complete Signature 2027 public surface from the certified
+    # 6.43.44 source. Only the 32 canonical HTML entity graphs and the exact
+    # discovery-control files below may change in this release.
+    canonical_rel = []
+    for url in urls:
+        path = urlsplit(url).path
+        canonical_rel.append("index.html" if path == "/" else path.lstrip("/") + "index.html")
+    allowed_public = {str(ROOT / rel) for rel in canonical_rel} | {
+        str(ROOT / name) for name in (
+            "VERSION", "CHANGELOG.md", "_headers", "robots.txt", "llms.txt", "sitemap.xml"
+        )
+    }
+    changed_public = set(subprocess.check_output(
+        ["git", "diff", "--name-only", BASELINE, "HEAD", "--", str(ROOT)], text=True
+    ).splitlines())
+    assert changed_public == allowed_public, (
+        "public scope drift", changed_public - allowed_public, allowed_public - changed_public
+    )
+    signature = __import__("runpy").run_path(".github/scripts/qa_identity_signature_2027.py")
+    signature["verify_assets"]()
+
     for url in urls:
         path = urlsplit(url).path
         rel = "index.html" if path == "/" else path.lstrip("/") + "index.html"
