@@ -25,6 +25,10 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], text=True).strip()
 
 
+def commit(ref: str) -> str:
+    return git("rev-parse", f"{ref}^{{commit}}")
+
+
 def show(ref: str, path: str) -> str:
     return subprocess.check_output(["git", "show", f"{ref}:{path}"], text=True)
 
@@ -49,10 +53,6 @@ def sitemap_urls(ref: str) -> list[str]:
     return urls
 
 
-def parent_of(source: str) -> str:
-    return git("rev-parse", f"{source}^1")
-
-
 def key_existed(ref: str) -> bool:
     try:
         subprocess.check_call(
@@ -69,22 +69,30 @@ def canonical_at(ref: str, path: str) -> str:
     return canonical(show(ref, path))
 
 
-def urls_for_source(source: str) -> tuple[list[str], bool, str]:
-    source = git("rev-parse", f"{source}^{{commit}}")
-    parent = parent_of(source)
+def urls_for_source(source: str, previous_source: str) -> tuple[list[str], bool, str]:
+    source = commit(source)
+    previous_source = commit(previous_source)
+    if subprocess.call(
+        ["git", "merge-base", "--is-ancestor", previous_source, source],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    ) != 0:
+        raise RuntimeError("Previous production source is not an ancestor of new source")
+
     key_value = show(source, KEY_REL).strip()
     if key_value != KEY:
         raise RuntimeError("IndexNow ownership key mismatch")
 
     current = sitemap_urls(source)
     current_set = set(current)
-    bootstrap = not key_existed(parent)
+    previous_urls = set(sitemap_urls(previous_source))
+    bootstrap = not key_existed(previous_source)
     if bootstrap:
-        return current, True, parent
+        return current, True, previous_source
 
     changed: set[str] = set()
     diff = subprocess.check_output(
-        ["git", "diff", "--name-status", parent, source, "--", str(ROOT)],
+        ["git", "diff", "--name-status", previous_source, source, "--", str(ROOT)],
         text=True,
     )
     for line in diff.splitlines():
@@ -105,32 +113,25 @@ def urls_for_source(source: str) -> tuple[list[str], bool, str]:
                 raise RuntimeError(f"Non-IBERFIT canonical in changed page: {path}")
             changed.add(url)
 
-        if status.startswith("R") or status.startswith("C"):
+        if status.startswith(("R", "C")):
             if len(paths) != 2:
                 raise RuntimeError(f"Unexpected rename/copy record: {line}")
-            add_at(parent, paths[0])
+            add_at(previous_source, paths[0])
             add_at(source, paths[1])
         elif status.startswith("D"):
-            add_at(parent, paths[0])
+            add_at(previous_source, paths[0])
         else:
             add_at(source, paths[-1])
 
-    # Existing/added URLs must be canonical sitemap URLs. Deleted URLs are
-    # intentionally allowed so search engines can refresh removals.
     for url in changed:
-        if url in current_set:
-            continue
-        try:
-            parent_urls = set(sitemap_urls(parent))
-        except Exception:
-            parent_urls = set()
-        if url not in parent_urls:
+        if url not in current_set and url not in previous_urls:
             raise RuntimeError(f"Changed URL is neither current nor prior canonical: {url}")
-    return sorted(changed), False, parent
+    return sorted(changed), False, previous_source
 
 
-def payload_for(source: str) -> tuple[dict, dict]:
-    urls, bootstrap, parent = urls_for_source(source)
+def payload_for(source: str, previous_source: str) -> tuple[dict, dict]:
+    urls, bootstrap, previous_source = urls_for_source(source, previous_source)
+    source = commit(source)
     payload = {
         "host": HOST,
         "key": KEY,
@@ -138,8 +139,8 @@ def payload_for(source: str) -> tuple[dict, dict]:
         "urlList": urls,
     }
     meta = {
-        "source": git("rev-parse", f"{source}^{{commit}}"),
-        "parent": parent,
+        "source": source,
+        "previous_source": previous_source,
         "bootstrap": bootstrap,
         "url_count": len(urls),
     }
@@ -177,12 +178,13 @@ def send(payload: dict, endpoint: str) -> tuple[int | None, str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True)
+    parser.add_argument("--previous-source", required=True)
     parser.add_argument("--endpoint", default=ENDPOINT)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    payload, meta = payload_for(args.source)
+    payload, meta = payload_for(args.source, args.previous_source)
     if args.dry_run:
         result = {"dry_run": True, **meta, "payload": payload}
         write_evidence(args.evidence, result)
@@ -209,8 +211,6 @@ def main() -> None:
         return
     if status in (400, 403, 422):
         raise SystemExit(f"INDEXNOW_CONTRACT_FAILURE status={status}: {response[:500]}")
-    # 429, 5xx and network failures are external/transient. Production is
-    # already verified; record the warning without making a healthy release fail.
     print(f"INDEXNOW_EXTERNAL_WARNING status={status}: {response[:500]}", file=sys.stderr)
 
 
