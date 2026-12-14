@@ -1,5 +1,7 @@
 ## 6.43.48 — Web Excellence 360 (candidata, no publicar hasta revisión)
 
+- Contacto seguro: bloquea envíos nativos por CSP y mantiene contacto directo cuando el orientador no termina de inicializarse. Sin endpoint de recepción, CAPTCHA, datos adicionales ni cambios al flujo de WhatsApp.
+
 - Presentación reservada del IRI ES/EN sin extractos, valores ni procedimientos internos; conserva las cinco áreas, servicios, precios, CTA y carácter opcional.
 - Amplía privacidad pública y añade términos ES/EN; identidad legal del proveedor y condiciones particulares pendientes de confirmación antes de publicar.
 - Mantiene GA4/Meta, consentimiento, robots, seguridad, imágenes y experiencia previa. QA de navegación y rendimiento pendiente.
