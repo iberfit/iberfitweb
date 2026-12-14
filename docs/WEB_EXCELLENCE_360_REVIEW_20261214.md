@@ -14,3 +14,7 @@ Exact original candidate `98eb61125cc04661411c1815f76500db7f68980e`: 186 SHA-256
 ## Contact and public-resource hardening
 
 Product commit 9f91900acd9d8f867570cc339e6599973bd25d06: native form submission denied by CSP form-action 'none'; guide hidden until enhanced; direct WhatsApp alternative for disabled or failed JS. No new form endpoint, no CAPTCHA, no external dependency. Added browser fallback cases and one-primary-CTA contract; static checks for public text credential patterns and existing WebP size ceilings (64/128/420 KiB for 640/960/1448 variants). No recompression or layout redesign without measured improvement. Local browser execution blocked by administrative navigation policy and public DNS unavailable, so latest changes require actual Actions and protected preview certification. The earlier 186-file candidate passed integrity verification; this is not a claim about latest HEAD or field performance.
+
+## Contact fallback regression
+
+Run 49301257791: static package passed (187 files), browser failed `/contacto/ disabled-js hidden broken guide`. Root cause: author CSS display:grid overrides native hidden. Product b22f2000cf16455d2de87fa370277a5f287a0ae6 adds scoped versioned CSS with explicit hidden selector for both form and fallback. Original no-JS and blocked-script tests unchanged. Require latest HEAD green before release.

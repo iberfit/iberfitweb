@@ -10,8 +10,8 @@ from html.parser import HTMLParser
 
 ROOT=Path("candidate/v628")
 BASE="baad6f0ad5e573cc4dbaaa0a8de38c355a8f8078"
-APPROVED="9f91900acd9d8f867570cc339e6599973bd25d06"
-EDITED={p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")}|{"sitemap.xml","VERSION","CHANGELOG.md","_headers","assets/app.v64348.contact.js"}
+APPROVED="b22f2000cf16455d2de87fa370277a5f287a0ae6"
+EDITED={p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")}|{"sitemap.xml","VERSION","CHANGELOG.md","_headers","assets/app.v64348.contact.js","assets/contact-fallback.v64348.css"}
 def git(*args):
     return subprocess.check_output(["git",*args],text=True)
 class Page(HTMLParser):
@@ -53,6 +53,7 @@ def main():
         s=(ROOT/name).read_text()
         assert re.search(r"<form\b[^>]*\bhidden=",s),name
         assert "data-orientador-fallback" in s and "/assets/app.v64348.contact.js" in s,name
+    assert "[data-orientador-form][hidden], [data-orientador-fallback][hidden] { display: none !important; }" in (ROOT/"assets/contact-fallback.v64348.css").read_text()
     subprocess.run(["node","--check",str(ROOT/"assets/app.v64348.contact.js")],check=True)
     # Public asset budgets reflect the reviewed image variants, not arbitrary quality loss.
     for asset in (ROOT/"assets").glob("*.webp"):
