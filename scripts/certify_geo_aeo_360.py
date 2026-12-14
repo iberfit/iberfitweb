@@ -60,7 +60,7 @@ def main():
     package = f"IBERFIT-WEB-{version}.zip"
     out = pathlib.Path(args.out)
     urls = [x.text for x in ET.parse(ROOT / "sitemap.xml").findall("{*}url/{*}loc")]
-    assert len(urls) == len(set(urls)) == 32
+    assert len(urls) == len(set(urls)) == (34 if version == "6.43.48" else 32)
     assert all(u.startswith(ORIGIN + "/") for u in urls)
     robots = (ROOT / "robots.txt").read_text()
     assert "User-agent: OAI-SearchBot\nAllow: /" in robots
@@ -126,6 +126,8 @@ def main():
             original = subprocess.check_output(["git","show","3110eb366da336f37c57f66e0421d4333b041707:"+str(ROOT/path)])
         if version == "6.43.47":
             original = subprocess.check_output(["git","show","54e4bca93e54c77579707dc88bc1ee7ff711207e:"+str(ROOT/path)])
+        if version == "6.43.48":
+            original = subprocess.check_output(["git","show","b22f2000cf16455d2de87fa370277a5f287a0ae6:"+str(ROOT/path)])
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
@@ -212,17 +214,29 @@ def main():
         raise AssertionError("Broken internal references: " + repr(missing))
     out.mkdir(parents=True, exist_ok=True)
     hashes = {}
+    # Internal notes remain in Git, never in new public deployment packages.
+    private_docs = {"CHANGELOG.md", "IBERFIT_WEB_V6_28_CAMBIOS.md", "README.md"} if tuple(map(int, version.split("."))) >= (6, 43, 48) else set()
+    for url, page in pages.items():
+        for ref in page.refs:
+            target = urlsplit(urljoin(url, ref))
+            if target.netloc == "iberfit.cl":
+                assert unquote(target.path).lstrip("/") not in private_docs, ("Public link to internal notes", url)
     with zipfile.ZipFile(out / package, "w", zipfile.ZIP_DEFLATED) as z:
         for path in sorted(ROOT.rglob("*")):
             if not path.is_file():
                 continue
             rel = path.relative_to(ROOT).as_posix()
+            if rel in private_docs:
+                continue
+            if private_docs:
+                assert path.suffix.lower() != ".md", ("Unexpected documentation in public source", rel)
             data = path.read_bytes()
             hashes[rel] = hashlib.sha256(data).hexdigest()
             z.writestr(rel, data)
     with zipfile.ZipFile(out / package) as z:
         assert z.testzip() is None
         assert set(z.namelist()) == set(hashes)
+        assert not private_docs.intersection(z.namelist())
         for name in z.namelist():
             assert hashlib.sha256(z.read(name)).hexdigest() == hashes[name]
     (out / "SHA256.json").write_text(json.dumps({"source":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"files":hashes},indent=2)+"\n")

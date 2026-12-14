@@ -1,0 +1,2 @@
+/* Preserve the native hidden contract against the existing grid display rule. */
+[data-orientador-form][hidden], [data-orientador-fallback][hidden] { display: none !important; }

@@ -39,6 +39,8 @@ def unpack(package, manifest, dest, request):
         names = z.namelist()
         require(len(names)==len(set(names)) and set(names)==set(manifest["files"]), "Package members mismatch")
         require(z.testzip() is None, "Corrupt ZIP")
+        if tuple(map(int, request["version"].split("."))) >= (6, 43, 48):
+            require(not any(Path(name).suffix.lower() == ".md" for name in names), "Internal documentation in public package")
         require(sum(i.file_size for i in z.infolist()) < 100_000_000, "Unexpected package size")
         for name in names:
             p = Path(name)

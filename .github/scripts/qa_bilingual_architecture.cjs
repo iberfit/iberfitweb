@@ -31,8 +31,9 @@ function relFrom(url) {
 
 const sitemap=read('sitemap.xml');
 const urls=[...sitemap.matchAll(/<loc>(https:\/\/iberfit\.cl\/[^<]*)<\/loc>/g)].map(m=>m[1]);
-assert(urls.length===32,`expected 32 sitemap URLs, got ${urls.length}`);
-assert(new Set(urls).size===32,'duplicate sitemap URLs');
+const expected=read('VERSION').trim()==='6.43.48'?34:32;
+assert(urls.length===expected,`expected ${expected} sitemap URLs, got ${urls.length}`);
+assert(new Set(urls).size===expected,'duplicate sitemap URLs');
 
 const pages=new Map();
 for(const url of urls){
@@ -57,9 +58,9 @@ for(const [url,p] of pages){
   assert(back===url,`non-reciprocal hreflang ${url} -> ${other} -> ${back}`);
   pairs.add([url,other].sort().join(' <> '));
 }
-assert(pairs.size===16,`expected 16 language pairs, got ${pairs.size}`);
+assert(pairs.size===expected/2,`expected ${expected/2} language pairs, got ${pairs.size}`);
 assert(pages.has(`${SITE}/en/online/`),'missing canonical /en/online/ route');
 assert(!urls.includes(`${SITE}/en/online-training/`),'guessed /en/online-training/ must not enter sitemap');
 assert(/Sitemap:\s*https:\/\/iberfit\.cl\/sitemap\.xml/i.test(read('robots.txt')),'robots.txt missing sitemap declaration');
 
-console.log(JSON.stringify({urls:32,pairs:16,canonicals:'32/32',hreflang:'16/16 reciprocal',sitemap:'32/32',onlineEn:`${SITE}/en/online/`},null,2));
+console.log(JSON.stringify({urls:urls.length,pairs:pairs.size,canonicals:`${urls.length}/${expected}`,hreflang:`${pairs.size}/${expected/2} reciprocal`,sitemap:`${urls.length}/${expected}`,onlineEn:`${SITE}/en/online/`},null,2));

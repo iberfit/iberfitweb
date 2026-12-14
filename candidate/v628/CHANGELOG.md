@@ -1,3 +1,12 @@
+## 6.43.48 — Web Excellence 360 (candidata, no publicar hasta revisión)
+
+- Contacto seguro: bloquea envíos nativos por CSP y mantiene contacto directo cuando el orientador no termina de inicializarse. Sin endpoint de recepción, CAPTCHA, datos adicionales ni cambios al flujo de WhatsApp. Corrige la precedencia CSS del atributo hidden detectada por el test sin JavaScript.
+
+- Presentación reservada del IRI ES/EN sin extractos, valores ni procedimientos internos; conserva las cinco áreas, servicios, precios, CTA y carácter opcional.
+- Amplía privacidad pública y añade términos ES/EN; identidad legal del proveedor y condiciones particulares pendientes de confirmación antes de publicar.
+- Mantiene GA4/Meta, consentimiento, robots, seguridad, imágenes y experiencia previa. QA de navegación y rendimiento pendiente.
+- Enlaces a términos en todos los pies de página; corrige el enlace de salto al contenido en siete páginas inglesas de cobertura. Conserva el control de cambios exactos.
+
 ## 6.43.47 — Acquisition Intelligence 360 (candidata)
 
 - Amplía la clasificación propia de fuentes a redes, vídeo y buscadores, conservando consentimiento, minimización y categorías históricas.
