@@ -60,7 +60,7 @@ def main():
     package = f"IBERFIT-WEB-{version}.zip"
     out = pathlib.Path(args.out)
     urls = [x.text for x in ET.parse(ROOT / "sitemap.xml").findall("{*}url/{*}loc")]
-    assert len(urls) == len(set(urls)) == 32
+    assert len(urls) == len(set(urls)) == (34 if version == "6.43.48" else 32)
     assert all(u.startswith(ORIGIN + "/") for u in urls)
     robots = (ROOT / "robots.txt").read_text()
     assert "User-agent: OAI-SearchBot\nAllow: /" in robots
@@ -126,6 +126,8 @@ def main():
             original = subprocess.check_output(["git","show","3110eb366da336f37c57f66e0421d4333b041707:"+str(ROOT/path)])
         if version == "6.43.47":
             original = subprocess.check_output(["git","show","54e4bca93e54c77579707dc88bc1ee7ff711207e:"+str(ROOT/path)])
+        if version == "6.43.48":
+            original = subprocess.check_output(["git","show","3ff5a7a6cc69741b10754ec64f3d033cf29058c7:"+str(ROOT/path)])
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
