@@ -1,3 +1,9 @@
+## 6.43.48 — Web Excellence 360 (candidata, no publicar hasta revisión)
+
+- Presentación reservada del IRI ES/EN sin extractos, valores ni procedimientos internos; conserva las cinco áreas, servicios, precios, CTA y carácter opcional.
+- Amplía privacidad pública y añade términos ES/EN; identidad legal del proveedor y condiciones particulares pendientes de confirmación antes de publicar.
+- Mantiene GA4/Meta, consentimiento, robots, seguridad, imágenes y experiencia previa. QA de navegación y rendimiento pendiente.
+
 ## 6.43.47 — Acquisition Intelligence 360 (candidata)
 
 - Amplía la clasificación propia de fuentes a redes, vídeo y buscadores, conservando consentimiento, minimización y categorías históricas.

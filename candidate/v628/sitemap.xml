@@ -4,13 +4,13 @@
     <loc>https://iberfit.cl/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://iberfit.cl/diagnostico-iri/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://iberfit.cl/metodo/</loc>
@@ -46,13 +46,13 @@
     <loc>https://iberfit.cl/contacto/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://iberfit.cl/privacidad/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://iberfit.cl/entrenador-personal-las-condes/</loc>
@@ -100,13 +100,13 @@
     <loc>https://iberfit.cl/en/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://iberfit.cl/en/iri-assessment/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://iberfit.cl/en/method/</loc>
@@ -142,13 +142,13 @@
     <loc>https://iberfit.cl/en/contact/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://iberfit.cl/en/privacy/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://iberfit.cl/en/personal-trainer-las-condes/</loc>
@@ -191,5 +191,17 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://iberfit.cl/terminos-y-condiciones/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://iberfit.cl/en/terms/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
