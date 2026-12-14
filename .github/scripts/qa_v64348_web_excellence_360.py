@@ -10,8 +10,8 @@ from html.parser import HTMLParser
 
 ROOT=Path("candidate/v628")
 BASE="baad6f0ad5e573cc4dbaaa0a8de38c355a8f8078"
-APPROVED="565dff9998383f68680ab33f207c962c2794e506"
-EDITED={p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")}|{"sitemap.xml","VERSION","CHANGELOG.md"}
+APPROVED="9f91900acd9d8f867570cc339e6599973bd25d06"
+EDITED={p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")}|{"sitemap.xml","VERSION","CHANGELOG.md","_headers","assets/app.v64348.contact.js"}
 def git(*args):
     return subprocess.check_output(["git",*args],text=True)
 class Page(HTMLParser):
@@ -45,6 +45,26 @@ def main():
         if path.name=="404.html": assert "/en/terms/" in page.links,path
         pages[path]=page
     assert len(pages)==35
+    # Fail closed: the public site has no form ingestion endpoint.
+    assert "form-action 'none'" in (ROOT/"_headers").read_text()
+    form_pages={p.relative_to(ROOT).as_posix() for p in pages if re.search(r"<form\b",p.read_text())}
+    assert form_pages=={"contacto/index.html","en/contact/index.html"},form_pages
+    for name in form_pages:
+        s=(ROOT/name).read_text()
+        assert re.search(r"<form\b[^>]*\bhidden=",s),name
+        assert "data-orientador-fallback" in s and "/assets/app.v64348.contact.js" in s,name
+    subprocess.run(["node","--check",str(ROOT/"assets/app.v64348.contact.js")],check=True)
+    # Public asset budgets reflect the reviewed image variants, not arbitrary quality loss.
+    for asset in (ROOT/"assets").glob("*.webp"):
+        match=re.search(r"-(640|960|1448)\.webp$",asset.name)
+        if match:
+            assert asset.stat().st_size <= {"640":65536,"960":131072,"1448":430080}[match.group(1)],asset.name
+    # Scan only public text files; do not print credential values.
+    patterns=[r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----",r"\b(?:ghp_|gho_|ghs_|github_pat_)[A-Za-z0-9_]{20,}",r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",r"\b(?:sk_live_|rk_live_)[A-Za-z0-9]{16,}"]
+    for path in ROOT.rglob("*"):
+        if path.is_file() and path.suffix in {".html",".js",".json",".txt",".css",".md",".svg"}:
+            assert not any(re.search(pattern,path.read_text(encoding="utf-8",errors="replace")) for pattern in patterns),("potential secret",path.relative_to(ROOT))
+
     for path,page in pages.items():
         base_url="https://iberfit.cl/"+path.relative_to(ROOT).as_posix().removesuffix("index.html")
         for href in page.links:

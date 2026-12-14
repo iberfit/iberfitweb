@@ -107,6 +107,7 @@ try {
                 return !!sample&&!!price&&!!(sample.compareDocumentPosition(price)&Node.DOCUMENT_POSITION_FOLLOWING);
               }),route+' IRI value precedes price');
               assert.equal(await cover.locator('.hero-actions a.btn').count(),2,route+' core CTAs');
+              assert.equal(await cover.locator('.hero-actions a.btn-primary').count(),1,route+' one primary CTA');
             }else{
               assert(layout.media.y>=layout.text.bottom-2,route+' cover must follow text');
             }
@@ -229,6 +230,26 @@ try {
         assert.equal(again.meta.length-after.meta.length,marketing?1:0);
         results.push({growth:'guide click integrity',route,width,audience,marketing});
       }finally{await c.close();}
+    }
+  }
+  // Local-only guide must remain usable when JavaScript is unavailable.
+  if(version === '6.43.48'){
+    for(const route of ['/contacto/','/en/contact/']){
+      for(const mode of ['disabled-js','missing-guide-script']){
+        const c=await browser.newContext({javaScriptEnabled:mode!=='disabled-js',viewport:{width:390,height:900}});
+        try {
+          await c.route('**/*',r=>new URL(r.request().url()).origin!==origin||r.request().url().includes('/assets/app.v64348.contact.js')?r.abort():r.continue());
+          const page=await c.newPage();
+          await page.goto(base+route,{waitUntil:'load'});
+          assert(await page.locator('[data-orientador-form]').isHidden(),route+' '+mode+' hidden broken guide');
+          const fallback=page.locator('[data-orientador-fallback] a');
+          assert(await fallback.isVisible(),route+' '+mode+' direct contact');
+          const href=new URL(await fallback.getAttribute('href'));
+          assert.equal(href.hostname,'wa.me');
+          assert.equal(href.pathname,'/56944040032');
+          results.push({route,mode,contactFallback:'verified'});
+        } finally {await c.close();}
+      }
     }
   }
 }finally{await browser.close();}
