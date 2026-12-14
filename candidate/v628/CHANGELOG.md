@@ -3,6 +3,7 @@
 - Presentación reservada del IRI ES/EN sin extractos, valores ni procedimientos internos; conserva las cinco áreas, servicios, precios, CTA y carácter opcional.
 - Amplía privacidad pública y añade términos ES/EN; identidad legal del proveedor y condiciones particulares pendientes de confirmación antes de publicar.
 - Mantiene GA4/Meta, consentimiento, robots, seguridad, imágenes y experiencia previa. QA de navegación y rendimiento pendiente.
+- Enlaces a términos en todos los pies de página; corrige el enlace de salto al contenido en siete páginas inglesas de cobertura. Conserva el control de cambios exactos.
 
 ## 6.43.47 — Acquisition Intelligence 360 (candidata)
 
