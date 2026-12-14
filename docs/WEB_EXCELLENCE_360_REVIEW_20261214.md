@@ -18,3 +18,7 @@ Product commit 9f91900acd9d8f867570cc339e6599973bd25d06: native form submission 
 ## Contact fallback regression
 
 Run 49301257791: static package passed (187 files), browser failed `/contacto/ disabled-js hidden broken guide`. Root cause: author CSS display:grid overrides native hidden. Product b22f2000cf16455d2de87fa370277a5f287a0ae6 adds scoped versioned CSS with explicit hidden selector for both form and fallback. Original no-JS and blocked-script tests unchanged. Require latest HEAD green before release.
+
+## Public package minimization
+
+Previous candidate fe75fc81ac1c15fa213f3ad08bf27ae02549f32c passed all three workflows and all 188 SHA-256 hashes verified independently. Synthetic browser: 102 checks, zero failures and zero axe violations. Three root Markdown files (40,296 bytes uncompressed) were unnecessary for public delivery; no references found in runtime HTML/CSS/JS/XML/SVG/text/manifest. Starting with 6.43.48 the packaging script excludes those exact documents, rejects unexpected Markdown, and the release controller independently rejects Markdown even in a validly hashed ZIP. Existing source, public content, llms.txt, robots.txt, IndexNow and historical release compatibility preserved. New tests for rejection and clean package; latest CI still required. No deletion from Git and no production change.

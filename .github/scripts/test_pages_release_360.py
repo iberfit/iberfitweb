@@ -126,4 +126,22 @@ class ReleaseTests(unittest.TestCase):
             h.write_text(json.dumps({"source":S,"files":{n:m.digest(b) for n,b in files.items()}}))
             m.unpack(p,h,t/"out",req())
             self.assertEqual((t/"out"/"VERSION").read_bytes(),files["VERSION"])
+    def test_internal_documentation_rejected_for_new_release(self):
+        with tempfile.TemporaryDirectory() as t:
+            t=Path(t);p=t/"package.zip";h=t/"hashes.json";r=req();r["version"]="6.43.48"
+            files={"VERSION":b"6.43.48","index.html":b"index","404.html":b"404","sitemap.xml":b"xml","robots.txt":b"robots","CHANGELOG.md":b"private notes"}
+            with zipfile.ZipFile(p,"w") as z:
+                for n,b in files.items():z.writestr(n,b)
+            h.write_text(json.dumps({"source":S,"files":{n:m.digest(b) for n,b in files.items()}}))
+            with self.assertRaisesRegex(RuntimeError,"Internal documentation"):m.unpack(p,h,t/"out",r)
+            self.assertFalse((t/"out"/"CHANGELOG.md").exists())
+    def test_clean_new_release_package(self):
+        with tempfile.TemporaryDirectory() as t:
+            t=Path(t);p=t/"package.zip";h=t/"hashes.json";r=req();r["version"]="6.43.48"
+            files={"VERSION":b"6.43.48","index.html":b"index","404.html":b"404","sitemap.xml":b"xml","robots.txt":b"robots","llms.txt":b"public information"}
+            with zipfile.ZipFile(p,"w") as z:
+                for n,b in files.items():z.writestr(n,b)
+            h.write_text(json.dumps({"source":S,"files":{n:m.digest(b) for n,b in files.items()}}))
+            m.unpack(p,h,t/"out",r)
+            self.assertEqual((t/"out"/"llms.txt").read_bytes(),b"public information")
 if __name__=="__main__":unittest.main(verbosity=2)
