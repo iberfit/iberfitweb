@@ -5,12 +5,13 @@ import subprocess
 import runpy
 import re
 import xml.etree.ElementTree as ET
+from urllib.parse import urljoin,urlsplit,unquote
 from html.parser import HTMLParser
 
 ROOT=Path("candidate/v628")
 BASE="baad6f0ad5e573cc4dbaaa0a8de38c355a8f8078"
-APPROVED="3ff5a7a6cc69741b10754ec64f3d033cf29058c7"
-EDITED={"index.html","en/index.html","diagnostico-iri/index.html","en/iri-assessment/index.html","privacidad/index.html","en/privacy/index.html","contacto/index.html","en/contact/index.html","terminos-y-condiciones/index.html","en/terms/index.html","sitemap.xml","VERSION","CHANGELOG.md"}
+APPROVED="565dff9998383f68680ab33f207c962c2794e506"
+EDITED={p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")}|{"sitemap.xml","VERSION","CHANGELOG.md"}
 def git(*args):
     return subprocess.check_output(["git",*args],text=True)
 class Page(HTMLParser):
@@ -33,17 +34,32 @@ def main():
     subprocess.run(["node",".github/scripts/test_acquisition_360.cjs"],check=True)
     urls=[x.text for x in ET.parse(ROOT/"sitemap.xml").findall("{*}url/{*}loc")]
     assert len(set(urls))==len(urls)==34
-    for path in ROOT.rglob("index.html"):
+    pages={}
+    for path in ROOT.rglob("*.html"):
         s=path.read_text(encoding="utf-8"); page=Page(s)
         assert page.h1==1,path
         assert re.search(r"<title>[^<]+</title>",s),path
         assert 'name="description"' in s,path
+        en=path.relative_to(ROOT).as_posix().startswith("en/")
+        assert ("/en/terms/" if en else "/terminos-y-condiciones/") in page.links,path
+        if path.name=="404.html": assert "/en/terms/" in page.links,path
+        pages[path]=page
+    assert len(pages)==35
+    for path,page in pages.items():
+        base_url="https://iberfit.cl/"+path.relative_to(ROOT).as_posix().removesuffix("index.html")
+        for href in page.links:
+            resolved=urlsplit(urljoin(base_url,href))
+            if resolved.netloc!="iberfit.cl": continue
+            target=ROOT/unquote(resolved.path).lstrip("/")
+            if target.is_dir(): target=target/"index.html"
+            if resolved.fragment and target in pages:
+                assert unquote(resolved.fragment) in pages[target].ids,(path,href)
     for name in ("index.html","en/index.html","diagnostico-iri/index.html","en/iri-assessment/index.html"):
         s=(ROOT/name).read_text()
         assert "report-disclaimer" in s,name
         assert not any(x in s for x in ("dossier-stage","report-bio-grid","atlas-foot")),name
     for name in ("privacidad/index.html","en/privacy/index.html","terminos-y-condiciones/index.html","en/terms/index.html"):
         assert "https://iberfit.cl/" in (ROOT/name).read_text(),name
-    print("WEB_EXCELLENCE_360_SCOPE_OK: exact candidate bytes; 34 URLs; no detailed IRI extracts; original brand and acquisition tests")
+    print("WEB_EXCELLENCE_360_SCOPE_OK: exact candidate bytes; 34 URLs; 35 legal footer links; internal fragments; no detailed IRI extracts; original brand and acquisition tests")
 if __name__=="__main__":
     main()

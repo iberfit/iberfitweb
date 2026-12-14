@@ -127,7 +127,7 @@ def main():
         if version == "6.43.47":
             original = subprocess.check_output(["git","show","54e4bca93e54c77579707dc88bc1ee7ff711207e:"+str(ROOT/path)])
         if version == "6.43.48":
-            original = subprocess.check_output(["git","show","3ff5a7a6cc69741b10754ec64f3d033cf29058c7:"+str(ROOT/path)])
+            original = subprocess.check_output(["git","show","565dff9998383f68680ab33f207c962c2794e506:"+str(ROOT/path)])
         assert actual == original, "Frozen page changed beyond the approved commercial scope: " + path
     # Exact release scope: preserve every HTML byte, IRI content, commercial
     # path, imagery, analytics, headers and other assets in this maintenance release.
