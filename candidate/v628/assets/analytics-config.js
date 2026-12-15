@@ -29,6 +29,7 @@ window.IBERFIT_ANALYTICS = Object.freeze({
     google_business_profile:'google_business_profile'});
   const allowed = new Set([...Object.values(tags),'direct','other_external','internal_unknown']);
   const permitted = () => {
+    if(location.protocol!=='https:' || !['iberfit.cl','www.iberfit.cl'].includes(location.hostname)) return false;
     try {
       const c = JSON.parse(localStorage.getItem(consentKey)||'null');
       return c?.version===window.IBERFIT_ANALYTICS.consentVersion && c.analytics===true;
@@ -64,6 +65,7 @@ window.IBERFIT_ANALYTICS = Object.freeze({
     try { sessionStorage.setItem(sourceKey,source); } catch {}
     return source;
   }
+  window.iberfitAcquisitionSource = resolve;
   document.addEventListener('DOMContentLoaded',()=>{
     const track=window.iberfitTrack;
     if(typeof track!=='function') return;
