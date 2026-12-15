@@ -11,7 +11,7 @@ function run(referrer='',tag='',consent=true,stored=null){
   const document={referrer,addEventListener:(name,fn)=>listeners[name]=fn};
   const localStorage={getItem:()=>JSON.stringify({version:'2026-07-12-v2',analytics:grant})};
   const sessionStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
-  vm.runInNewContext(code,{window,document,localStorage,sessionStorage,URL,location:{href:u.href,origin:u.origin,pathname:u.pathname}});
+  vm.runInNewContext(code,{window,document,localStorage,sessionStorage,URL,location:u});
   listeners.DOMContentLoaded();
   return {events,storage,track:(name)=>window.iberfitTrack(name),consent:v=>grant=v};
 }
