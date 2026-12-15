@@ -218,3 +218,13 @@ body.norte-home .norte-international #contacto.cta-panel{background:#13221c}
  body.norte-home .norte-international #sistema .system-stage h3{font-size:1.35rem;overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){body.norte-home .norte-international #inicio .hero-actions .btn{transition:none}}
+
+/* Service discovery before optional orientation, preserving the original destinations. */
+body.norte-home .norte-international #modalidades .start-guide{margin-top:clamp(28px,5vw,68px);margin-bottom:clamp(16px,2vw,30px);padding-top:clamp(16px,2.5vw,32px);border-top:1px solid var(--editorial-line)}
+body.norte-home .norte-international #modalidades .start-guide .decision-heading{margin-bottom:12px}
+body.norte-home .norte-international #practica .technology-status{max-width:62ch;line-height:1.65}
+@media(max-width:480px){
+ body.norte-home .norte-international #inicio .cover-heading h1{overflow-wrap:normal;font-size:clamp(2.35rem,8.7vw,3rem)}
+ body.norte-home .norte-international #inicio .hero-actions{align-items:stretch}
+ body.norte-home .norte-international #inicio .hero-actions .btn{width:100%}
+}
