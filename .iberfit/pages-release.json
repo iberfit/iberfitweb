@@ -1,7 +1,9 @@
 {
   "schema": 1,
-  "mode": "preview",
+  "mode": "production",
   "source": "1534b514bf6f3038599efde43d27c4d3cb2e08fa",
   "version": "6.43.49",
-  "previous_id": "65159c11-a527-4db1-9ecd-bd94100451d2"
+  "previous_id": "65159c11-a527-4db1-9ecd-bd94100451d2",
+  "preview_id": "f93b4035-f83f-47b2-ada9-a237093628fc",
+  "approval": "Dirección autorizó ejecutar publicación el 16/12/2026. Preview certificada: Pages Release 360 run 49786168406, cuatro fases aprobadas, rollback a 6.43.46."
 }
