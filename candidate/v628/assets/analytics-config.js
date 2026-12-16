@@ -29,10 +29,33 @@ window.IBERFIT_ANALYTICS = Object.freeze({
     google_business_profile:'google_business_profile'});
   const allowed = new Set([...Object.values(tags),'direct','other_external','internal_unknown']);
   const permitted = () => {
+    if(location.protocol!=='https:' || !['iberfit.cl','www.iberfit.cl'].includes(location.hostname)) return false;
+    if(typeof window.iberfitAudienceAllowed==='function') return window.iberfitAudienceAllowed()===true;
     try {
       const c = JSON.parse(localStorage.getItem(consentKey)||'null');
       return c?.version===window.IBERFIT_ANALYTICS.consentVersion && c.analytics===true;
     } catch { return false; }
+  };
+  window.iberfitSafeAttribution = () => {
+    const result={page_location:location.origin+location.pathname,page_referrer:''};
+    if(!permitted()) return result;
+    try {
+      const r=new URL(document.referrer),h=r.hostname.toLowerCase();
+      if(['https:','http:'].includes(r.protocol)){
+        const domain=Object.keys(hosts).sort((a,b)=>b.length-a.length).find(d=>h===d||h.endsWith('.'+d));
+        if(domain) result.page_referrer='https://'+domain+'/';
+      }
+    } catch {}
+    try {
+      const params=new URL(location.href).searchParams;
+      const source=(params.get('utm_source')||'').trim().toLowerCase();
+      const medium=(params.get('utm_medium')||'').trim().toLowerCase();
+      if(Object.hasOwn(tags,source)){
+        result.campaign_source=tags[source];
+        if(['organic','referral','social','email','cpc','paid_social','ai-assistant'].includes(medium)) result.campaign_medium=medium;
+      }
+    } catch {}
+    return result;
   };
   function inbound() {
     try {
@@ -64,6 +87,7 @@ window.IBERFIT_ANALYTICS = Object.freeze({
     try { sessionStorage.setItem(sourceKey,source); } catch {}
     return source;
   }
+  window.iberfitAcquisitionSource = resolve;
   document.addEventListener('DOMContentLoaded',()=>{
     const track=window.iberfitTrack;
     if(typeof track!=='function') return;

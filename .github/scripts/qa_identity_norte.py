@@ -74,6 +74,10 @@ def check():
         import runpy
         runpy.run_path(".github/scripts/qa_v64346_indexnow.py")["main"]()
         return
+    if version=="6.43.49":
+        import runpy
+        runpy.run_path(".github/scripts/qa_v64349_analytics_integrity.py")["main"]()
+        return
     if version=="6.43.47":
         import runpy
         runpy.run_path(".github/scripts/qa_v64347_acquisition_360.py")["main"]()

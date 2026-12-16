@@ -73,6 +73,18 @@ def last_content_change(page: Path) -> str:
     old = b"/assets/analytics.v64323.js"
     new = b"/assets/analytics.v64342.js"
     actual = page.read_bytes()
+    # Preserve editorial dates only for the exact approved analytics migration.
+    source = "baad6f0ad5e573cc4dbaaa0a8de38c355a8f8078"
+    old49 = b"/assets/analytics.v64342.js"
+    new49 = b"/assets/analytics.v64349.js"
+    if actual.count(new49) == 1 and git_output("ls-tree", source, "--", relative):
+        prior49 = subprocess.check_output(["git", "-C", str(ROOT), "show", source + ":" + relative])
+        if prior49.count(old49) == 1 and actual == prior49.replace(old49, new49):
+            previous = ET.fromstring(subprocess.check_output(["git", "-C", str(ROOT), "show", source + ":" + SITEMAP.relative_to(ROOT).as_posix()]))
+            url = "https://" + DOMAIN + relative_url_for(page)
+            matches = [e.findtext(Q("lastmod")) for e in previous.findall(Q("url")) if e.findtext(Q("loc")) == url]
+            assert len(matches) == 1 and date.fromisoformat(matches[0]) <= datetime.now(timezone.utc).date()
+            return matches[0]
     # Exact brand-only URL migration preserves certified editorial dates.
     if (SITE/"VERSION").read_text().strip()=="6.43.44":
         import runpy
