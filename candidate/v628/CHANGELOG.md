@@ -1,3 +1,9 @@
+## 6.43.49 — Analytics Integrity 360 (candidata)
+
+- Restringe la medición a los dominios HTTPS públicos autorizados y al consentimiento correspondiente.
+- Migra las 33 páginas a un activo versionado; conserva el activo histórico y la identidad visual.
+- Distingue intención de contacto de contratación efectiva. Certificación y publicación protegidas.
+
 ## 6.43.47 — Acquisition Intelligence 360 (candidata)
 
 - Amplía la clasificación propia de fuentes a redes, vídeo y buscadores, conservando consentimiento, minimización y categorías históricas.

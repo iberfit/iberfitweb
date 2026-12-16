@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const config=readFileSync(new URL('../candidate/v628/assets/analytics-config.js',import.meta.url),'utf8');
-const analytics=readFileSync(new URL('../candidate/v628/assets/analytics.v64342.js',import.meta.url),'utf8');
+const analytics=readFileSync(new URL('../candidate/v628/assets/analytics.v64349.js',import.meta.url),'utf8');
 function boot(url,consent,referrer=''){
  const location=new URL(url), listeners=[], scripts=[], storage=new Map();
  const localStorage={getItem:()=>JSON.stringify({version:'2026-07-12-v2',analytics:consent,marketing:false})};
