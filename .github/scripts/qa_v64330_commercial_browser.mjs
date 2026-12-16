@@ -126,11 +126,35 @@ try {
     }
   }
 
-  const origin=new URL(base).origin;
+  const strictAnalytics = versionParts[0]===6 && versionParts[1]===43 && versionParts[2]>=49;
+  const analyticsBase = strictAnalytics ? 'https://iberfit.cl' : base;
+  const origin=new URL(analyticsBase).origin;
+  const isolate = async context => {
+    await context.route('**/*', async r => {
+      const u=new URL(r.request().url());
+      if(u.origin!==origin) return r.abort();
+      if(!strictAnalytics) return r.continue();
+      const response=await r.fetch({url:base+u.pathname+u.search,maxRedirects:0});
+      return r.fulfill({response});
+    });
+  };
+  if(strictAnalytics){
+    const local=await browser.newContext();
+    try{
+      await local.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
+      const page=await local.newPage();
+      await page.goto(base+'/contacto/?utm_source=chatgpt',{waitUntil:'load'});
+      await page.locator('[data-consent-audience]').click();
+      await page.evaluate(()=>window.iberfitTrack('whatsapp_click'));
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('iberfit_acquisition_v1')),null);
+      assert.equal(await page.evaluate(()=>(window.dataLayer||[]).filter(x=>x[0]==='event').length),0);
+      results.push({acquisition:'nonproduction blocked'});
+    }finally{await local.close();}
+  }
   const ctx=await browser.newContext();
-  await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  await isolate(ctx);
   const p=await ctx.newPage();
-  await p.goto(base+'/contacto/?utm_source=chatgpt.com&utm_campaign=private_test_value',{waitUntil:'load'});
+  await p.goto(analyticsBase+'/contacto/?utm_source=chatgpt.com&utm_campaign=private_test_value',{waitUntil:'load'});
   assert.equal(await p.evaluate(()=>sessionStorage.getItem('iberfit_acquisition_v1')),null);
   await p.locator('[data-consent-audience]').click();
   const events=()=>p.evaluate(()=>window.dataLayer.map(a=>Array.from(a)).filter(a=>a[0]==='event'));
@@ -138,7 +162,7 @@ try {
   assert.equal(e.filter(a=>a[1]==='acquisition_context').length,1);
   assert.equal(e.find(a=>a[1]==='acquisition_context')[2].acquisition_source,'chatgpt');
   assert(!JSON.stringify(e.find(a=>a[1]==='acquisition_context')).includes('private_test_value'));
-  await p.goto(base+'/metodo/',{waitUntil:'load'});
+  await p.goto(analyticsBase+'/metodo/',{waitUntil:'load'});
   await p.evaluate(()=>window.iberfitTrack('whatsapp_click'));
   e=await events();
   assert.equal(e.find(a=>a[1]==='contact_intent')[2].acquisition_source,'chatgpt');
@@ -155,13 +179,13 @@ try {
   // ordinary Google referrals and arbitrary UTM text are not mislabeled.
   for(const [tag,expected] of [['google_business_profile','google_business_profile'],['google','google'],['instagram','instagram'],['facebook','facebook'],['unrecognized_private_value','direct']]){
     const c=await browser.newContext();
-    await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    await isolate(c);
     const page=await c.newPage();
-    await page.goto(base+'/contacto/?utm_source='+tag+'&utm_campaign=private_campaign_test',{waitUntil:'load'});
+    await page.goto(analyticsBase+'/contacto/?utm_source='+tag+'&utm_campaign=private_campaign_test',{waitUntil:'load'});
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('iberfit_acquisition_v1')),null);
     await page.locator('[data-consent-audience]').click();
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('iberfit_acquisition_v1')),expected);
-    await page.goto(base+'/metodo/',{waitUntil:'load'});
+    await page.goto(analyticsBase+'/metodo/',{waitUntil:'load'});
     await page.evaluate(()=>window.iberfitTrack('whatsapp_click'));
     const event=await page.evaluate(()=>window.dataLayer.map(x=>Array.from(x)).find(x=>x[0]==='event'&&x[1]==='contact_intent'));
     assert.equal(event[2].acquisition_source,expected);
@@ -175,9 +199,9 @@ try {
     results.push({acquisitionSource:expected,consent:'verified',contact:'verified',revocation:'verified'});
   }
   const noAudience=await browser.newContext();
-  await noAudience.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  await isolate(noAudience);
   const noAudiencePage=await noAudience.newPage();
-  await noAudiencePage.goto(base+'/contacto/?utm_source=google_business_profile',{waitUntil:'load'});
+  await noAudiencePage.goto(analyticsBase+'/contacto/?utm_source=google_business_profile',{waitUntil:'load'});
   await noAudiencePage.locator('[data-consent-necessary]').click();
   await noAudiencePage.evaluate(()=>window.iberfitTrack('whatsapp_click'));
   assert.equal(await noAudiencePage.evaluate(()=>sessionStorage.getItem('iberfit_acquisition_v1')),null);
@@ -191,10 +215,10 @@ try {
     for(const [audience,marketing] of [[false,false],[true,false],[false,true],[true,true]]){
       const c=await browser.newContext({viewport:{width,height:1000}});
       try{
-        await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+        await isolate(c);
         await c.addInitScript(({audience,marketing})=>localStorage.setItem('iberfit_consent_v2',JSON.stringify({version:'2026-07-12-v2',analytics:audience,marketing})),{audience,marketing});
         const page=await c.newPage();
-        await page.goto(base+route,{waitUntil:'load'});
+        await page.goto(analyticsBase+route,{waitUntil:'load'});
         const en=route.startsWith('/en/');
         const goal=en?'Develop strength or performance':'Desarrollar fuerza o rendimiento';
         if(width<=720) await page.locator('#objetivo + .choice-grid button').filter({hasText:goal}).click();
@@ -225,7 +249,7 @@ try {
         await link.click();
         const again=await read(),second=again.ga.slice(after.ga.length);
         assert.equal(second.filter(x=>x[1]==='contact_intent').length,audience?1:0);
-        assert.equal(second.filter(x=>x[1]==='generate_lead').length,0);
+        assert.equal(second.filter(x=>x[1]==='generate_lead').length,strictAnalytics&&audience?1:0);
         assert.equal(again.meta.length-after.meta.length,marketing?1:0);
         results.push({growth:'guide click integrity',route,width,audience,marketing});
       }finally{await c.close();}
