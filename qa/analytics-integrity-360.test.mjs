@@ -21,3 +21,5 @@ for(const host of ['https://iberfit.cl','https://www.iberfit.cl']){
  test('production '+host,()=>{const b=boot(host+'/?utm_source=chatgpt&private=secret',true);assert.equal(b.scripts.length,1);const p=b.events().find(a=>a[1]==='page_view')[2];assert.equal(p.acquisition_source,'chatgpt');assert.equal(p.page_location,host+'/');assert.equal(p.page_referrer,'');b.ctx.iberfitTrack('whatsapp_click');b.ctx.iberfitTrack('whatsapp_click');assert.equal(b.events().filter(a=>a[1]==='generate_lead').length,2);assert.equal(b.events().filter(a=>a[1]==='contact_intent').length,2);assert.equal(b.events().filter(a=>['qualify_lead','close_convert_lead','purchase'].includes(a[1])).length,0)});
 }
 test('unknown source not invented',()=>{const b=boot('https://iberfit.cl/?utm_source=next',true);assert.notEqual(b.ctx.iberfitAcquisitionSource(),'next')});
+
+test('malformed consent does not grant tracking',()=>{const b=boot('https://iberfit.cl','true');b.ctx.iberfitTrack('whatsapp_click');assert.equal(b.scripts.length,0);assert.equal(b.events().length,0)});

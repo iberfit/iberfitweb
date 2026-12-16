@@ -30,6 +30,7 @@ window.IBERFIT_ANALYTICS = Object.freeze({
   const allowed = new Set([...Object.values(tags),'direct','other_external','internal_unknown']);
   const permitted = () => {
     if(location.protocol!=='https:' || !['iberfit.cl','www.iberfit.cl'].includes(location.hostname)) return false;
+    if(typeof window.iberfitAudienceAllowed==='function') return window.iberfitAudienceAllowed()===true;
     try {
       const c = JSON.parse(localStorage.getItem(consentKey)||'null');
       return c?.version===window.IBERFIT_ANALYTICS.consentVersion && c.analytics===true;
