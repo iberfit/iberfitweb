@@ -36,6 +36,27 @@ window.IBERFIT_ANALYTICS = Object.freeze({
       return c?.version===window.IBERFIT_ANALYTICS.consentVersion && c.analytics===true;
     } catch { return false; }
   };
+  window.iberfitSafeAttribution = () => {
+    const result={page_location:location.origin+location.pathname,page_referrer:''};
+    if(!permitted()) return result;
+    try {
+      const r=new URL(document.referrer),h=r.hostname.toLowerCase();
+      if(['https:','http:'].includes(r.protocol)){
+        const domain=Object.keys(hosts).sort((a,b)=>b.length-a.length).find(d=>h===d||h.endsWith('.'+d));
+        if(domain) result.page_referrer='https://'+domain+'/';
+      }
+    } catch {}
+    try {
+      const params=new URL(location.href).searchParams;
+      const source=(params.get('utm_source')||'').trim().toLowerCase();
+      const medium=(params.get('utm_medium')||'').trim().toLowerCase();
+      if(Object.hasOwn(tags,source)){
+        result.campaign_source=tags[source];
+        if(['organic','referral','social','email','cpc','paid_social','ai-assistant'].includes(medium)) result.campaign_medium=medium;
+      }
+    } catch {}
+    return result;
+  };
   function inbound() {
     try {
       const v=(new URL(location.href).searchParams.get('utm_source')||'').trim().toLowerCase();

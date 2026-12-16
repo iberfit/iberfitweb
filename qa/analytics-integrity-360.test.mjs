@@ -23,3 +23,6 @@ for(const host of ['https://iberfit.cl','https://www.iberfit.cl']){
 test('unknown source not invented',()=>{const b=boot('https://iberfit.cl/?utm_source=next',true);assert.notEqual(b.ctx.iberfitAcquisitionSource(),'next')});
 
 test('malformed consent does not grant tracking',()=>{const b=boot('https://iberfit.cl','true');b.ctx.iberfitTrack('whatsapp_click');assert.equal(b.scripts.length,0);assert.equal(b.events().length,0)});
+
+test('native attribution retains only recognized origin and tags',()=>{const b=boot('https://iberfit.cl/?utm_source=chatgpt&utm_medium=ai-assistant&utm_campaign=private_secret',true,'https://www.google.cl/private?q=secret');const p=b.events().find(a=>a[1]==='page_view')[2];assert.equal(p.page_referrer,'https://google.cl/');assert.equal(p.campaign_source,'chatgpt');assert.equal(p.campaign_medium,'ai-assistant');assert(!JSON.stringify(p).includes('secret'));});
+test('unknown native attribution remains unclassified',()=>{const b=boot('https://iberfit.cl/?utm_source=private_secret&utm_medium=private_secret',true,'https://unknown.example/private');const p=b.events().find(a=>a[1]==='page_view')[2];assert.equal(p.page_referrer,'');assert.equal(p.campaign_source,undefined);assert.equal(p.campaign_medium,undefined);assert.equal(p.acquisition_source,'other_external');});
