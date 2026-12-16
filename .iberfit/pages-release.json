@@ -1,9 +1,7 @@
 {
   "schema": 1,
-  "mode": "production",
-  "source": "14af6c440ee2a610481b03fae83670ad62a5e257",
-  "version": "6.43.46",
-  "previous_id": "2c2293b7-c210-4b87-aa7d-75fbe3f8a29c",
-  "preview_id": "fe86bc65-0120-4314-b3bf-63144b1d5f2f",
-  "approval": "Dirección autorizó continuar Authority & Distribution 360 el 13/12/2026. Preview 6.43.46 certificada en Pages Release 360 run 49138460644, incluido audit remoto e IndexNow omitido en preview. Promoción protegida con rollback exacto a 6.43.45."
+  "mode": "preview",
+  "source": "1534b514bf6f3038599efde43d27c4d3cb2e08fa",
+  "version": "6.43.49",
+  "previous_id": "65159c11-a527-4db1-9ecd-bd94100451d2"
 }
