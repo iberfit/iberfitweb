@@ -1,0 +1,103 @@
+{
+  "render": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": 0
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "broken": 0
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": 0
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": 0
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": 0
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": 0
+    },
+    {
+      "width": 1101,
+      "scroll": 1101,
+      "broken": 0
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": 0
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": 0
+    }
+  ],
+  "spacing": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": 0
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": 0
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": 0
+    },
+    {
+      "width": 1101,
+      "scroll": 1101,
+      "broken": 0
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": 0
+    }
+  ],
+  "errors": [],
+  "interactions": {
+    ".spread-presencial": true,
+    ".spread-hibrido": true,
+    ".spread-online": true,
+    "menu": true,
+    "faq": true
+  },
+  "captures": [
+    "cover_1440_antes.jpg",
+    "trayectoria_1440_antes.jpg",
+    "iri_1440_antes.jpg",
+    "contacto_1440_antes.jpg",
+    "cover_1440_ahora.jpg",
+    "trayectoria_1440_ahora.jpg",
+    "iri_1440_ahora.jpg",
+    "contacto_1440_ahora.jpg",
+    "cover_390_antes.jpg",
+    "trayectoria_390_antes.jpg",
+    "iri_390_antes.jpg",
+    "contacto_390_antes.jpg",
+    "cover_390_ahora.jpg",
+    "trayectoria_390_ahora.jpg",
+    "iri_390_ahora.jpg",
+    "contacto_390_ahora.jpg"
+  ],
+  "scope": "Chromium con recursos locales incrustados, no E2E HTTP. Movimiento reducido; dock oculto solo en capturas."
+}

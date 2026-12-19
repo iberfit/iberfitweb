@@ -1,0 +1,206 @@
+[
+  {
+    "asset": "assets/0d73dc1d5b9ff065.webp",
+    "slot": "Portada",
+    "actual_px": [
+      405,
+      283
+    ],
+    "sha256": "0d73dc1d5b9ff06555045984ad3dab091b38abd48cf59a9ace7b89803c6fa7de",
+    "state": "provisional_not_approved",
+    "usages": [
+      {
+        "page": "index.html",
+        "alt": "Boceto ilustrativo de dirección artística; recurso provisional, no fotografía acreditada ni captura real.",
+        "declared_width": "1448",
+        "declared_height": "1086"
+      }
+    ],
+    "brief": "Entrenador real durante sesión a domicilio; plano abierto, sujeto a derecha, espacio negativo a izquierda; rostro no protagonista.",
+    "target_master_desktop": "2400 × 1600",
+    "target_master_mobile": "1600 × 2000"
+  },
+  {
+    "asset": "assets/b0b9432c370535f2.webp",
+    "slot": "Presencial",
+    "actual_px": [
+      595,
+      325
+    ],
+    "sha256": "b0b9432c370535f25e937e203380f099387831972bb2daac0f0bc1a80c0040de",
+    "state": "provisional_not_approved",
+    "usages": [
+      {
+        "page": "entrenador-personal-las-condes.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "entrenador-personal-penalolen.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "index.html",
+        "alt": "Boceto ilustrativo de dirección artística; recurso provisional, no fotografía acreditada ni captura real.",
+        "declared_width": "960",
+        "declared_height": "720"
+      },
+      {
+        "page": "en.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "entrenador-personal-lo-barnechea.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "personal-trainer-nunoa.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "presencial.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "entrenamiento-personal-providencia.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "entrenador-personal-la-reina.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "entrenador-personal-vitacura.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      }
+    ],
+    "brief": "Supervisión de fuerza con material propio; acción real y espacio doméstico; sin presentar modelos como clientes.",
+    "target_master_desktop": "1800 × 1200",
+    "target_master_mobile": "1200 × 1500"
+  },
+  {
+    "asset": "assets/b31b71ca6b5634ff.webp",
+    "slot": "Híbrido",
+    "actual_px": [
+      455,
+      446
+    ],
+    "sha256": "b31b71ca6b5634ff67d91f061cfad4c54899a5ed7c8a66a2df737c0fab8c86e9",
+    "state": "provisional_not_approved",
+    "usages": [
+      {
+        "page": "index.html",
+        "alt": "Boceto ilustrativo de dirección artística; recurso provisional, no fotografía acreditada ni captura real.",
+        "declared_width": "960",
+        "declared_height": "720"
+      },
+      {
+        "page": "hibrido.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      }
+    ],
+    "brief": "Preparación del material y planificación junto a sesión supervisada; mostrar continuidad del servicio.",
+    "target_master_desktop": "1600 × 1200",
+    "target_master_mobile": "1200 × 1500"
+  },
+  {
+    "asset": "assets/c7616e9a68c25bf4.webp",
+    "slot": "Online",
+    "actual_px": [
+      475,
+      440
+    ],
+    "sha256": "c7616e9a68c25bf4e633b308b3c5db9f666aef212c9447d2b90d01e04b5f31ea",
+    "state": "provisional_not_approved",
+    "usages": [
+      {
+        "page": "index.html",
+        "alt": "Boceto ilustrativo de dirección artística; recurso provisional, no fotografía acreditada ni captura real.",
+        "declared_width": "960",
+        "declared_height": "720"
+      },
+      {
+        "page": "online.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      }
+    ],
+    "brief": "Entrenamiento autónomo con plan real en pantalla, sin videollamada.",
+    "target_master_desktop": "1600 × 1200",
+    "target_master_mobile": "1200 × 1500"
+  },
+  {
+    "asset": "assets/dd31a6d89c24b3a9.webp",
+    "slot": "Método",
+    "actual_px": [
+      1032,
+      560
+    ],
+    "sha256": "dd31a6d89c24b3a9f13634c172aadd987c84331dab0bf23ec48111bacdc08844",
+    "state": "provisional_not_approved",
+    "usages": [
+      {
+        "page": "metodo.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      },
+      {
+        "page": "index.html",
+        "alt": "Boceto ilustrativo de dirección artística; recurso provisional, no fotografía acreditada ni captura real.",
+        "declared_width": "960",
+        "declared_height": "720"
+      },
+      {
+        "page": "hibrido.html",
+        "alt": "",
+        "declared_width": null,
+        "declared_height": null
+      }
+    ],
+    "brief": "Evaluación y técnica en movimiento, manos y detalles del entrenador real.",
+    "target_master_desktop": "1800 × 1200",
+    "target_master_mobile": "1200 × 1500"
+  },
+  {
+    "asset": "assets/2a304371acb786c1.webp",
+    "slot": "Tecnología",
+    "actual_px": [
+      874,
+      671
+    ],
+    "sha256": "2a304371acb786c13b1db4660915fc5f8366118d6c48fee517f3e854fd40d836",
+    "state": "provisional_not_approved",
+    "usages": [
+      {
+        "page": "index.html",
+        "alt": "Boceto ilustrativo de dirección artística; recurso provisional, no fotografía acreditada ni captura real.",
+        "declared_width": "960",
+        "declared_height": "720"
+      }
+    ],
+    "brief": "Captura real de aplicación QA con datos sintéticos; montaje editorial verificable sin inventar pantallas.",
+    "target_master_desktop": "1800 × 1200",
+    "target_master_mobile": "1200 × 1500"
+  }
+]

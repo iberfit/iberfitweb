@@ -1,0 +1,1206 @@
+{
+  "base_sha256": "8b5d4df311e733fe5d0ffa97e164db66875feac7e7f54a8e68c89465e7f4c948",
+  "render": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "contacto.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "contacto.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "contacto.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "contacto.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "contacto.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "contacto.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "contacto.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "diagnostico-iri.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "diagnostico-iri.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "diagnostico-iri.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "diagnostico-iri.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "diagnostico-iri.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "diagnostico-iri.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "diagnostico-iri.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "en.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "en.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "en.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "en.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "en.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "en.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "en.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-la-reina.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-la-reina.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-la-reina.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-la-reina.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-la-reina.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-la-reina.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-la-reina.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-las-condes.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-las-condes.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-las-condes.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-las-condes.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-las-condes.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-las-condes.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-las-condes.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-lo-barnechea.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-lo-barnechea.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-lo-barnechea.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-lo-barnechea.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-lo-barnechea.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-lo-barnechea.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-lo-barnechea.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-penalolen.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-penalolen.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-penalolen.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-penalolen.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-penalolen.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-penalolen.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-penalolen.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-vitacura.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-vitacura.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-vitacura.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-vitacura.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-vitacura.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-vitacura.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenador-personal-vitacura.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenamiento-personal-providencia.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenamiento-personal-providencia.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenamiento-personal-providencia.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenamiento-personal-providencia.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenamiento-personal-providencia.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenamiento-personal-providencia.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "entrenamiento-personal-providencia.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "hibrido.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "hibrido.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "hibrido.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "hibrido.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "hibrido.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "hibrido.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "hibrido.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "index.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "index.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "index.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "index.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "index.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "index.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "index.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "metodo.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "metodo.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "metodo.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "metodo.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "metodo.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "metodo.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "metodo.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "online.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "online.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "online.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "online.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "online.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "online.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "online.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "personal-trainer-nunoa.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "personal-trainer-nunoa.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "personal-trainer-nunoa.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "personal-trainer-nunoa.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "personal-trainer-nunoa.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "personal-trainer-nunoa.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "personal-trainer-nunoa.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "presencial.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "presencial.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "presencial.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "presencial.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "presencial.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "presencial.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "presencial.html"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "sobre-iberfit.html"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "sobre-iberfit.html"
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "sobre-iberfit.html"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "sobre-iberfit.html"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "sobre-iberfit.html"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "sobre-iberfit.html"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "broken": [],
+      "font": "fallback",
+      "h1": 1,
+      "page": "sobre-iberfit.html"
+    }
+  ],
+  "invalid_local_links": [],
+  "preservation": {
+    "contacto.html": {
+      "links": 41,
+      "images": 2,
+      "scripts": 2,
+      "details": 0
+    },
+    "diagnostico-iri.html": {
+      "links": 33,
+      "images": 3,
+      "scripts": 2,
+      "details": 0
+    },
+    "en.html": {
+      "links": 34,
+      "images": 3,
+      "scripts": 2,
+      "details": 0
+    },
+    "entrenador-personal-la-reina.html": {
+      "links": 42,
+      "images": 3,
+      "scripts": 2,
+      "details": 4
+    },
+    "entrenador-personal-las-condes.html": {
+      "links": 42,
+      "images": 3,
+      "scripts": 2,
+      "details": 4
+    },
+    "entrenador-personal-lo-barnechea.html": {
+      "links": 42,
+      "images": 3,
+      "scripts": 2,
+      "details": 4
+    },
+    "entrenador-personal-penalolen.html": {
+      "links": 42,
+      "images": 3,
+      "scripts": 2,
+      "details": 4
+    },
+    "entrenador-personal-vitacura.html": {
+      "links": 42,
+      "images": 3,
+      "scripts": 2,
+      "details": 4
+    },
+    "entrenamiento-personal-providencia.html": {
+      "links": 42,
+      "images": 3,
+      "scripts": 2,
+      "details": 4
+    },
+    "hibrido.html": {
+      "links": 40,
+      "images": 4,
+      "scripts": 2,
+      "details": 0
+    },
+    "index.html": {
+      "links": 54,
+      "images": 9,
+      "scripts": 2,
+      "details": 6
+    },
+    "metodo.html": {
+      "links": 33,
+      "images": 3,
+      "scripts": 2,
+      "details": 0
+    },
+    "online.html": {
+      "links": 33,
+      "images": 3,
+      "scripts": 2,
+      "details": 0
+    },
+    "personal-trainer-nunoa.html": {
+      "links": 42,
+      "images": 3,
+      "scripts": 2,
+      "details": 4
+    },
+    "presencial.html": {
+      "links": 41,
+      "images": 3,
+      "scripts": 2,
+      "details": 0
+    },
+    "sobre-iberfit.html": {
+      "links": 31,
+      "images": 2,
+      "scripts": 2,
+      "details": 0
+    }
+  },
+  "interactions": {
+    "home_to_story": "NOT RUN: localhost blocked",
+    "mobile_menu_escape": "PASS",
+    "story_anchor_target": "PASS",
+    "reviews_manual": "PASS",
+    "home_faq": "PASS",
+    "orientation_review_back_no_send": "PASS"
+  },
+  "errors": [],
+  "http_probe": {
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:36739/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:36739/index.html\", waiting until \"load\"\n"
+  },
+  "spacing": [
+    {
+      "page": "index.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "presencial.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "presencial.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "presencial.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "presencial.html",
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "hibrido.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "hibrido.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "hibrido.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "hibrido.html",
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "online.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "online.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "online.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "online.html",
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "metodo.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "metodo.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "metodo.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "metodo.html",
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "contacto.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "contacto.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "contacto.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "contacto.html",
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "width": 1440,
+      "scroll": 1440
+    }
+  ],
+  "test_mode": "Chromium set_content, embedded local assets; not E2E; remote font requests aborted; real fallback loader executed",
+  "changed_files": [
+    "index.html",
+    "assets/home.css"
+  ],
+  "base_zip_sha256": "8b5d4df311e733fe5d0ffa97e164db66875feac7e7f54a8e68c89465e7f4c948",
+  "product_hashes": {
+    "index.html": "f25ce7ea63fdf2cb33277722fcdcb0f310677fd51af03c08c27f5629c750e621",
+    "assets/home.css": "c838cd2b4c454d52203f2b4734aaf5967f8ad8aa922e4da926cd09f846229600"
+  },
+  "all_html_word_multisets_preserved": true,
+  "unchanged_html": 15
+}

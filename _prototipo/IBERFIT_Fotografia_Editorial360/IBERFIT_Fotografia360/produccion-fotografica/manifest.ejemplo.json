@@ -1,0 +1,109 @@
+{
+  "escenas": [
+    {
+      "escena": "portada",
+      "tipo": "fotografia_original",
+      "procedencia": "",
+      "autorizacion_publicitaria": false,
+      "consentimiento_personas": false,
+      "desktop": {
+        "archivo": "",
+        "foco": [
+          0.65,
+          0.5
+        ]
+      },
+      "mobile": {
+        "archivo": "",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "escena": "presencial",
+      "tipo": "fotografia_original",
+      "procedencia": "",
+      "autorizacion_publicitaria": false,
+      "consentimiento_personas": false,
+      "desktop": {
+        "archivo": "",
+        "foco": [
+          0.65,
+          0.5
+        ]
+      },
+      "mobile": {
+        "archivo": "",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "escena": "hibrido",
+      "tipo": "fotografia_original",
+      "procedencia": "",
+      "autorizacion_publicitaria": false,
+      "consentimiento_personas": false,
+      "desktop": {
+        "archivo": "",
+        "foco": [
+          0.65,
+          0.5
+        ]
+      },
+      "mobile": {
+        "archivo": "",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "escena": "online",
+      "tipo": "fotografia_original",
+      "procedencia": "",
+      "autorizacion_publicitaria": false,
+      "consentimiento_personas": false,
+      "desktop": {
+        "archivo": "",
+        "foco": [
+          0.65,
+          0.5
+        ]
+      },
+      "mobile": {
+        "archivo": "",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "escena": "metodo",
+      "tipo": "fotografia_original",
+      "procedencia": "",
+      "autorizacion_publicitaria": false,
+      "consentimiento_personas": false,
+      "desktop": {
+        "archivo": "",
+        "foco": [
+          0.65,
+          0.5
+        ]
+      },
+      "mobile": {
+        "archivo": "",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    }
+  ]
+}

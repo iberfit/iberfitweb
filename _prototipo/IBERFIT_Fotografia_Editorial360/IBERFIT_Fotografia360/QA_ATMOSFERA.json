@@ -1,0 +1,1376 @@
+{
+  "base_sha256": "0340564979f5e22918b5527ad2e0572da5564c383f5c3da23cfbeeb15b9544b6",
+  "render": [
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 3,
+      "page": "contacto.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 3,
+      "page": "contacto.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 3,
+      "page": "contacto.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 3,
+      "page": "contacto.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 3,
+      "page": "contacto.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 3,
+      "page": "contacto.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 3,
+      "page": "contacto.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 5,
+      "page": "diagnostico-iri.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 5,
+      "page": "diagnostico-iri.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 5,
+      "page": "diagnostico-iri.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 5,
+      "page": "diagnostico-iri.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 5,
+      "page": "diagnostico-iri.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 5,
+      "page": "diagnostico-iri.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 5,
+      "page": "diagnostico-iri.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 4,
+      "page": "en.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 4,
+      "page": "en.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 4,
+      "page": "en.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 4,
+      "page": "en.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 4,
+      "page": "en.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 4,
+      "page": "en.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 4,
+      "page": "en.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-la-reina.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-la-reina.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-la-reina.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-la-reina.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-la-reina.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-la-reina.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-la-reina.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-las-condes.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-las-condes.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-las-condes.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-las-condes.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-las-condes.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-las-condes.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-las-condes.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-penalolen.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-penalolen.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-penalolen.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-penalolen.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-penalolen.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-penalolen.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-penalolen.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-vitacura.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-vitacura.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-vitacura.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-vitacura.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-vitacura.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-vitacura.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenador-personal-vitacura.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 5,
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 4,
+      "page": "hibrido.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 4,
+      "page": "hibrido.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 4,
+      "page": "hibrido.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 4,
+      "page": "hibrido.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 4,
+      "page": "hibrido.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 4,
+      "page": "hibrido.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 4,
+      "page": "hibrido.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 8,
+      "page": "index.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 8,
+      "page": "index.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 8,
+      "page": "index.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 8,
+      "page": "index.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 8,
+      "page": "index.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 8,
+      "page": "index.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 8,
+      "page": "index.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 4,
+      "page": "metodo.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 4,
+      "page": "metodo.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 4,
+      "page": "metodo.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 4,
+      "page": "metodo.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 4,
+      "page": "metodo.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 4,
+      "page": "metodo.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 4,
+      "page": "metodo.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 4,
+      "page": "online.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 4,
+      "page": "online.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 4,
+      "page": "online.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 4,
+      "page": "online.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 4,
+      "page": "online.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 4,
+      "page": "online.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 4,
+      "page": "online.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 5,
+      "page": "personal-trainer-nunoa.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 5,
+      "page": "personal-trainer-nunoa.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 5,
+      "page": "personal-trainer-nunoa.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 5,
+      "page": "personal-trainer-nunoa.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 5,
+      "page": "personal-trainer-nunoa.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 5,
+      "page": "personal-trainer-nunoa.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 5,
+      "page": "personal-trainer-nunoa.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 4,
+      "page": "presencial.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 4,
+      "page": "presencial.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 4,
+      "page": "presencial.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 4,
+      "page": "presencial.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 4,
+      "page": "presencial.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 4,
+      "page": "presencial.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 4,
+      "page": "presencial.html",
+      "width": 1920
+    },
+    {
+      "w": 320,
+      "scroll": 320,
+      "broken": 0,
+      "grain": 4,
+      "page": "sobre-iberfit.html",
+      "width": 320
+    },
+    {
+      "w": 390,
+      "scroll": 390,
+      "broken": 0,
+      "grain": 4,
+      "page": "sobre-iberfit.html",
+      "width": 390
+    },
+    {
+      "w": 680,
+      "scroll": 680,
+      "broken": 0,
+      "grain": 4,
+      "page": "sobre-iberfit.html",
+      "width": 680
+    },
+    {
+      "w": 768,
+      "scroll": 768,
+      "broken": 0,
+      "grain": 4,
+      "page": "sobre-iberfit.html",
+      "width": 768
+    },
+    {
+      "w": 1024,
+      "scroll": 1024,
+      "broken": 0,
+      "grain": 4,
+      "page": "sobre-iberfit.html",
+      "width": 1024
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "broken": 0,
+      "grain": 4,
+      "page": "sobre-iberfit.html",
+      "width": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "broken": 0,
+      "grain": 4,
+      "page": "sobre-iberfit.html",
+      "width": 1920
+    }
+  ],
+  "overflow": [],
+  "broken": [],
+  "page_errors": [],
+  "changed": [
+    "assets/grano-editorial.webp",
+    "assets/home.css",
+    "assets/secondary.css"
+  ],
+  "screenshots": [
+    "index_cover_390_antes.jpg",
+    "index_modalidades_390_antes.jpg",
+    "index_trayectoria_390_antes.jpg",
+    "index_metodo_390_antes.jpg",
+    "index_iri_390_antes.jpg",
+    "index_plataforma_390_antes.jpg",
+    "index_resenas_390_antes.jpg",
+    "index_preguntas_390_antes.jpg",
+    "index_contacto_390_antes.jpg",
+    "index_cover_390_despues.jpg",
+    "index_modalidades_390_despues.jpg",
+    "index_trayectoria_390_despues.jpg",
+    "index_metodo_390_despues.jpg",
+    "index_iri_390_despues.jpg",
+    "index_plataforma_390_despues.jpg",
+    "index_resenas_390_despues.jpg",
+    "index_preguntas_390_despues.jpg",
+    "index_contacto_390_despues.jpg",
+    "index_cover_1440_antes.jpg",
+    "index_modalidades_1440_antes.jpg",
+    "index_trayectoria_1440_antes.jpg",
+    "index_metodo_1440_antes.jpg",
+    "index_iri_1440_antes.jpg",
+    "index_plataforma_1440_antes.jpg",
+    "index_resenas_1440_antes.jpg",
+    "index_preguntas_1440_antes.jpg",
+    "index_contacto_1440_antes.jpg",
+    "index_cover_1440_despues.jpg",
+    "index_modalidades_1440_despues.jpg",
+    "index_trayectoria_1440_despues.jpg",
+    "index_metodo_1440_despues.jpg",
+    "index_iri_1440_despues.jpg",
+    "index_plataforma_1440_despues.jpg",
+    "index_resenas_1440_despues.jpg",
+    "index_preguntas_1440_despues.jpg",
+    "index_contacto_1440_despues.jpg",
+    "sobre-iberfit_sub-hero_390_antes.jpg",
+    "sobre-iberfit_detalle_390_antes.jpg",
+    "sobre-iberfit_sub-hero_390_despues.jpg",
+    "sobre-iberfit_detalle_390_despues.jpg",
+    "sobre-iberfit_sub-hero_1440_antes.jpg",
+    "sobre-iberfit_detalle_1440_antes.jpg",
+    "sobre-iberfit_sub-hero_1440_despues.jpg",
+    "sobre-iberfit_detalle_1440_despues.jpg",
+    "diagnostico-iri_sub-hero_390_antes.jpg",
+    "diagnostico-iri_detalle_390_antes.jpg",
+    "diagnostico-iri_informe_390_antes.jpg",
+    "diagnostico-iri_sub-hero_390_despues.jpg",
+    "diagnostico-iri_detalle_390_despues.jpg",
+    "diagnostico-iri_informe_390_despues.jpg",
+    "diagnostico-iri_sub-hero_1440_antes.jpg",
+    "diagnostico-iri_detalle_1440_antes.jpg",
+    "diagnostico-iri_informe_1440_antes.jpg",
+    "diagnostico-iri_sub-hero_1440_despues.jpg",
+    "diagnostico-iri_detalle_1440_despues.jpg",
+    "diagnostico-iri_informe_1440_despues.jpg",
+    "presencial_detalle_390_antes.jpg",
+    "presencial_lugares_390_antes.jpg",
+    "presencial_detalle_390_despues.jpg",
+    "presencial_lugares_390_despues.jpg",
+    "presencial_detalle_1440_antes.jpg",
+    "presencial_lugares_1440_antes.jpg",
+    "presencial_detalle_1440_despues.jpg",
+    "presencial_lugares_1440_despues.jpg"
+  ],
+  "method": "Chromium set_content; assets embedded; network fonts and HTTP navigation not certified",
+  "espaciado": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "index"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "index"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "index"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "index"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "presencial"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "presencial"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "presencial"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "presencial"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "hibrido"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "hibrido"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "hibrido"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "hibrido"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "online"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "online"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "online"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "online"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "metodo"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "metodo"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "metodo"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "metodo"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "diagnostico-iri"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "diagnostico-iri"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "diagnostico-iri"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "diagnostico-iri"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "sobre-iberfit"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "sobre-iberfit"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "sobre-iberfit"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "sobre-iberfit"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "contacto"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "contacto"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "contacto"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "contacto"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "page": "en"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "page": "en"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "page": "en"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "page": "en"
+    }
+  ],
+  "espaciado_overflow": [],
+  "contraste_muestreo": [
+    {
+      "page": "index",
+      "selector": "#modalidades h2",
+      "color": "rgb(245, 245, 240)",
+      "p05": 10.38,
+      "min": 8.62,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#trayectoria h2",
+      "color": "rgb(19, 34, 28)",
+      "p05": 13.85,
+      "min": 12.51,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#trayectoria .credential-copy p",
+      "color": "rgb(38, 61, 46)",
+      "p05": 9.21,
+      "min": 8.02,
+      "threshold": 4.5,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#metodo .method-steps p",
+      "color": "rgb(38, 61, 46)",
+      "p05": 9.78,
+      "min": 8.91,
+      "threshold": 4.5,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#iri .iri-intro h2",
+      "color": "rgb(245, 245, 240)",
+      "p05": 10.11,
+      "min": 7.9,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#iri .iri-intro p",
+      "color": "rgb(245, 245, 240)",
+      "p05": 9.48,
+      "min": 7.75,
+      "threshold": 4.5,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#iri .iri-value",
+      "color": "rgb(224, 229, 218)",
+      "p05": 9.41,
+      "min": 7.82,
+      "threshold": 4.5,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#plataforma h2",
+      "color": "rgb(19, 34, 28)",
+      "p05": 13.87,
+      "min": 12.39,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#resenas blockquote:not([hidden])",
+      "color": "rgb(245, 245, 240)",
+      "p05": 10.68,
+      "min": 8.23,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#preguntas summary",
+      "color": "rgb(19, 34, 28)",
+      "p05": 11.87,
+      "min": 10.21,
+      "threshold": 4.5,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#contacto h2",
+      "color": "rgb(245, 245, 240)",
+      "p05": 10.87,
+      "min": 9.05,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "index",
+      "selector": "#contacto p",
+      "color": "rgb(226, 230, 223)",
+      "p05": 7.3,
+      "min": 6.02,
+      "threshold": 4.5,
+      "pass_p05": true
+    },
+    {
+      "page": "sobre-iberfit",
+      "selector": ".sub-hero h1",
+      "color": "rgb(245, 245, 240)",
+      "p05": 8.86,
+      "min": 7.17,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "sobre-iberfit",
+      "selector": ".origin-aside p",
+      "color": "rgb(245, 245, 240)",
+      "p05": 6.78,
+      "min": 5.75,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "sobre-iberfit",
+      "selector": "#detalle p",
+      "color": "rgb(115, 86, 34)",
+      "p05": 5.89,
+      "min": 5.28,
+      "threshold": 4.5,
+      "pass_p05": true
+    },
+    {
+      "page": "diagnostico-iri",
+      "selector": ".sub-hero h1",
+      "color": "rgb(245, 245, 240)",
+      "p05": 8.7,
+      "min": 6.87,
+      "threshold": 3,
+      "pass_p05": true
+    },
+    {
+      "page": "diagnostico-iri",
+      "selector": "#informe p",
+      "color": "rgb(245, 245, 240)",
+      "p05": 10.49,
+      "min": 8.62,
+      "threshold": 4.5,
+      "pass_p05": true
+    },
+    {
+      "page": "presencial",
+      "selector": "#lugares p",
+      "color": "rgb(245, 245, 240)",
+      "p05": 10.16,
+      "min": 8.5,
+      "threshold": 4.5,
+      "pass_p05": true
+    }
+  ],
+  "interacciones": {
+    "menu_escape": true,
+    "FAQ": true,
+    "reseñas_dos": true,
+    "orientador_mensaje": true,
+    "orientador_retroceso": true
+  },
+  "extra_errors": [],
+  "product_changes": [
+    "assets/grano-editorial.webp",
+    "assets/home.css",
+    "assets/secondary.css"
+  ],
+  "base_html_identical": 16,
+  "contrast_scope": "18 muestras escritorio de cajas de texto con texto ocultado, colores calculados del elemento padre, percentil 5 y mínimo; no audita todos los hijos, estados, imágenes ni móvil",
+  "hero": "reglas y HTML sin modificación; capturas escritorio idénticas; captura móvil presenta variación de posición de dock fijo por scroll de captura, no equivalencia visual pixel a pixel",
+  "file_hashes": {
+    "entrenador-personal-las-condes.html": "31d03f78e06e360b783086c2f3ea8e78ae954b80386667bf6618ed158e599764",
+    "entrenador-personal-penalolen.html": "ebf2d69a6929a9634c432ee326727b09c849d639aa59c4c103f4db03f9972ec9",
+    "sobre-iberfit.html": "4daf98311ca33568d13c25f89fd7b556e92f2513e695bd936be362130f0d7bd3",
+    "metodo.html": "87fb79148d99723a5b11b54d0ee8d704e6202082176d3600ac7ced727cb7ece7",
+    "index.html": "4dcd511f53933c7ab220c6845f98d2b350077a4ff4b0d38165c3c693153738b7",
+    "diagnostico-iri.html": "9f2945926a7004d5dcd80444cbf87c27fd32f313d3f7eff2950c9f646a48ca4a",
+    "en.html": "8c48b1b03eb00f6aaf449c8aa69d6cc527f2cbab615c7f497767a268d001e28b",
+    "entrenador-personal-lo-barnechea.html": "89cbdf54ead1986e331350129ce560e04f10e9dc5e26212401515227f1eeedbe",
+    "personal-trainer-nunoa.html": "bd947237d2a356795688ba8842f812c1a8db9a464ad532629169c979920255ae",
+    "online.html": "5ce52462ba77a5ce8a869d00a4c827821f601160f994ce656cfbf72b9ee3d502",
+    "presencial.html": "43c625326e120a9ab6e2cf0c4da4efb7001cd1fb657c3e8bfcdd0592098a5083",
+    "hibrido.html": "4eb5503388f2eaae12fbf4b98d25ae7b0df12b8c96e7e5e727ff00101ff05364",
+    "contacto.html": "250ec534ad9cdd4d7480657aec520060c69182fe730031aa7650167a9028b47b",
+    "entrenamiento-personal-providencia.html": "974b690031e56c70ddd571d7e53473424819d7c7fec42ba0958df88f3a814135",
+    "entrenador-personal-la-reina.html": "c80b43f9b7c6c2ed42977aaf34c3562ec3add597f42fb8eeeddc4ad2059e14aa",
+    "entrenador-personal-vitacura.html": "2c0c594917a1e12ed741f0928e8eb2dc7cd3d5ecf22211b9efb1b05bdba82b8a",
+    "assets/0d73dc1d5b9ff065.webp": "0d73dc1d5b9ff06555045984ad3dab091b38abd48cf59a9ace7b89803c6fa7de",
+    "assets/dd31a6d89c24b3a9.webp": "dd31a6d89c24b3a9f13634c172aadd987c84331dab0bf23ec48111bacdc08844",
+    "assets/5eac20d37508ab0a.svg": "5eac20d37508ab0ac13876f29ac8ccf2bb4427c0135070b8af02c8a7eac08a24",
+    "assets/grano-editorial.webp": "3c80e86778580f3b5fdd05b4e47575d754389e3c653be7c4ef6ab7adc1090747",
+    "assets/font-preview.js": "11fa9c25c9260a892b3a2487ef4cdd2ee6b89f6c7b619570b5cf3a55f49683e2",
+    "assets/8b2de45e2265c82b.webp": "8b2de45e2265c82b02cd19954dd1ca6392dcf385664be3efc8b4bad1cb2be8f0",
+    "assets/173d2cda2fd602cf.png": "173d2cda2fd602cf0efa91c7f446616ff40e168f79209d5efbf4301ad87b253b",
+    "assets/home.js": "a4884da8d427b4c82d5b641e99a9c252547857ea16ddf4606f75d05d448f836c",
+    "assets/9168efc4dd27ba2a.webp": "9168efc4dd27ba2a37f5ceedc712b8ce7c8199196b7f11ed9c8e21ec1acb3603",
+    "assets/material-paper.webp": "3f8e2bccba0ea3eeaaeb073425ddc44a6d6468bcb35f1f37c6bb8c828df1d277",
+    "assets/c7616e9a68c25bf4.webp": "c7616e9a68c25bf4e633b308b3c5db9f666aef212c9447d2b90d01e04b5f31ea",
+    "assets/b31b71ca6b5634ff.webp": "b31b71ca6b5634ff67d91f061cfad4c54899a5ed7c8a66a2df737c0fab8c86e9",
+    "assets/home.css": "365d4c98ab21f15c5a49b579a1882f467ad87e168453777f73a0e82ea3f456a8",
+    "assets/secondary.css": "394290b77b1dfda88ccfaded3d6eb80117a0359154e2010958487974a677a83d",
+    "assets/shared.js": "b3c49b79f9bf28b06025391843111eae83bb3c19969eb0234a4ec1578cc0146c",
+    "assets/2a304371acb786c1.webp": "2a304371acb786c13b1db4660915fc5f8366118d6c48fee517f3e854fd40d836",
+    "assets/cbbf4b9e5f9bdc20.webp": "cbbf4b9e5f9bdc203a7740c7a24a0a5de4495cb798f709fc39e06ab9472b9566",
+    "assets/material-satin.webp": "6eb407158ecca32ca577abb46e33f8997d5f949f72de311ddd95394200088732",
+    "assets/b0b9432c370535f2.webp": "b0b9432c370535f25e937e203380f099387831972bb2daac0f0bc1a80c0040de"
+  }
+}

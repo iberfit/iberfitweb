@@ -1,0 +1,518 @@
+{
+  "scope": "Offline fallback only; actual remote fonts not verified",
+  "checks": [
+    {
+      "page": "contacto.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "contacto.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "contacto.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "contacto.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "en.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "en.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "en.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "en.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-la-reina.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-la-reina.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-la-reina.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-la-reina.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-lo-barnechea.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-penalolen.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-penalolen.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-penalolen.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-penalolen.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-vitacura.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-vitacura.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-vitacura.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenador-personal-vitacura.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "entrenamiento-personal-providencia.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "hibrido.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "hibrido.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "hibrido.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "hibrido.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "index.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "metodo.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "metodo.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "metodo.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "metodo.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "online.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "online.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "online.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "online.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "personal-trainer-nunoa.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "personal-trainer-nunoa.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "personal-trainer-nunoa.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "personal-trainer-nunoa.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "presencial.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "presencial.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "presencial.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "presencial.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "width": 320,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "width": 390,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "width": 768,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "width": 1440,
+      "overflow": false,
+      "broken": 0,
+      "serif": "Newsreader,\"Source Serif 4\",\"Source Serif Pro\",Georgia,serif",
+      "sans": "\"Instrument Sans\",\"Inter Variable\",Inter,\"Segoe UI\",Arial,sans-serif"
+    }
+  ],
+  "errors": []
+}

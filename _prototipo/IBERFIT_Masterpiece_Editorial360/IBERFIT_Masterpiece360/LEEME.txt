@@ -1,0 +1,1 @@
+IBERFIT — ATMÓSFERA EDITORIAL 360. Prototipo local, no producción. Extraer ZIP completo y abrir index.html. Navegación y recursos relativos. Las fuentes externas dependen de conexión. Fotografías/capturas ilustrativas provisionales. Consultar REVISION_ATMOSFERA.md y QA_ATMOSFERA.json.

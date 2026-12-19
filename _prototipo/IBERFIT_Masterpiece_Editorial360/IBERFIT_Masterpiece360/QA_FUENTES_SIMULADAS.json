@@ -1,0 +1,7 @@
+{
+  "failure": "fallback",
+  "empty_css": "fallback",
+  "missing_italic": "fallback",
+  "all_faces_simulated": "ready",
+  "timeout": "timeout"
+}

@@ -1,0 +1,661 @@
+{
+  "changes": [
+    {
+      "file": "contacto.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "contacto.html",
+      "before": "Consulta horarios, precios y opciones de entrenamiento según tu objetivo. Puedes contactar directamente aunque todavía no sepas qué modalidad elegir.",
+      "after": "Puedes consultar horarios, precios y opciones según lo que quieras conseguir, aunque todavía no sepas qué modalidad de entrenamiento elegir.",
+      "count": 1
+    },
+    {
+      "file": "contacto.html",
+      "before": "Si prefieres ordenar tus ideas antes de contactar, el orientador prepara una consulta en tres pasos. Puedes revisar el mensaje antes de enviarlo por WhatsApp o escribir directamente.",
+      "after": "Si te resulta útil, responde unas preguntas sobre tus objetivos, horarios y preferencias. Podrás revisar la consulta antes de abrir WhatsApp. También puedes escribir directamente.",
+      "count": 1
+    },
+    {
+      "file": "contacto.html",
+      "before": "Otras formas de contactar",
+      "after": "Canales de contacto y cobertura",
+      "count": 1
+    },
+    {
+      "file": "contacto.html",
+      "before": "Para consultas que necesiten más contexto: iberfit.cl@gmail.com.",
+      "after": "También puedes enviar tu consulta por correo a iberfit.cl@gmail.com.",
+      "count": 1
+    },
+    {
+      "file": "diagnostico-iri.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "diagnostico-iri.html",
+      "before": "Conoce tu condición física actual, identifica qué conviene trabajar primero y recibe una orientación profesional para empezar.",
+      "after": "Una evaluación de tu condición física que te permite conocer tus capacidades actuales, identificar prioridades y recibir orientación profesional.",
+      "count": 1
+    },
+    {
+      "file": "diagnostico-iri.html",
+      "before": "Qué se evalúa",
+      "after": "Las áreas de evaluación",
+      "count": 1
+    },
+    {
+      "file": "diagnostico-iri.html",
+      "before": "Incluye evaluación, informe individual, interpretación y orientación inicial. Puedes contratarlo de forma independiente.",
+      "after": "El IRI reúne distintas áreas de tu condición física para obtener una visión de conjunto, interpretada según tus objetivos y circunstancias.",
+      "count": 1
+    },
+    {
+      "file": "diagnostico-iri.html",
+      "before": "La evaluación tiene un valor de $30.000 CLP y no obliga a contratar un plan de entrenamiento.",
+      "after": "El servicio incluye la evaluación, un informe individual, su interpretación y orientación inicial por $30.000 CLP. No es necesario contratar un plan de entrenamiento.",
+      "count": 1
+    },
+    {
+      "file": "diagnostico-iri.html",
+      "before": "Qué recibes después de la evaluación",
+      "after": "Tu informe y las recomendaciones",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-la-reina.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-la-reina.html",
+      "before": "Consulta la disponibilidad en tu comuna, las tarifas y el formato más adecuado para tus objetivos.",
+      "after": "Consulta horarios, tarifas y opciones de entrenamiento en tu comuna antes de decidir.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-la-reina.html",
+      "before": "Tu entrenador revisa tu respuesta y ajusta las sesiones según tus avances.",
+      "after": "Tu entrenador revisa cómo respondes a las sesiones y adapta el plan cuando hace falta.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-la-reina.html",
+      "before": "Tus objetivos, experiencia, espacio y horarios orientan la elección de modalidad.",
+      "after": "La modalidad se elige teniendo en cuenta tus objetivos, experiencia, espacio y horarios.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-la-reina.html",
+      "before": "No. Puede ayudarte a conocer tu punto de partida, prioridades y modalidad recomendada, pero no es obligatorio.",
+      "after": "No. Puede ser útil para identificar qué necesitas trabajar primero, pero puedes empezar sin realizarlo.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-las-condes.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-las-condes.html",
+      "before": "Consulta la disponibilidad en tu comuna, las tarifas y el formato más adecuado para tus objetivos.",
+      "after": "Consulta horarios, tarifas y opciones de entrenamiento en tu comuna antes de decidir.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-las-condes.html",
+      "before": "Tu entrenador revisa tu respuesta y ajusta las sesiones según tus avances.",
+      "after": "Tu entrenador revisa cómo respondes a las sesiones y adapta el plan cuando hace falta.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-las-condes.html",
+      "before": "Tus objetivos, experiencia, espacio y horarios orientan la elección de modalidad.",
+      "after": "La modalidad se elige teniendo en cuenta tus objetivos, experiencia, espacio y horarios.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-las-condes.html",
+      "before": "No. Puede ayudarte a conocer tu punto de partida, prioridades y modalidad recomendada, pero no es obligatorio.",
+      "after": "No. Puede ser útil para identificar qué necesitas trabajar primero, pero puedes empezar sin realizarlo.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-lo-barnechea.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-lo-barnechea.html",
+      "before": "Consulta la disponibilidad en tu comuna, las tarifas y el formato más adecuado para tus objetivos.",
+      "after": "Consulta horarios, tarifas y opciones de entrenamiento en tu comuna antes de decidir.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-lo-barnechea.html",
+      "before": "Tu entrenador revisa tu respuesta y ajusta las sesiones según tus avances.",
+      "after": "Tu entrenador revisa cómo respondes a las sesiones y adapta el plan cuando hace falta.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-lo-barnechea.html",
+      "before": "Tus objetivos, experiencia, espacio y horarios orientan la elección de modalidad.",
+      "after": "La modalidad se elige teniendo en cuenta tus objetivos, experiencia, espacio y horarios.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-lo-barnechea.html",
+      "before": "No. Puede ayudarte a conocer tu punto de partida, prioridades y modalidad recomendada, pero no es obligatorio.",
+      "after": "No. Puede ser útil para identificar qué necesitas trabajar primero, pero puedes empezar sin realizarlo.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-penalolen.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-penalolen.html",
+      "before": "Consulta la disponibilidad en tu comuna, las tarifas y el formato más adecuado para tus objetivos.",
+      "after": "Consulta horarios, tarifas y opciones de entrenamiento en tu comuna antes de decidir.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-penalolen.html",
+      "before": "Tu entrenador revisa tu respuesta y ajusta las sesiones según tus avances.",
+      "after": "Tu entrenador revisa cómo respondes a las sesiones y adapta el plan cuando hace falta.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-penalolen.html",
+      "before": "Tus objetivos, experiencia, espacio y horarios orientan la elección de modalidad.",
+      "after": "La modalidad se elige teniendo en cuenta tus objetivos, experiencia, espacio y horarios.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-penalolen.html",
+      "before": "No. Puede ayudarte a conocer tu punto de partida, prioridades y modalidad recomendada, pero no es obligatorio.",
+      "after": "No. Puede ser útil para identificar qué necesitas trabajar primero, pero puedes empezar sin realizarlo.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-vitacura.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-vitacura.html",
+      "before": "Consulta la disponibilidad en tu comuna, las tarifas y el formato más adecuado para tus objetivos.",
+      "after": "Consulta horarios, tarifas y opciones de entrenamiento en tu comuna antes de decidir.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-vitacura.html",
+      "before": "Tu entrenador revisa tu respuesta y ajusta las sesiones según tus avances.",
+      "after": "Tu entrenador revisa cómo respondes a las sesiones y adapta el plan cuando hace falta.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-vitacura.html",
+      "before": "Tus objetivos, experiencia, espacio y horarios orientan la elección de modalidad.",
+      "after": "La modalidad se elige teniendo en cuenta tus objetivos, experiencia, espacio y horarios.",
+      "count": 1
+    },
+    {
+      "file": "entrenador-personal-vitacura.html",
+      "before": "No. Puede ayudarte a conocer tu punto de partida, prioridades y modalidad recomendada, pero no es obligatorio.",
+      "after": "No. Puede ser útil para identificar qué necesitas trabajar primero, pero puedes empezar sin realizarlo.",
+      "count": 1
+    },
+    {
+      "file": "entrenamiento-personal-providencia.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "entrenamiento-personal-providencia.html",
+      "before": "Consulta la disponibilidad en tu comuna, las tarifas y el formato más adecuado para tus objetivos.",
+      "after": "Consulta horarios, tarifas y opciones de entrenamiento en tu comuna antes de decidir.",
+      "count": 1
+    },
+    {
+      "file": "entrenamiento-personal-providencia.html",
+      "before": "Tu entrenador revisa tu respuesta y ajusta las sesiones según tus avances.",
+      "after": "Tu entrenador revisa cómo respondes a las sesiones y adapta el plan cuando hace falta.",
+      "count": 1
+    },
+    {
+      "file": "entrenamiento-personal-providencia.html",
+      "before": "Tus objetivos, experiencia, espacio y horarios orientan la elección de modalidad.",
+      "after": "La modalidad se elige teniendo en cuenta tus objetivos, experiencia, espacio y horarios.",
+      "count": 1
+    },
+    {
+      "file": "entrenamiento-personal-providencia.html",
+      "before": "No. Puede ayudarte a conocer tu punto de partida, prioridades y modalidad recomendada, pero no es obligatorio.",
+      "after": "No. Puede ser útil para identificar qué necesitas trabajar primero, pero puedes empezar sin realizarlo.",
+      "count": 1
+    },
+    {
+      "file": "hibrido.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "hibrido.html",
+      "before": "Entrena parte de la semana con tu entrenador y el resto por tu cuenta, con una planificación común.",
+      "after": "Combina las sesiones con tu entrenador y el entrenamiento por tu cuenta, siguiendo un mismo plan adaptado a tu semana.",
+      "count": 1
+    },
+    {
+      "file": "hibrido.html",
+      "before": "Las sesiones supervisadas ayudan a trabajar la técnica y ajustar la carga. Entre ellas, tienes instrucciones para seguir avanzando por tu cuenta.",
+      "after": "Durante las sesiones presenciales se trabaja la técnica y se ajustan las cargas. Las demás sesiones se planifican para que puedas entrenar de forma autónoma.",
+      "count": 1
+    },
+    {
+      "file": "hibrido.html",
+      "before": "Entrena con instrucciones, objetivos y alternativas claras.",
+      "after": "Consulta qué ejercicios hacer, con qué carga y qué alternativas utilizar cuando sea necesario.",
+      "count": 1
+    },
+    {
+      "file": "hibrido.html",
+      "before": "Adecuado si parte de la semana puedes entrenar de forma autónoma.",
+      "after": "Puedes organizar las sesiones autónomas según tus horarios y disponibilidad.",
+      "count": 1
+    },
+    {
+      "file": "hibrido.html",
+      "before": "¿Cuántas sesiones presenciales necesitas?",
+      "after": "Encuentra una frecuencia adecuada",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Gana fuerza y mejora tu condición física con un entrenamiento que tenga en cuenta tu nivel, tus horarios y lo que quieres conseguir.",
+      "after": "Gana fuerza y mejora tu condición física con un plan adaptado a tu experiencia, tus horarios y lo que quieres conseguir.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Elige cuánto acompañamiento necesitas y dónde prefieres entrenar.",
+      "after": "Puedes entrenar con supervisión directa, combinar sesiones presenciales y autónomas o seguir tu plan a distancia.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Entrenamiento de fuerza en tu espacio, con supervisión directa y material aportado por IBERFIT.",
+      "after": "Trabaja la fuerza y mejora tu condición física en tu propio espacio, con supervisión directa y material aportado por IBERFIT.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Planificación personalizada y seguimiento a distancia, estés donde estés.",
+      "after": "Entrena por tu cuenta con un plan personalizado y seguimiento profesional a distancia.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Saber qué entrenar, cómo hacerlo y cuándo aumentar la exigencia te ayuda a avanzar sin improvisar.",
+      "after": "Tanto si estás empezando como si llevas tiempo entrenando, es importante saber qué trabajar y cuándo aumentar la exigencia.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Tu experiencia, tus objetivos y el tiempo que puedes dedicar a entrenar.",
+      "after": "Conocer tu experiencia, tus objetivos y el tiempo que puedes dedicar a entrenar.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Ejercicios, frecuencia y esfuerzo adecuados a tu nivel, con tiempo para recuperarte.",
+      "after": "Elegir ejercicios, frecuencia, carga y recuperación según tus necesidades.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Se controla la técnica, la carga y tu respuesta al esfuerzo.",
+      "after": "Controlar la técnica, la carga y tu respuesta al esfuerzo.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Tu entrenador revisa tus avances y ajusta el plan cuando hace falta.",
+      "after": "Revisar tus avances y ajustar el plan cuando sea necesario.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Si quieres saber qué necesitas trabajar primero, el IRI valora tu estado físico y te ofrece una orientación profesional basada en tu evaluación.",
+      "after": "Si no tienes claro cómo empezar o quieres conocer mejor tu condición física, el IRI te ayuda a identificar tus prioridades y recibes orientación profesional a partir de la evaluación.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Consulta tus sesiones, registra lo que haces y revisa tus avances. Tu entrenador utiliza esa información para ajustar el plan cuando lo necesites.",
+      "after": "En la aplicación puedes consultar tu planificación, registrar las sesiones y ver cómo vas avanzando. Tu entrenador utiliza esa información para valorar tu evolución y ajustar el plan.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "La base de IBERFIT es la formación universitaria en Ciencias de la Actividad Física y del Deporte (Universidad de Sevilla) y la experiencia profesional en entrenamiento entre Europa y Chile.",
+      "after": "IBERFIT tiene su origen en la formación universitaria en Ciencias de la Actividad Física y del Deporte (Universidad de Sevilla) y en la experiencia profesional adquirida en Europa y Chile.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "La formación se aplica a cada decisión: qué ejercicios elegir, cómo dosificar el esfuerzo y cuándo ajustar el entrenamiento.",
+      "after": "Esa experiencia se refleja en la elección de los ejercicios, la intensidad del esfuerzo y la adaptación del entrenamiento a cada persona.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Material, modalidades, precios y condiciones antes de empezar.",
+      "after": "Información sobre el entrenamiento, el material, los precios y las condiciones del servicio.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "No. Es una evaluación inicial independiente.",
+      "after": "No. Puedes contratar el entrenamiento directamente o realizar el IRI como evaluación independiente.",
+      "count": 1
+    },
+    {
+      "file": "index.html",
+      "before": "Puedes consultar horarios, precios y la modalidad que mejor encaje con tus objetivos, sin necesidad de decidirlo antes de contactar.",
+      "after": "Si quieres empezar a entrenar o mejorar lo que ya haces, puedes consultar horarios, precios y opciones de entrenamiento antes de decidir.",
+      "count": 1
+    },
+    {
+      "file": "metodo.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "metodo.html",
+      "before": "El entrenamiento tiene una dirección cuando sabes qué trabajar y cómo aumentar la exigencia según tu respuesta.",
+      "after": "Un buen plan tiene en cuenta cómo estás al empezar, lo que quieres conseguir y cómo respondes al entrenamiento a medida que avanzas.",
+      "count": 1
+    },
+    {
+      "file": "metodo.html",
+      "before": "La planificación parte de tus objetivos, horarios y espacio de entrenamiento. Se revisa a medida que avanzas, tanto en presencial como en híbrido u online.",
+      "after": "La planificación se adapta a tu experiencia, tus objetivos y las condiciones en las que entrenas. Tu respuesta al esfuerzo orienta las decisiones posteriores en cualquiera de las tres modalidades.",
+      "count": 1
+    },
+    {
+      "file": "metodo.html",
+      "before": "Revisar tus registros y explicarte cuándo conviene mantener, aumentar o adaptar la carga.",
+      "after": "Valorar tus registros y decidir cuándo mantener la carga, aumentarla o adaptar los ejercicios.",
+      "count": 1
+    },
+    {
+      "file": "metodo.html",
+      "before": "Elige cómo entrenar",
+      "after": "Un método para las tres modalidades",
+      "count": 1
+    },
+    {
+      "file": "metodo.html",
+      "before": "El método se aplica a las tres modalidades.",
+      "after": "Puedes elegir el grado de supervisión que necesitas sin renunciar a la planificación y al seguimiento.",
+      "count": 1
+    },
+    {
+      "file": "online.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "online.html",
+      "before": "Sigue un plan adaptado a tu nivel, equipamiento y horarios, con orientación profesional a distancia.",
+      "after": "Si prefieres entrenar por tu cuenta, dispones de un plan adaptado a tu nivel, al material que tienes y a tus horarios, con seguimiento profesional.",
+      "count": 1
+    },
+    {
+      "file": "online.html",
+      "before": "Cómo funciona el seguimiento online",
+      "after": "Qué ocurre entre sesiones",
+      "count": 1
+    },
+    {
+      "file": "online.html",
+      "before": "Si ya puedes entrenar por tu cuenta, el plan te indica qué hacer en cada sesión y permite revisar tu evolución sin depender de horarios de videollamada.",
+      "after": "La planificación te permite saber qué hacer en cada sesión. A partir de lo que registras, tu entrenador puede revisar tu evolución sin que tengas que reservar horarios de videollamada.",
+      "count": 1
+    },
+    {
+      "file": "online.html",
+      "before": "Registra cómo te ha ido para que tu entrenador pueda valorar la sesión.",
+      "after": "Indica cómo te ha ido para facilitar la revisión del entrenamiento.",
+      "count": 1
+    },
+    {
+      "file": "online.html",
+      "before": "¿Quieres saber cómo empezar online?",
+      "after": "Antes de empezar online",
+      "count": 1
+    },
+    {
+      "file": "personal-trainer-nunoa.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "personal-trainer-nunoa.html",
+      "before": "Consulta la disponibilidad en tu comuna, las tarifas y el formato más adecuado para tus objetivos.",
+      "after": "Consulta horarios, tarifas y opciones de entrenamiento en tu comuna antes de decidir.",
+      "count": 1
+    },
+    {
+      "file": "personal-trainer-nunoa.html",
+      "before": "Tu entrenador revisa tu respuesta y ajusta las sesiones según tus avances.",
+      "after": "Tu entrenador revisa cómo respondes a las sesiones y adapta el plan cuando hace falta.",
+      "count": 1
+    },
+    {
+      "file": "personal-trainer-nunoa.html",
+      "before": "Tus objetivos, experiencia, espacio y horarios orientan la elección de modalidad.",
+      "after": "La modalidad se elige teniendo en cuenta tus objetivos, experiencia, espacio y horarios.",
+      "count": 1
+    },
+    {
+      "file": "personal-trainer-nunoa.html",
+      "before": "No. Puede ayudarte a conocer tu punto de partida, prioridades y modalidad recomendada, pero no es obligatorio.",
+      "after": "No. Puede ser útil para identificar qué necesitas trabajar primero, pero puedes empezar sin realizarlo.",
+      "count": 1
+    },
+    {
+      "file": "presencial.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "presencial.html",
+      "before": "Entrenamiento de fuerza y acondicionamiento físico con supervisión directa, en casa, al aire libre o en tu edificio.",
+      "after": "Entrenamiento personal de fuerza y acondicionamiento físico en tu casa, edificio o espacio habitual, con supervisión durante cada sesión.",
+      "count": 1
+    },
+    {
+      "file": "presencial.html",
+      "before": "Fuerza y condición física en tu espacio",
+      "after": "El entrenamiento presencial",
+      "count": 1
+    },
+    {
+      "file": "presencial.html",
+      "before": "Cada sesión se plantea según tu experiencia, objetivos y respuesta al esfuerzo.",
+      "after": "Los ejercicios y las cargas se eligen según tu nivel, tus objetivos y tu respuesta al entrenamiento.",
+      "count": 1
+    },
+    {
+      "file": "presencial.html",
+      "before": "Las resistencias, repeticiones y descansos se ajustan para que puedas progresar.",
+      "after": "La carga, las repeticiones y los descansos evolucionan a medida que mejoras.",
+      "count": 1
+    },
+    {
+      "file": "presencial.html",
+      "before": "¿Prefieres entrenar con supervisión directa?",
+      "after": "¿Es esta tu forma de entrenar?",
+      "count": 1
+    },
+    {
+      "file": "presencial.html",
+      "before": "Es una buena opción si quieres aprender la técnica, aumentar la exigencia con orientación o recuperar la confianza al entrenar. Si prefieres alternar sesiones por tu cuenta, consulta la modalidad híbrida.",
+      "after": "Si valoras la corrección técnica durante las sesiones o quieres entrenar con mayor confianza, esta modalidad puede encajar contigo. Si también quieres entrenar por tu cuenta, puedes optar por la modalidad híbrida.",
+      "count": 1
+    },
+    {
+      "file": "sobre-iberfit.html",
+      "before": "Experiencia IBERFIT",
+      "after": "Aplicación",
+      "count": 1
+    },
+    {
+      "file": "sobre-iberfit.html",
+      "before": "La formación detrás de IBERFIT",
+      "after": "El origen de IBERFIT",
+      "count": 1
+    },
+    {
+      "file": "sobre-iberfit.html",
+      "before": "IBERFIT nace de una trayectoria en entrenamiento y ciencias del deporte, con formación universitaria en España y experiencia aplicada al entrenamiento personal en Chile.",
+      "after": "IBERFIT nace de una trayectoria profesional vinculada a las ciencias del deporte y al entrenamiento, con formación universitaria en España y experiencia en Europa y Chile.",
+      "count": 1
+    },
+    {
+      "file": "sobre-iberfit.html",
+      "before": "El recorrido profesional combina formación universitaria y experiencia práctica en distintos contextos de entrenamiento.",
+      "after": "La formación y la experiencia en distintos entornos de entrenamiento han dado forma al método que se aplica hoy en IBERFIT.",
+      "count": 1
+    },
+    {
+      "file": "sobre-iberfit.html",
+      "before": "El primer paso es valorar qué modalidad encaja con tu situación.",
+      "after": "Si quieres conocer cómo se aplicaría este método a tu entrenamiento, puedes consultar la modalidad más adecuada para tu situación.",
+      "count": 1
+    }
+  ],
+  "checks": [
+    {
+      "file": "contacto.html",
+      "links": 41,
+      "images": 2,
+      "faq": 0
+    },
+    {
+      "file": "diagnostico-iri.html",
+      "links": 33,
+      "images": 3,
+      "faq": 0
+    },
+    {
+      "file": "en.html",
+      "links": 34,
+      "images": 3,
+      "faq": 0
+    },
+    {
+      "file": "entrenador-personal-la-reina.html",
+      "links": 42,
+      "images": 3,
+      "faq": 4
+    },
+    {
+      "file": "entrenador-personal-las-condes.html",
+      "links": 42,
+      "images": 3,
+      "faq": 4
+    },
+    {
+      "file": "entrenador-personal-lo-barnechea.html",
+      "links": 42,
+      "images": 3,
+      "faq": 4
+    },
+    {
+      "file": "entrenador-personal-penalolen.html",
+      "links": 42,
+      "images": 3,
+      "faq": 4
+    },
+    {
+      "file": "entrenador-personal-vitacura.html",
+      "links": 42,
+      "images": 3,
+      "faq": 4
+    },
+    {
+      "file": "entrenamiento-personal-providencia.html",
+      "links": 42,
+      "images": 3,
+      "faq": 4
+    },
+    {
+      "file": "hibrido.html",
+      "links": 40,
+      "images": 4,
+      "faq": 0
+    },
+    {
+      "file": "index.html",
+      "links": 52,
+      "images": 9,
+      "faq": 6
+    },
+    {
+      "file": "metodo.html",
+      "links": 33,
+      "images": 3,
+      "faq": 0
+    },
+    {
+      "file": "online.html",
+      "links": 33,
+      "images": 3,
+      "faq": 0
+    },
+    {
+      "file": "personal-trainer-nunoa.html",
+      "links": 42,
+      "images": 3,
+      "faq": 4
+    },
+    {
+      "file": "presencial.html",
+      "links": 41,
+      "images": 3,
+      "faq": 0
+    },
+    {
+      "file": "sobre-iberfit.html",
+      "links": 31,
+      "images": 2,
+      "faq": 0
+    }
+  ],
+  "scope": "Text and secondary composition; home CSS, reviews, images and JS protected."
+}

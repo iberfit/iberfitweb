@@ -1,0 +1,11 @@
+# IBERFIT — ATELIER EDITORIAL
+Base: EDICIÓN DE AUTOR, SHA-256 `96c726e1ca533635f0f2433b869cb58d4ceb9fb2d3e634c754ea820f23741d7c`.
+
+## Intervención
+Se modificaron exclusivamente `assets/home.css`, `assets/secondary.css` y `assets/font-preview.js` (además de documentación de entrega). Refinamiento de kerning, escala y ritmo de los titulares secundarios, agrupación de CTA de portada, identificación del servicio móvil y materialidad más sutil en superficies editoriales. Se conserva el encuadre fotográfico, la composición de modalidades, las reseñas y las FAQ. Se elimina la etiqueta visual redundante de la foto provisional de portada; continúa identificada mediante el aviso de laboratorio, el pie de portada y texto alternativo. El precio IRI, todos los textos y los 16 HTML son idénticos byte a byte a la base. Imágenes y scripts de navegación/interacciones permanecen intactos. No se añaden dependencias ni fuentes binarias. Decisiones autónomas: estos ajustes de escala, espaciado, materialidad y diagnóstico tipográfico.
+
+## Pruebas
+112 renderizados (16 páginas × 7 anchuras), 36 pruebas de espaciado ampliado, cinco comprobaciones de interacción exitosas. Sin desbordamientos horizontales, imágenes rotas, errores JS observados ni enlaces internos inexistentes. Se revisaron capturas reales de portada escritorio/móvil y sobre IBERFIT escritorio. Carga remota: DNS no disponible; se abortaron las solicitudes de fuentes en la batería para reproducir el respaldo. El nuevo comprobador distingue carga de cuatro variantes, error, falta de variantes y timeout; cinco casos unitarios simulados exitosos (no prueban fuentes reales). La identificación de fuentes de plataforma mediante CDP no concluyó. Newsreader e Instrument Sans no están certificadas, no se distribuyen fuentes. Navegación E2E, dispositivos físicos, WCAG integral, movimiento completo, paridad legal/inglés, consentimiento y fotografías reales siguen pendientes. No hay cambio de repositorio, preview remoto ni producción.
+
+## Reproducción
+Extraer todo el ZIP y abrir index.html. QA_ATELIER.json: render e interacciones. QA_FUENTES_SIMULADAS.json: pruebas de lógica del comprobador. Las capturas corresponden a Chromium con recursos incorporados localmente y fuentes de respaldo. La política noindex permanece intacta.

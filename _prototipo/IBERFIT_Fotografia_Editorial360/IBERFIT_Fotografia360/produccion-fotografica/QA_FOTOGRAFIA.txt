@@ -1,0 +1,15 @@
+test_bad_focus (__main__.Tests.test_bad_focus) ... ok
+test_bad_sha (__main__.Tests.test_bad_sha) ... ok
+test_blocked (__main__.Tests.test_blocked) ... ok
+test_derivatives (__main__.Tests.test_derivatives) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_escape (__main__.Tests.test_escape) ... ok
+test_existing (__main__.Tests.test_existing) ... ok
+test_no_consent (__main__.Tests.test_no_consent) ... ok
+test_no_sources (__main__.Tests.test_no_sources) ... ok
+test_small (__main__.Tests.test_small) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.592s
+
+OK

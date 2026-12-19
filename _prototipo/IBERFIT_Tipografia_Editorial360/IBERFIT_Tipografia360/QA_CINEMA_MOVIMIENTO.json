@@ -1,0 +1,12 @@
+{
+  "tests": {
+    "bounded_parallax": "PASS",
+    "method_progress_and_caption": "PASS",
+    "manual_reduction": "PASS",
+    "system_preference_does_not_erase_manual_choice": "PASS",
+    "reviews_manual_under_system_reduction": "PASS",
+    "shared_preference_simulated_storage": "PASS"
+  },
+  "errors": [],
+  "storage_scope": "simulated storage; cross-document navigation not tested"
+}

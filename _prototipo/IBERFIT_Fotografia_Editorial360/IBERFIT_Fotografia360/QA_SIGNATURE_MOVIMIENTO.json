@@ -1,0 +1,9 @@
+{
+  "motion_on": true,
+  "manual_off": true,
+  "drift_cleared": true,
+  "manual_review": true,
+  "system_reduce": true,
+  "no_motion_on_arrow": true,
+  "errors": []
+}

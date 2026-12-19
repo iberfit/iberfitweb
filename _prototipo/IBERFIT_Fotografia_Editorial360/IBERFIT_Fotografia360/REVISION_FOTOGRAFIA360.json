@@ -1,0 +1,14 @@
+{
+  "base_sha256": "80e1c4e11682a6fd6c9d5d40b345493a59a3ef83bad9665675c3d1c1204de5e5",
+  "archivos_base_verificados": 96,
+  "archivos_base_modificados": [],
+  "html": 16,
+  "pruebas_script": 10,
+  "fotografias_originales_integradas": 0,
+  "produccion": "sin acciones de despliegue",
+  "limitaciones": [
+    "originales no recuperados",
+    "no nuevas capturas ni E2E",
+    "consentimiento declarado, no verificado independientemente"
+  ]
+}

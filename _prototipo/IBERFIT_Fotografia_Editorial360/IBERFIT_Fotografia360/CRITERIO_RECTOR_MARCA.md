@@ -1,0 +1,6 @@
+# Criterio rector de IBERFIT — 17 de diciembre de 2026
+
+Decisión expresa del usuario: **aparentar y ofrecer, ambas**. IBERFIT debe transmitir excelencia extraordinaria y ofrecerla realmente. La percepción de calidad, belleza, impacto, sofisticación, innovación, confianza y deseo es tan importante como el rigor científico, la personalización, el seguimiento, la fiabilidad tecnológica y la experiencia del cliente. No confundir sutileza con falta de impacto, sobriedad con austeridad ni elegancia con minimalismo excesivo. Construir la percepción de valor antes de destacar el precio, manteniendo transparencia comercial y evitando afirmaciones no respaldadas. Impresionar antes de contratar, convencer al conocer la marca y confirmar las expectativas al experimentar el servicio. La marca es protagonista; no se inventan equipos ni resultados. Mantener este criterio en todas las fases posteriores de IBERFIT.
+
+## Método permanente de investigación aplicada
+Antes de cada cambio importante, investigar referentes actuales y evidencia sobre diseño, psicología, UX, negocio y técnica; distinguir evidencia de hipótesis; adaptar sin copiar; ejecutar y comprobar. Documentar decisiones, riesgos, alternativas y límites. Ver ESTUDIO_DINAMISMO_Y_PERCEPCION.md.

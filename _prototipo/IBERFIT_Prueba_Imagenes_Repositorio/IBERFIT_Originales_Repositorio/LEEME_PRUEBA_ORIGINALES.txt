@@ -1,0 +1,5 @@
+PRUEBA LOCAL IBERFIT — IMÁGENES DEL REPOSITORIO
+
+Abre index.html con conexión a Internet. Los seis recursos originales de la web se solicitan directamente a iberfit.cl, con alternativa al archivo fijado por commit de GitHub. No hay sustitución por bocetos. Si alguna imagen no carga, se indica.
+
+La composición de la última edición se mantiene para comparar el efecto de las imágenes. Se corrige la asignación Presencial/Híbrido. Se conserva la calificación de escenas ilustrativas y se aclara que la foto de tecnología no es captura real. No se publican cambios. Las imágenes no han sido copiadas físicamente al ZIP por restricciones de descarga del entorno. ORIGEN_IMAGENES.json documenta archivos y hashes Git.

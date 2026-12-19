@@ -1,0 +1,142 @@
+{
+  "repository": "iberfit/iberfitweb",
+  "commit": "c12aba48c870d52a06c90cf6a5422a32b06faf73",
+  "branch": "release/analytics-64349-production",
+  "source": "candidate/v628/index.html",
+  "source_html_blob": "f817226886bbb1d473a9426d273e10dfdbb39fe1",
+  "images": [
+    {
+      "slot": "Portada",
+      "previous": "0d73dc1d5b9ff065.webp",
+      "filename": "foto-b45eb5ec116a-1448.webp",
+      "git_blob_sha1": "cfd852a9245f44fe163838a7209af8ffa667b796",
+      "repository_url": "https://raw.githubusercontent.com/iberfit/iberfitweb/c12aba48c870d52a06c90cf6a5422a32b06faf73/candidate/v628/assets/foto-b45eb5ec116a-1448.webp",
+      "public_url": "https://iberfit.cl/assets/foto-b45eb5ec116a-1448.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Escena ilustrativa de entrenamiento supervisado al aire libre."
+    },
+    {
+      "slot": "Presencial",
+      "previous": "b0b9432c370535f2.webp",
+      "filename": "foto-09c0017380ab-960.webp",
+      "git_blob_sha1": "1413dfa772baf3b0cfa998cc96800376b6c4c3b2",
+      "repository_url": "https://raw.githubusercontent.com/iberfit/iberfitweb/c12aba48c870d52a06c90cf6a5422a32b06faf73/candidate/v628/assets/foto-09c0017380ab-960.webp",
+      "public_url": "https://iberfit.cl/assets/foto-09c0017380ab-960.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Escena ilustrativa de supervisión de un ejercicio de fuerza."
+    },
+    {
+      "slot": "Híbrido",
+      "previous": "b31b71ca6b5634ff.webp",
+      "filename": "foto-f00c1b568eec-1448.webp",
+      "git_blob_sha1": "b698e5528ab9d21c80eead78b2482386d542d734",
+      "repository_url": "https://raw.githubusercontent.com/iberfit/iberfitweb/c12aba48c870d52a06c90cf6a5422a32b06faf73/candidate/v628/assets/foto-f00c1b568eec-1448.webp",
+      "public_url": "https://iberfit.cl/assets/foto-f00c1b568eec-1448.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Escena ilustrativa de trabajo guiado en el hogar."
+    },
+    {
+      "slot": "Online",
+      "previous": "c7616e9a68c25bf4.webp",
+      "filename": "foto-2a727a0350a1-960.webp",
+      "git_blob_sha1": "6f416637d8e04b54b6172b29cba850019f5c6c18",
+      "repository_url": "https://raw.githubusercontent.com/iberfit/iberfitweb/c12aba48c870d52a06c90cf6a5422a32b06faf73/candidate/v628/assets/foto-2a727a0350a1-960.webp",
+      "public_url": "https://iberfit.cl/assets/foto-2a727a0350a1-960.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Escena ilustrativa de material de entrenamiento y planificación digital."
+    },
+    {
+      "slot": "Evaluación y método",
+      "previous": "dd31a6d89c24b3a9.webp",
+      "filename": "foto-0388b03a5162-1448.webp",
+      "git_blob_sha1": "f0bc47f41a3328d2248b95290844b596a1698ac1",
+      "repository_url": "https://raw.githubusercontent.com/iberfit/iberfitweb/c12aba48c870d52a06c90cf6a5422a32b06faf73/candidate/v628/assets/foto-0388b03a5162-1448.webp",
+      "public_url": "https://iberfit.cl/assets/foto-0388b03a5162-1448.webp",
+      "width": 1448,
+      "height": 1086,
+      "alt": "Escena ilustrativa de preparación de una evaluación inicial."
+    },
+    {
+      "slot": "Material e identidad",
+      "previous": "2a304371acb786c1.webp",
+      "filename": "foto-fa02558edd5d-960.webp",
+      "git_blob_sha1": "7d1776f6c7a38eb327b11f64d678f7645cf73d2e",
+      "repository_url": "https://raw.githubusercontent.com/iberfit/iberfitweb/c12aba48c870d52a06c90cf6a5422a32b06faf73/candidate/v628/assets/foto-fa02558edd5d-960.webp",
+      "public_url": "https://iberfit.cl/assets/foto-fa02558edd5d-960.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Material y accesorios con la identidad histórica IBERFIT. No es una captura de la aplicación."
+    }
+  ],
+  "pages": [
+    {
+      "page": "contacto.html",
+      "images": 0
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "images": 0
+    },
+    {
+      "page": "en.html",
+      "images": 1
+    },
+    {
+      "page": "entrenador-personal-la-reina.html",
+      "images": 1
+    },
+    {
+      "page": "entrenador-personal-las-condes.html",
+      "images": 1
+    },
+    {
+      "page": "entrenador-personal-lo-barnechea.html",
+      "images": 1
+    },
+    {
+      "page": "entrenador-personal-penalolen.html",
+      "images": 1
+    },
+    {
+      "page": "entrenador-personal-vitacura.html",
+      "images": 1
+    },
+    {
+      "page": "entrenamiento-personal-providencia.html",
+      "images": 1
+    },
+    {
+      "page": "hibrido.html",
+      "images": 2
+    },
+    {
+      "page": "index.html",
+      "images": 6
+    },
+    {
+      "page": "metodo.html",
+      "images": 1
+    },
+    {
+      "page": "online.html",
+      "images": 1
+    },
+    {
+      "page": "personal-trainer-nunoa.html",
+      "images": 1
+    },
+    {
+      "page": "presencial.html",
+      "images": 1
+    },
+    {
+      "page": "sobre-iberfit.html",
+      "images": 0
+    }
+  ],
+  "note": "Public URLs inspected against repository binary image results. No local download of actual source bytes succeeded in this runtime. Preview requires internet; actual render not certified."
+}

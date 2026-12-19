@@ -1,0 +1,80 @@
+{
+  "index.html": {
+    ".cover h1 span:first-child": [
+      {
+        "familyName": "Inter Medium",
+        "postScriptName": "Inter-Medium",
+        "isCustomFont": false,
+        "glyphCount": 8
+      }
+    ],
+    ".cover h1 span+span": [
+      {
+        "familyName": "Tinos",
+        "postScriptName": "Tinos",
+        "isCustomFont": false,
+        "glyphCount": 12
+      }
+    ],
+    ".cover-lead p": [
+      {
+        "familyName": "Inter",
+        "postScriptName": "Inter-Regular",
+        "isCustomFont": false,
+        "glyphCount": 122
+      }
+    ]
+  },
+  "sobre-iberfit.html": {
+    "h1": [
+      {
+        "familyName": "Tinos",
+        "postScriptName": "Tinos",
+        "isCustomFont": false,
+        "glyphCount": 17
+      },
+      {
+        "familyName": "Tinos",
+        "postScriptName": "Tinos-Italic",
+        "isCustomFont": false,
+        "glyphCount": 13
+      }
+    ],
+    "h1 em": [
+      {
+        "familyName": "Tinos",
+        "postScriptName": "Tinos-Italic",
+        "isCustomFont": false,
+        "glyphCount": 13
+      }
+    ],
+    ".sub-copy p": [
+      {
+        "familyName": "Inter",
+        "postScriptName": "Inter-Regular",
+        "isCustomFont": false,
+        "glyphCount": 298
+      }
+    ]
+  },
+  "diagnostico-iri.html": {
+    "h1": [
+      {
+        "familyName": "Tinos",
+        "postScriptName": "Tinos",
+        "isCustomFont": false,
+        "glyphCount": 25
+      }
+    ],
+    ".sub-copy p": [
+      {
+        "familyName": "Inter",
+        "postScriptName": "Inter-Regular",
+        "isCustomFont": false,
+        "glyphCount": 213
+      }
+    ]
+  },
+  "empty_stylesheet_state": "fallback",
+  "timeout_state_accelerated_harness": "timeout"
+}

@@ -1,0 +1,99 @@
+{
+  "base_sha256": "a55087021a98059edac8f8e3de60a15af64ab22f833762f163f8cd1adb070c7a",
+  "changed_product_files": [
+    "assets/home.css",
+    "assets/secondary.css",
+    "diagnostico-iri.html",
+    "index.html"
+  ],
+  "render": [
+    {
+      "page": "index.html",
+      "width": 320,
+      "scroll": 320,
+      "broken": 0
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "scroll": 390,
+      "broken": 0
+    },
+    {
+      "page": "index.html",
+      "width": 680,
+      "scroll": 680,
+      "broken": 0
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "scroll": 768,
+      "broken": 0
+    },
+    {
+      "page": "index.html",
+      "width": 1024,
+      "scroll": 1024,
+      "broken": 0
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "scroll": 1440,
+      "broken": 0
+    },
+    {
+      "page": "index.html",
+      "width": 1920,
+      "scroll": 1920,
+      "broken": 0
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 320,
+      "scroll": 320,
+      "broken": 0
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 390,
+      "scroll": 390,
+      "broken": 0
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 680,
+      "scroll": 680,
+      "broken": 0
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 768,
+      "scroll": 768,
+      "broken": 0
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 1024,
+      "scroll": 1024,
+      "broken": 0
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 1440,
+      "scroll": 1440,
+      "broken": 0
+    },
+    {
+      "page": "diagnostico-iri.html",
+      "width": 1920,
+      "scroll": 1920,
+      "broken": 0
+    }
+  ],
+  "spacing_checks": 14,
+  "errors": [],
+  "link_image_script_destinations": "identical across 16 pages",
+  "scope": "Chromium set_content with inlined local resources, fallback fonts; no HTTP E2E"
+}

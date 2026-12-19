@@ -1,0 +1,71 @@
+{
+  "scope": "Chromium set_content, assets inline; home only; not E2E",
+  "render": [
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "viewport": 1440,
+      "broken": 0,
+      "chapter": 2
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "viewport": 390,
+      "broken": 0,
+      "chapter": 2
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "viewport": 320,
+      "broken": 0,
+      "chapter": 2
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "viewport": 768,
+      "broken": 0,
+      "chapter": 2
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "viewport": 1024,
+      "broken": 0,
+      "chapter": 2
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "viewport": 1920,
+      "broken": 0,
+      "chapter": 2
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "viewport": 360,
+      "broken": 0,
+      "chapter": 2
+    },
+    {
+      "width": 680,
+      "scroll": 680,
+      "viewport": 680,
+      "broken": 0,
+      "chapter": 2
+    }
+  ],
+  "page_errors": [],
+  "preservation": {
+    "changed_product_files": [
+      "index.html",
+      "assets/home.css"
+    ],
+    "html_other_15_identical": true,
+    "home_text_links_images_scripts_equal": true,
+    "css_top_level_parse_errors": 0
+  }
+}
