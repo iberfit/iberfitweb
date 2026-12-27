@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>IBERFIT cadence regression</title>
+<style>body{margin:0;background:#fff;font:14px sans-serif}pre{margin:0;position:sticky;top:0;background:#fff;z-index:2;white-space:pre-wrap;padding:6px}iframe{border:0;display:block}</style>
+<pre id="out">running</pre><div id="stage"></div>
+<script>
+(async()=>{
+ const out=document.querySelector('#out'),stage=document.querySelector('#stage'),results=[],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const params=new URLSearchParams(location.search),locale=params.get('lang')==='en'?'en':'es',width=Number(params.get('w')||390);
+ // dedicated local QA only: simulate a new visitor with no stored motion preference
+ localStorage.removeItem('iberfit.motion.disabled');
+ const f=document.createElement('iframe');f.width=width;f.height=850;f.src=locale==='en'?'/en/':'/';stage.append(f);await new Promise(r=>f.onload=r);
+ const d=f.contentDocument;const buttons=[...d.querySelectorAll('[data-scene]')],btn=d.querySelector('[data-scene-play]'),idx=()=>buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true'),settled=()=>d.querySelectorAll('.landscape img').length===1;
+ const until=async(fn,t=9500)=>{const start=performance.now();while(performance.now()-start<t){if(fn())return true;await sleep(45)}return false};
+ const add=(name,ok,detail)=>{results.push({name,ok:!!ok,detail});out.textContent=JSON.stringify({locale,width,results})};
+ add('fresh visitor: autoplay on',idx()===0&&btn.getAttribute('aria-pressed')==='true');
+ let last=performance.now(),times=[];
+ for(let next of [1,2,0]){
+  const ok=await until(()=>idx()===next,8000),elapsed=Math.round(performance.now()-last);last=performance.now();times.push(elapsed);
+  add('automatic '+next,ok,elapsed); if(!ok)break;
+ }
+ add('three-second cadence after first transition',times.length===3&&times.slice(1).every(x=>x>=2700&&x<=4300),times);
+ btn.click();const held=idx();await sleep(3600);add('pause',idx()===held&&btn.getAttribute('aria-pressed')==='false');
+ buttons[2].click();add('manual selection',await until(()=>idx()===2&&settled()));
+ btn.click();add('resume',await until(()=>idx()===0&&settled()));
+ d.querySelector('#motion-toggle').click();const still=idx();await sleep(3600);add('reduced motion',idx()===still&&btn.disabled);
+ d.querySelector('#motion-toggle').click();buttons[1].click();add('manual after reduced motion',await until(()=>idx()===1&&settled()));
+ add('no overflow',d.documentElement.scrollWidth===d.documentElement.clientWidth);
+ out.textContent=JSON.stringify({done:true,locale,width,results});
+})().catch(e=>document.querySelector('#out').textContent=String(e));
+</script>
