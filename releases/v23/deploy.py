@@ -21,7 +21,7 @@ def smoke(base,directory,version,exact=False):
    assert 'noindex' not in h.get('X-Robots-Tag','').lower()
    assert 'index,follow,max-image-preview:large' in body
  for alias in ['/sobre.html','/en/contacto/','/journal/']:
-  with urllib.request.urlopen(base+alias,timeout=25) as r: assert r.status==200 and r.geturl()!=base+alias,alias
+  with urllib.request.urlopen(urllib.request.Request(base+alias,headers={'User-Agent':'IBERFIT-Release-QA/1'}),timeout=25) as r: assert r.status==200 and r.geturl()!=base+alias,alias
 d=m.promote(cf,request,dest,smoke_fn=smoke)
 evidence={'mode':request['mode'],'source':request['source'],'version':request['version'],'deployment_id':d['id'],'url':m.immutable_url(d),'previous_id':request['previous_id'],'previous_source':previous_source}
 Path('pages-v23-evidence.json').write_text(json.dumps(evidence,indent=2));print(json.dumps(evidence))
