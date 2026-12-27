@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>IBERFIT QA 23</title><pre id="out">starting</pre><script>
+const routes=["/", "/aplicacion/", "/contacto/", "/cuaderno/", "/cuaderno/fuerza-cotidiana/", "/cuaderno/leer-el-registro/", "/cuaderno/volver-a-entrenar/", "/diagnostico-iri/", "/en/", "/en/about/", "/en/contact/", "/en/hybrid/", "/en/in-person/", "/en/iri-assessment/", "/en/method/", "/en/online/", "/en/personal-trainer-la-reina/", "/en/personal-trainer-las-condes/", "/en/personal-trainer-lo-barnechea/", "/en/personal-trainer-nunoa/", "/en/personal-trainer-penalolen/", "/en/personal-trainer-vitacura/", "/en/personal-training-providencia/", "/en/privacy/", "/en/terms/", "/entrenador-personal-la-reina/", "/entrenador-personal-las-condes/", "/entrenador-personal-lo-barnechea/", "/entrenador-personal-penalolen/", "/entrenador-personal-vitacura/", "/entrenamiento-personal-providencia/", "/hibrido/", "/metodo/", "/online/", "/personal-trainer-nunoa/", "/presencial/", "/privacidad/", "/sobre-iberfit/", "/terminos-y-condiciones/"], widths=[320,390,760,768,1024,1440,1920], tasks=routes.flatMap(r=>widths.map(w=>[r,w])), errors=[], low={}, total=tasks.length;let done=0;
+function rgb(s){return (s.match(/[\d.]+/g)||[]).map(Number)}
+function lum(a){return a.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,n,i)=>s+n*[.2126,.7152,.0722][i],0)}
+function ratio(a,b){let x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function bg(e,w){for(let n=e;n;n=n.parentElement){let s=w.getComputedStyle(n);if(n.matches('.scene,.cover12,.territory-hero-photo,.story-photo,.product-hero-visual'))return null;if(s.backgroundImage!=='none'&&!/material-paper|material-satin/.test(s.backgroundImage))return null;let a=rgb(s.backgroundColor);if(a.length===3||a[3]>=.94)return a}return null}
+function log(){out.textContent=JSON.stringify({done,total,errors,low:Object.values(low)},null,1)}
+async function worker(){while(tasks.length){let [path,width]=tasks.shift(),f=document.createElement('iframe'); f.width=width;f.height=900;f.style.cssText='position:absolute;left:-10000px;top:0;border:0'; let ready=new Promise(r=>f.onload=r);f.src=path;document.body.append(f);await ready;try{let d=f.contentDocument,w=f.contentWindow;await d.fonts.ready;let vw=d.documentElement.clientWidth;
+if(d.documentElement.scrollWidth>vw+2)errors.push([path,width,'overflow',d.documentElement.scrollWidth-vw]);
+for(let e of d.querySelectorAll('main h1,main h2,main h3,main p,main a,main button,main li,main figcaption,main summary,footer a,footer p')){
+let s=w.getComputedStyle(e),r=e.getBoundingClientRect();if(!r.width||!r.height||s.visibility==='hidden'||!e.textContent.trim()||e.matches('.skip')||e.closest('[hidden]'))continue;
+if(e.matches('h1,h2,h3,p')&&(r.x< -3||r.right>vw+3||e.scrollWidth>e.clientWidth+3))errors.push([path,width,'text overflow',e.textContent.slice(0,60),[Math.round(r.x),Math.round(r.right),e.scrollWidth,e.clientWidth,s.fontSize]]);
+let b=bg(e,w),c=rgb(s.color);if(!b||c.length<3)continue;
+let t=ratio(c,b);if(t< (parseFloat(s.fontSize)>=24?3:4.5)){let zone=e.closest('section,footer');let key=(zone?.className||'')+'|'+e.tagName+'|'+c+'|'+b;let item=low[key]??={zone:zone?.className,tag:e.tagName,text:e.textContent.trim().slice(0,75),ratio:+t.toFixed(2),fg:s.color,bg:b,examples:[],count:0};item.count++;if(item.examples.length<3)item.examples.push([path,width])}
+}
+let section=d.querySelector('.local-portrait-editorial');if(section){let box=section.querySelector('.local-editorial-layout').getBoundingClientRect();if(box.width<vw*.65&&width<1450)errors.push([path,width,'narrow editorial grid',box.width]);}
+}catch(e){errors.push([path,width,String(e)])}f.remove();done++;log()}}
+for(let i=0;i<4;i++)worker();
+</script>

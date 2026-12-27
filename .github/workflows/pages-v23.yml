@@ -1,0 +1,126 @@
+name: IBERFIT V23 Protected Pages Release
+on:
+  pull_request:
+    branches: [production/web-iberfit]
+    paths: ['releases/v23/**', '.iberfit/pages-release-v23.json', '.github/workflows/pages-v23.yml']
+  push:
+    branches: [production/web-iberfit]
+    paths: ['.iberfit/pages-release-v23.json']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.event_name == 'push' && 'web-iberfit-production-pages' || format('pages-v23-qa-{0}', github.event.pull_request.number) }}
+  cancel-in-progress: false
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      mode: ${{ steps.request.outputs.mode }}
+      source: ${{ steps.request.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: request
+        run: |
+          set -euo pipefail
+          python .github/scripts/test_pages_release_360.py
+          python .github/scripts/pages_release_360.py .iberfit/pages-release-v23.json --validate-only > "$RUNNER_TEMP/request.json"
+          source="$(jq -r .source "$RUNNER_TEMP/request.json")"
+          mode="$(jq -r .mode "$RUNNER_TEMP/request.json")"
+          git merge-base --is-ancestor "$source" "$GITHUB_SHA"
+          git worktree add --detach "$RUNNER_TEMP/source" "$source"
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Exact source integrity and SEO/AEO
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/source"
+          python -m pip install lxml pillow playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python releases/v23/assemble.py "$RUNNER_TEMP/v23"
+          ln -s "$RUNNER_TEMP/v23" releases/v23/dist
+          python releases/v23/qa/check.py
+          python releases/v23/qa/launch.py "$RUNNER_TEMP/v23"
+          python releases/v23/qa/v19.py "$RUNNER_TEMP/v23"
+          python releases/v23/qa/v20.py "$RUNNER_TEMP/v23"
+          python releases/v23/package.py "$RUNNER_TEMP/v23" "$RUNNER_TEMP/package" "${{ steps.request.outputs.source }}"
+      - name: Responsive, carousel, consent, mobile and desktop Lighthouse
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/source"
+          python releases/v23/qa_server.py "$RUNNER_TEMP/v23" > "$RUNNER_TEMP/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ >/dev/null 2>&1 && break; sleep 1; done
+          python releases/v23/browser.py http://127.0.0.1:4173 http://127.0.0.1:4173 "$RUNNER_TEMP/qa"
+          python releases/v23/consent.py "$RUNNER_TEMP/v23" "$RUNNER_TEMP/qa"
+          export CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          npm install --prefix "$RUNNER_TEMP/lh" --no-save --package-lock=false lighthouse@12.8.2
+          for device in mobile desktop; do
+            flags=()
+            if [ "$device" = desktop ]; then flags+=(--preset=desktop); fi
+            "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" http://127.0.0.1:4173/ "${flags[@]}" --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$RUNNER_TEMP/qa/lighthouse-$device.json" --quiet
+            jq -e '.categories.performance.score >= 0.80 and .categories.accessibility.score >= 0.90 and .categories.seo.score >= 0.90 and .categories["best-practices"].score >= 0.90' "$RUNNER_TEMP/qa/lighthouse-$device.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v23-qa-evidence
+          path: ${{ runner.temp }}/qa/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v23-certified-package
+          path: ${{ runner.temp }}/package/
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/production/web-iberfit'
+    needs: certify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: ${{ needs.certify.outputs.mode == 'production' && 'web-production' || 'web-preview' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v23-certified-package
+          path: certified-pages
+      - name: Verify protected release branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api 'repos/iberfit/iberfitweb/branches/production%2Fweb-iberfit' --jq '.protected' | grep -qx true
+          test "$(git ls-remote origin refs/heads/production/web-iberfit | cut -f1)" = "$GITHUB_SHA"
+      - name: Install pinned deploy tool
+        run: npm install --prefix "$RUNNER_TEMP/wrangler" --no-save --package-lock=false wrangler@4.120.0
+      - name: Protected Pages deployment with automatic rollback
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 5b03d387427d367674b9d05b8bdf7c84
+          WRANGLER_BIN: ${{ runner.temp }}/wrangler/node_modules/.bin/wrangler
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/production/web-iberfit | cut -f1)" = "$GITHUB_SHA"
+          python releases/v23/deploy.py .iberfit/pages-release-v23.json certified-pages "$RUNNER_TEMP/site"
+          cat pages-v23-evidence.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v23-release-evidence
+          path: pages-v23-evidence.json
+          if-no-files-found: warn

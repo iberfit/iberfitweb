@@ -1,0 +1,6 @@
+# IBERFIT V23 — protected Cloudflare Pages release
+Approved private source 1392e8a8c6df42b20fe6f90d73a6b9950c52dc2f; private deployment appgdep_6b315d2f574481918a7ff50051387c9f. The approved site is untouched. This release contains a content-addressed archive and manifest; the exact files from 6.43.49 are reused for historical asset compatibility. Assemble into a fresh directory using assemble.py. No application, database, DNS, or Worker changes.
+
+Previous public version 6.43.49, immutable Cloudflare Pages deployment 8e0750d8-a0ba-45f2-9d77-76738fec0d3d, source 1534b514bf6f3038599efde43d27c4d3cb2e08fa, protected branch f49d4cf1561c502096ffe71bd81972439ef1a2b3; certified artifact run 49787440769 / artifact 16995071085. Backup branch backup/pre-v23-production-20261227. Rollback: Cloudflare > Workers & Pages > web-iberfit > Deployments > successful production 8e0750d8 > Rollback to this deployment. Verify https://iberfit.cl/VERSION returns 6.43.49, public pages and sitemap. Existing Pages controller also rolls back on failed promotion smoke.
+
+Two protected requests: preview and production; do not request production without a passed preview for the exact source. Public SEO policy applies to deployment package; ChatGPT preview remains private, Cloudflare deployment preview must emit noindex headers.

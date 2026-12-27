@@ -1,0 +1,20 @@
+"""Restore the exact reviewed release from Git objects and the immutable 6.43.49 baseline."""
+from pathlib import Path
+import sys,io,zipfile,hashlib,json,subprocess,shutil
+p=Path(__file__).resolve().parent
+out=Path(sys.argv[1]).resolve()
+assert not out.exists(),out
+out.mkdir(parents=True)
+manifest=json.loads((p/'manifest.json').read_text())
+archive=b''.join(f.read_bytes() for f in sorted(p.glob('v23.part.*')))
+assert hashlib.sha256(archive).hexdigest()==(p/'archive.sha256').read_text().strip()
+with zipfile.ZipFile(io.BytesIO(archive)) as z:
+ assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+ assert set(z.namelist())<=set(manifest)
+ for name,want in manifest.items():
+  f=Path(name); assert not f.is_absolute() and '..' not in f.parts and f.as_posix()==name
+  data=z.read(name) if name in z.namelist() else subprocess.check_output(['git','show','1534b514bf6f3038599efde43d27c4d3cb2e08fa:candidate/v628/'+name])
+  assert hashlib.sha256(data).hexdigest()==want,name
+  target=out/f;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+assert len(list(out.rglob('*.html')))==63
+print('INTEGRITY PASS',len(manifest),'files')
