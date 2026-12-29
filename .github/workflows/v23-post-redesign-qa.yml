@@ -71,6 +71,12 @@ jobs:
                   runs=[json.loads(p.read_text()) for p in sorted(Path('evidence').glob(f'lighthouse-{label}-{device}-*.json'))]
                   assert len(runs)==3
                   output[f'{label}-{device}']={'performance':statistics.median(x['categories']['performance']['score']*100 for x in runs),'lcp_ms':statistics.median(x['audits']['largest-contentful-paint']['numericValue'] for x in runs),'accessibility':min(x['categories']['accessibility']['score']*100 for x in runs),'best_practices':min(x['categories']['best-practices']['score']*100 for x in runs),'seo':min(x['categories']['seo']['score']*100 for x in runs)}
+          for p in sorted(Path('evidence').glob('lighthouse-*-mobile-*.json')):
+              report=json.loads(p.read_text())
+              print('DIAGNOSTICS',p.name)
+              for key,audit in report['audits'].items():
+                  if key in ('largest-contentful-paint-element','lcp-breakdown-insight','lcp-discovery-insight','render-blocking-insight','render-blocking-resources','network-dependency-tree-insight','image-delivery-insight','font-display-insight','metrics') or (key in [a['id'] for a in report['categories']['seo']['auditRefs']] and audit.get('score')==0):
+                      print(key,json.dumps(audit,ensure_ascii=False)[:12000])
           Path('evidence/benchmark.json').write_text(json.dumps(output,indent=2))
           print(json.dumps(output,indent=2))
           for dev in ('mobile','desktop'):
