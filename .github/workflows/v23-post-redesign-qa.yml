@@ -43,6 +43,46 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          # Read-only discovery audit; UA labels are simulations, not authenticated bots.
+          python - <<'PY'
+          import urllib.request, urllib.error, urllib.robotparser, xml.etree.ElementTree as ET, json, time
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://iberfit.cl'
+          def probe(url,agent):
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':agent,'Accept-Encoding':'identity'})
+                  with urllib.request.urlopen(req,timeout=15) as res:
+                      body=res.read(2000000)
+                      return {'url':url,'agent':agent,'status':res.status,'final':res.url,'type':res.headers.get('Content-Type'),'x_robots':res.headers.get('X-Robots-Tag'),'body':body.decode('utf-8','replace')}
+              except urllib.error.HTTPError as e:
+                  return {'url':url,'agent':agent,'status':e.code,'error':str(e)}
+              except Exception as e:
+                  return {'url':url,'agent':agent,'error':str(e)}
+          qa='IBERFIT-ReadOnly-QA/1.0'
+          robots=probe(base+'/robots.txt',qa)
+          sitemap=probe(base+'/sitemap.xml',qa)
+          llms=probe(base+'/llms.txt',qa)
+          urls=[]
+          try:
+              root=ET.fromstring(sitemap.get('body',''))
+              urls=[x.text for x in root.findall('{*}url/{*}loc') if x.text and urlsplit(x.text).netloc=='iberfit.cl' and urlsplit(x.text).scheme=='https']
+          except Exception as e:
+              print('SITEMAP PARSE ERROR',str(e))
+          agents=['OAI-SearchBot','ChatGPT-User','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Googlebot','Bingbot','Applebot']
+          rp=urllib.robotparser.RobotFileParser()
+          rp.parse(robots.get('body','').splitlines())
+          targets=[(u,qa) for u in urls]+[(base+p,a) for a in agents for p in ('/','/robots.txt','/llms.txt','/sitemap.xml')]
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              results=list(pool.map(lambda t:probe(*t),targets))
+          for row in results:
+              row.pop('body',None)
+              row['robots_allowed']=rp.can_fetch(row['agent'],row['url']) if robots.get('status')==200 else None
+          report={'canonical_count':len(urls),'results':results,'robots':robots,'sitemap_status':sitemap.get('status'),'llms_status':llms.get('status'),'note':'UA simulations do not establish authentic crawler access or indexation'}
+          Path('evidence/ai-discovery.json').write_text(json.dumps(report,indent=2))
+          print('AI DISCOVERY',json.dumps({'canonical_count':len(urls),'checks':len(results),'non_200_or_redirected':[r for r in results if r.get('status')!=200 or r.get('final')!=r['url']],'robots_denied':[r for r in results if r['robots_allowed'] is False]}))
+          PY
           # Record production transport independently; no deployment or analytics writes.
           python - <<'PY'
           import urllib.request,json
