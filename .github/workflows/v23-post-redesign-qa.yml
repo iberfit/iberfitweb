@@ -52,51 +52,35 @@ jobs:
           python releases/v23/qa/post_redesign.py /tmp/v23-candidate evidence http://127.0.0.1:4173
           export CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
           npm install --prefix "$RUNNER_TEMP/lh" --no-save --package-lock=false lighthouse@12.8.2
-          # Lossless rendering experiments: original texture files remain byte-identical.
+          # Structural profiling without modifying the published package.
           python - <<'PY'
+          import json
           from pathlib import Path
-          import shutil,re,hashlib
-          src=Path('/tmp/v23-candidate')
-          for name in ('decode-priority','decode-progressive','decode-delayed'):
-              dst=Path('/tmp/v23-experiment-'+name)
-              shutil.copytree(src,dst)
-              p=dst/'index.html'
-              html=p.read_text()
-              assert 'decoding="sync" fetchpriority="high"' in html
-              html=html.replace('decoding="sync" fetchpriority="high"','decoding="async" fetchpriority="high"',1)
-              if name=='decode-priority':
-                  html=html.replace('</head>','<link rel="preload" as="image" href="/assets/material-paper.webp" fetchpriority="low"><link rel="preload" as="image" href="/assets/material-satin.webp" fetchpriority="low"></head>')
-              else:
-                  for asset in ('atelier.css','renaissance.css'):
-                      css=dst/'assets'/asset
-                      updated,n=re.subn(r'url\([^)]*material-(?:paper|satin)\.webp[^)]*\)',lambda m:'var(--iberfit-'+('paper' if 'material-paper' in m.group() else 'satin')+', none)',css.read_text())
-                      css.write_text(updated)
-                      print('TEXTURE RULES',name,asset,n)
-                  delay=0 if name=='decode-progressive' else 1500
-                  (dst/'assets'/'texture-experiment.js').write_text("window.addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{const s=document.documentElement.style;s.setProperty('--iberfit-paper','url(/assets/material-paper.webp)');s.setProperty('--iberfit-satin','url(/assets/material-satin.webp)');},"+str(delay)+")));},{once:true});")
-                  assert '</body>' in html
-                  html=html.replace('</body>','<script src="/assets/texture-experiment.js" defer></script></body>')
-              p.write_text(html)
-              for asset in ('material-paper.webp','material-satin.webp'):
-                  assert hashlib.sha256((src/'assets'/asset).read_bytes()).digest()==hashlib.sha256((dst/'assets'/asset).read_bytes()).digest()
-          PY
-          for spec in decode-priority:4175 decode-progressive:4176 decode-delayed:4177; do
-            label="$(echo "$spec" | cut -d: -f1)"; port="$(echo "$spec" | cut -d: -f2)"
-            python -m http.server "$port" --bind 127.0.0.1 --directory "/tmp/v23-experiment-$label" > "/tmp/$label.log" 2>&1 &
-            pid=$!
-            for i in $(seq 1 20); do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
-            for i in 1 2 3; do
-              "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "http://127.0.0.1:$port/" --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --only-categories=performance --output=json --output-path="evidence/experiment-$label-$i.json" --quiet
-            done
-            kill "$pid"
-          done
-          python - <<'PY'
-          import json,statistics
-          from pathlib import Path
-          for label in ('decode-priority','decode-progressive','decode-delayed'):
-              reports=[json.loads(p.read_text()) for p in Path('evidence').glob('experiment-'+label+'-*.json')]
-              assert len(reports)==3
-              print('ISOLATED EXPERIMENT',label,'LCP',statistics.median(r['audits']['largest-contentful-paint']['numericValue'] for r in reports),'performance',statistics.median(r['categories']['performance']['score']*100 for r in reports))
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for label,port in [('baseline',4174),('candidate',4173)]:
+                  for width,height in [(390,844),(1440,900)]:
+                      context=browser.new_context(viewport={'width':width,'height':height},device_scale_factor=1)
+                      context.route('**/*',lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1:') and route.request.method=='GET' else route.abort())
+                      page=context.new_page()
+                      cdp=context.new_cdp_session(page)
+                      cdp.send('Performance.enable')
+                      cdp.send('DOM.enable')
+                      cdp.send('CSS.enable')
+                      cdp.send('CSS.startRuleUsageTracking')
+                      page.add_init_script("""window.__profile={longtasks:[],lcp:[],paint:[]}; for(const [type,key] of [['longtask','longtasks'],['largest-contentful-paint','lcp'],['paint','paint']]) {try {new PerformanceObserver(list=>{for(const e of list.getEntries())window.__profile[key].push(e.toJSON())}).observe({type,buffered:true})}catch(e){}}""")
+                      page.goto(f'http://127.0.0.1:{port}/',wait_until='load')
+                      page.screenshot(path=f'evidence/structural-{label}-{width}-initial.png')
+                      page.wait_for_timeout(2000)
+                      page.screenshot(path=f'evidence/structural-{label}-{width}-settled.png')
+                      data=page.evaluate("""()=>({profile:window.__profile,resources:performance.getEntriesByType('resource').map(e=>e.toJSON()),elements:document.querySelectorAll('*').length,expensive:[...document.querySelectorAll('*')].map(e=>{const s=getComputedStyle(e);return {tag:e.tagName,cls:String(e.className).slice(0,100),filter:s.filter,backdrop:s.backdropFilter,blend:s.mixBlendMode,shadow:s.boxShadow,animation:s.animationName}}).filter(e=>e.filter!=='none'||e.backdrop!=='none'||e.blend!=='normal'||e.animation!=='none').slice(0,150)})""")
+                      data['metrics']=cdp.send('Performance.getMetrics')
+                      data['cssUsage']=cdp.send('CSS.stopRuleUsageTracking')
+                      Path(f'evidence/structural-{label}-{width}.json').write_text(json.dumps(data,indent=2))
+                      print('STRUCTURAL PROFILE',label,width,json.dumps({'profile':data['profile'],'elements':data['elements'],'metrics':data['metrics'],'expensive':data['expensive']})[:18000])
+                      context.close()
+              browser.close()
           PY
           for i in 1 2 3; do
             for spec in baseline:4174 candidate:4173; do
