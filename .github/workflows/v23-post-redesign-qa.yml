@@ -67,16 +67,16 @@ jobs:
                   css.write_text(css.read_text()+'\n.cover12,.cover12 *, .cover12 *::before,.cover12 *::after {animation:none!important;transition:none!important;}\n')
               elif name=='inline-css':
                   for asset in ('atelier.css','renaissance.css'):
-                      pattern=r'<link\\b[^>]*href="/assets/'+re.escape(asset)+r'\\?v=23"[^>]*>'
+                      pattern=r'<link\b[^>]*href="/assets/'+re.escape(asset)+r'\?v=23"[^>]*>'
                       css=(dst/'assets'/asset).read_text()
-                      css=re.sub(r'url\\((["\\\']?)(?!/|https?:|data:|#)([^)"\\\']+)\\1\\)',lambda m:'url('+m.group(1)+'/assets/'+m.group(2)+m.group(1)+')',css)
+                      css=re.sub(r'url\((["\\']?)(?!/|https?:|data:|#)([^)"\\']+)\1\)',lambda m:'url('+m.group(1)+'/assets/'+m.group(2)+m.group(1)+')',css)
                       html,n=re.subn(pattern,lambda m:'<style>'+css+'</style>',html)
                       assert n==1,asset
                   p.write_text(html)
               else:
                   for asset in ('atelier.css','renaissance.css'):
                       css=dst/'assets'/asset
-                      css.write_text(re.sub(r'url\\([^)]*material-(?:paper|satin)\\.webp[^)]*\\)', 'none',css.read_text()))
+                      css.write_text(re.sub(r'url\([^)]*material-(?:paper|satin)\.webp[^)]*\)', 'none',css.read_text()))
           PY
           for spec in no-motion:4175 inline-css:4176 defer-textures:4177; do
             label="${spec%%:*}"; port="${spec##*:}"
