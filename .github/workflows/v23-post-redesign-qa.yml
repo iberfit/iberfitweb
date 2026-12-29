@@ -52,33 +52,27 @@ jobs:
           python releases/v23/qa/post_redesign.py /tmp/v23-candidate evidence http://127.0.0.1:4173
           export CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
           npm install --prefix "$RUNNER_TEMP/lh" --no-save --package-lock=false lighthouse@12.8.2
-          # Isolated experiments: never alter the certified candidate or its release hashes.
+          # Isolated texture compression experiments; release bytes remain unchanged.
+          python -m pip install Pillow==11.3.0
           python - <<'PY'
           from pathlib import Path
-          import shutil,re
+          from PIL import Image
+          import shutil
           src=Path('/tmp/v23-candidate')
-          for name in ('no-motion','inline-css','defer-textures'):
+          for name,scale,quality in [('texture-quality',1,55),('texture-balanced',0.75,65),('texture-compact',0.5,60)]:
               dst=Path('/tmp/v23-experiment-'+name)
               shutil.copytree(src,dst)
-              p=dst/'index.html'
-              html=p.read_text()
-              if name=='no-motion':
-                  css=dst/'assets/renaissance.css'
-                  css.write_text(css.read_text()+'\n.cover12,.cover12 *, .cover12 *::before,.cover12 *::after {animation:none!important;transition:none!important;}\n')
-              elif name=='inline-css':
-                  for asset in ('atelier.css','renaissance.css'):
-                      pattern=r'<link\b[^>]*href="/assets/'+re.escape(asset)+r'\?v=23"[^>]*>'
-                      css=(dst/'assets'/asset).read_text()
-                      css=re.sub(r"""url\((["']?)(?!/|https?:|data:|#)([^)"']+)\1\)""",lambda m:'url('+m.group(1)+'/assets/'+m.group(2)+m.group(1)+')',css)
-                      html,n=re.subn(pattern,lambda m:'<style>'+css+'</style>',html)
-                      assert n==1,asset
-                  p.write_text(html)
-              else:
-                  for asset in ('atelier.css','renaissance.css'):
-                      css=dst/'assets'/asset
-                      css.write_text(re.sub(r'url\([^)]*material-(?:paper|satin)\.webp[^)]*\)', 'none',css.read_text()))
+              for asset in ('material-paper.webp','material-satin.webp'):
+                  p=dst/'assets'/asset
+                  before=p.stat().st_size
+                  with Image.open(p) as im:
+                      im.load()
+                      size=im.size
+                      out=im.resize(tuple(max(1,round(x*scale)) for x in size),Image.Resampling.LANCZOS) if scale!=1 else im.copy()
+                      out.save(p,'WEBP',quality=quality,method=6)
+                  print('TEXTURE',name,asset,size,out.size,before,p.stat().st_size)
           PY
-          for spec in no-motion:4175 inline-css:4176 defer-textures:4177; do
+          for spec in texture-quality:4175 texture-balanced:4176 texture-compact:4177; do
             label="${spec%%:*}"; port="${spec##*:}"
             python -m http.server "$port" --bind 127.0.0.1 --directory "/tmp/v23-experiment-$label" > "/tmp/$label.log" 2>&1 &
             pid=$!
@@ -91,7 +85,7 @@ jobs:
           python - <<'PY'
           import json,statistics
           from pathlib import Path
-          for label in ('no-motion','inline-css','defer-textures'):
+          for label in ('texture-quality','texture-balanced','texture-compact'):
               reports=[json.loads(p.read_text()) for p in Path('evidence').glob('experiment-'+label+'-*.json')]
               assert len(reports)==3
               print('ISOLATED EXPERIMENT',label,'LCP',statistics.median(r['audits']['largest-contentful-paint']['numericValue'] for r in reports),'performance',statistics.median(r['categories']['performance']['score']*100 for r in reports))
