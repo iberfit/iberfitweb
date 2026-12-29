@@ -104,6 +104,22 @@ jobs:
                       context.close()
               browser.close()
           PY
+          # Public production benchmark: read-only, separate from candidate release gates.
+          for i in 1 2 3; do
+            for device in mobile desktop; do
+              flags=()
+              if [ "$device" = desktop ]; then flags+=(--preset=desktop); fi
+              "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "https://iberfit.cl/" "${flags[@]}" --blocked-url-patterns='*google-analytics.com*,*googletagmanager.com*,*analytics.google.com*,*doubleclick.net*' --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="evidence/production-$device-$i.json" --quiet
+            done
+          done
+          python - <<'PY'
+          import json,statistics
+          from pathlib import Path
+          for device in ('mobile','desktop'):
+              runs=[json.loads(p.read_text()) for p in Path('evidence').glob(f'production-{device}-*.json')]
+              assert len(runs)==3
+              print('PUBLIC PRODUCTION BENCHMARK',device,json.dumps({'performance':statistics.median(r['categories']['performance']['score']*100 for r in runs),'lcp_ms':statistics.median(r['audits']['largest-contentful-paint']['numericValue'] for r in runs),'cls':statistics.median(r['audits']['cumulative-layout-shift']['numericValue'] for r in runs),'accessibility':min(r['categories']['accessibility']['score']*100 for r in runs),'best_practices':min(r['categories']['best-practices']['score']*100 for r in runs),'seo':min(r['categories']['seo']['score']*100 for r in runs)}))
+          PY
           for i in 1 2 3; do
             for spec in baseline:4174 candidate:4173; do
               label="${spec%%:*}"; port="${spec##*:}"
