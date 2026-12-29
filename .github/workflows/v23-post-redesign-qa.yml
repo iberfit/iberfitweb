@@ -43,6 +43,23 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          # Record production transport independently; no deployment or analytics writes.
+          python - <<'PY'
+          import urllib.request,json
+          from pathlib import Path
+          results=[]
+          for path in ('/','/assets/atelier.css?v=23','/assets/renaissance.css?v=23','/assets/atelier.js','/assets/masterpiece-hero-768.webp','/assets/material-paper.webp','/assets/material-satin.webp','/assets/source-serif-4-latin-wght-normal.woff2','/robots.txt','/sitemap.xml','/llms.txt'):
+              for encoding in ('identity','gzip, br'):
+                  try:
+                      req=urllib.request.Request('https://iberfit.cl'+path,headers={'Accept-Encoding':encoding,'User-Agent':'IBERFIT-ReadOnly-QA/1.0'})
+                      with urllib.request.urlopen(req,timeout=20) as response:
+                          body=response.read()
+                          results.append({'path':path,'requested':encoding,'status':response.status,'bytes':len(body),'headers':{k:response.headers.get(k) for k in ('Content-Encoding','Cache-Control','Age','CF-Cache-Status','Vary','Content-Type','ETag')}})
+                  except Exception as e:
+                      results.append({'path':path,'requested':encoding,'error':str(e)})
+          Path('evidence/production-transport.json').write_text(json.dumps(results,indent=2))
+          print('PRODUCTION TRANSPORT',json.dumps(results))
+          PY
           python -m http.server 4173 --bind 127.0.0.1 --directory /tmp/v23-candidate > /tmp/candidate.log 2>&1 &
           candidate=$!
           python -m http.server 4174 --bind 127.0.0.1 --directory /tmp/v23-baseline > /tmp/baseline.log 2>&1 &
