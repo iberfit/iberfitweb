@@ -1,9 +1,7 @@
 {
-    "schema":  1,
-    "mode":  "production",
-    "source":  "6d24e94d3306c597dc9f62c2eb3794dbf468d074",
-    "version":  "23.0.0",
-    "previous_id":  "8e0750d8-a0ba-45f2-9d77-76738fec0d3d",
-    "preview_id":  "26224074-9e7b-4ca1-9ebd-9ad87a09fad8",
-    "approval":  "Direccion IBERFIT autorizo expresamente la publicacion de V23 el 27/12/2026. Preview certificada y rollback protegido."
+  "schema": 1,
+  "mode": "preview",
+  "source": "e39363cc0298095d5c8c0bf13c99ddad5126c237",
+  "version": "23.0.1",
+  "previous_id": "fa65832d-17a4-4f7a-b1d7-b7c9e615a33e"
 }
