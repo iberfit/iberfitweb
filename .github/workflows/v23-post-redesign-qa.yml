@@ -52,34 +52,30 @@ jobs:
           python releases/v23/qa/post_redesign.py /tmp/v23-candidate evidence http://127.0.0.1:4173
           export CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
           npm install --prefix "$RUNNER_TEMP/lh" --no-save --package-lock=false lighthouse@12.8.2
-          # Lossless experiments: original texture files remain byte-identical.
+          # Lossless rendering experiments: original texture files remain byte-identical.
           python - <<'PY'
           from pathlib import Path
           import shutil,re,hashlib
           src=Path('/tmp/v23-candidate')
-          for name in ('priority-low','progressive-raf','progressive-1500'):
+          for name in ('async-decode','font-demand','offscreen-layout'):
               dst=Path('/tmp/v23-experiment-'+name)
               shutil.copytree(src,dst)
               p=dst/'index.html'
               html=p.read_text()
-              if name=='priority-low':
-                  html=html.replace('</head>','<link rel="preload" as="image" href="/assets/material-paper.webp" fetchpriority="low"><link rel="preload" as="image" href="/assets/material-satin.webp" fetchpriority="low"></head>')
+              if name=='async-decode':
+                  assert 'decoding="sync" fetchpriority="high"' in html
+                  html=html.replace('decoding="sync" fetchpriority="high"','decoding="async" fetchpriority="high"',1)
+              elif name=='font-demand':
+                  html,n=re.subn(r'<link rel="preload"[^>]*href="/assets/inter-latin-wght-normal.woff2"[^>]*>','',html)
+                  assert n==1
               else:
-                  for asset in ('atelier.css','renaissance.css'):
-                      css=dst/'assets'/asset
-                      original=css.read_text()
-                      updated,n=re.subn(r'url\([^)]*material-(?:paper|satin)\.webp[^)]*\)',lambda m:'var(--iberfit-'+('paper' if 'material-paper' in m.group() else 'satin')+', none)',original)
-                      css.write_text(updated)
-                      print('TEXTURE RULES',name,asset,n)
-                  delay=0 if name=='progressive-raf' else 1500
-                  (dst/'assets'/'texture-experiment.js').write_text("window.addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{const s=document.documentElement.style;s.setProperty('--iberfit-paper','url(/assets/material-paper.webp)');s.setProperty('--iberfit-satin','url(/assets/material-satin.webp)');},"+str(delay)+")));},{once:true});")
-                  assert '</body>' in html
-                  html=html.replace('</body>','<script src="/assets/texture-experiment.js" defer></script></body>')
+                  css=dst/'assets'/'renaissance.css'
+                  css.write_text(css.read_text()+'\nmain > section:not(.cover12):not(:nth-child(2)) {content-visibility:auto;contain-intrinsic-size:auto 900px;}\n')
               p.write_text(html)
               for asset in ('material-paper.webp','material-satin.webp'):
                   assert hashlib.sha256((src/'assets'/asset).read_bytes()).digest()==hashlib.sha256((dst/'assets'/asset).read_bytes()).digest()
           PY
-          for spec in priority-low:4175 progressive-raf:4176 progressive-1500:4177; do
+          for spec in async-decode:4175 font-demand:4176 offscreen-layout:4177; do
             label="$(echo "$spec" | cut -d: -f1)"; port="$(echo "$spec" | cut -d: -f2)"
             python -m http.server "$port" --bind 127.0.0.1 --directory "/tmp/v23-experiment-$label" > "/tmp/$label.log" 2>&1 &
             pid=$!
@@ -92,7 +88,7 @@ jobs:
           python - <<'PY'
           import json,statistics
           from pathlib import Path
-          for label in ('priority-low','progressive-raf','progressive-1500'):
+          for label in ('async-decode','font-demand','offscreen-layout'):
               reports=[json.loads(p.read_text()) for p in Path('evidence').glob('experiment-'+label+'-*.json')]
               assert len(reports)==3
               print('ISOLATED EXPERIMENT',label,'LCP',statistics.median(r['audits']['largest-contentful-paint']['numericValue'] for r in reports),'performance',statistics.median(r['categories']['performance']['score']*100 for r in reports))
