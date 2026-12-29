@@ -52,28 +52,35 @@ jobs:
           python releases/v23/qa/post_redesign.py /tmp/v23-candidate evidence http://127.0.0.1:4173
           export CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
           npm install --prefix "$RUNNER_TEMP/lh" --no-save --package-lock=false lighthouse@12.8.2
-          # Isolated texture compression experiments; release bytes remain unchanged.
-          python -m pip install Pillow==11.3.0
+          # Lossless experiments: original texture files remain byte-identical.
           python - <<'PY'
           from pathlib import Path
-          from PIL import Image
-          import shutil
+          import shutil,re,hashlib
           src=Path('/tmp/v23-candidate')
-          for name,scale,quality in [('texture-quality',1,55),('texture-balanced',0.75,65),('texture-compact',0.5,60)]:
+          for name in ('priority-low','progressive-raf','progressive-1500'):
               dst=Path('/tmp/v23-experiment-'+name)
               shutil.copytree(src,dst)
+              p=dst/'index.html'
+              html=p.read_text()
+              if name=='priority-low':
+                  html=html.replace('</head>','<link rel="preload" as="image" href="/assets/material-paper.webp" fetchpriority="low"><link rel="preload" as="image" href="/assets/material-satin.webp" fetchpriority="low"></head>')
+              else:
+                  for asset in ('atelier.css','renaissance.css'):
+                      css=dst/'assets'/asset
+                      original=css.read_text()
+                      updated,n=re.subn(r'url\([^)]*material-(?:paper|satin)\.webp[^)]*\)',lambda m:'var(--iberfit-'+('paper' if 'material-paper' in m.group() else 'satin')+', none)',original)
+                      css.write_text(updated)
+                      print('TEXTURE RULES',name,asset,n)
+                  delay=0 if name=='progressive-raf' else 1500
+                  (dst/'assets'/'texture-experiment.js').write_text("window.addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{const s=document.documentElement.style;s.setProperty('--iberfit-paper','url(/assets/material-paper.webp)');s.setProperty('--iberfit-satin','url(/assets/material-satin.webp)');},"+str(delay)+")));},{once:true});")
+                  assert '</body>' in html
+                  html=html.replace('</body>','<script src="/assets/texture-experiment.js" defer></script></body>')
+              p.write_text(html)
               for asset in ('material-paper.webp','material-satin.webp'):
-                  p=dst/'assets'/asset
-                  before=p.stat().st_size
-                  with Image.open(p) as im:
-                      im.load()
-                      size=im.size
-                      out=im.resize(tuple(max(1,round(x*scale)) for x in size),Image.Resampling.LANCZOS) if scale!=1 else im.copy()
-                      out.save(p,'WEBP',quality=quality,method=6)
-                  print('TEXTURE',name,asset,size,out.size,before,p.stat().st_size)
+                  assert hashlib.sha256((src/'assets'/asset).read_bytes()).digest()==hashlib.sha256((dst/'assets'/asset).read_bytes()).digest()
           PY
-          for spec in texture-quality:4175 texture-balanced:4176 texture-compact:4177; do
-            label="${spec%%:*}"; port="${spec##*:}"
+          for spec in priority-low:4175 progressive-raf:4176 progressive-1500:4177; do
+            label="$(echo "$spec" | cut -d: -f1)"; port="$(echo "$spec" | cut -d: -f2)"
             python -m http.server "$port" --bind 127.0.0.1 --directory "/tmp/v23-experiment-$label" > "/tmp/$label.log" 2>&1 &
             pid=$!
             for i in $(seq 1 20); do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
@@ -85,7 +92,7 @@ jobs:
           python - <<'PY'
           import json,statistics
           from pathlib import Path
-          for label in ('texture-quality','texture-balanced','texture-compact'):
+          for label in ('priority-low','progressive-raf','progressive-1500'):
               reports=[json.loads(p.read_text()) for p in Path('evidence').glob('experiment-'+label+'-*.json')]
               assert len(reports)==3
               print('ISOLATED EXPERIMENT',label,'LCP',statistics.median(r['audits']['largest-contentful-paint']['numericValue'] for r in reports),'performance',statistics.median(r['categories']['performance']['score']*100 for r in reports))
