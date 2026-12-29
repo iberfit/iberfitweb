@@ -69,7 +69,7 @@ jobs:
                   for asset in ('atelier.css','renaissance.css'):
                       pattern=r'<link\b[^>]*href="/assets/'+re.escape(asset)+r'\?v=23"[^>]*>'
                       css=(dst/'assets'/asset).read_text()
-                      css=re.sub(r'url\((["\\']?)(?!/|https?:|data:|#)([^)"\\']+)\1\)',lambda m:'url('+m.group(1)+'/assets/'+m.group(2)+m.group(1)+')',css)
+                      css=re.sub(r"""url\((["']?)(?!/|https?:|data:|#)([^)"']+)\1\)""",lambda m:'url('+m.group(1)+'/assets/'+m.group(2)+m.group(1)+')',css)
                       html,n=re.subn(pattern,lambda m:'<style>'+css+'</style>',html)
                       assert n==1,asset
                   p.write_text(html)
