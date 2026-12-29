@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python releases/v23/assemble.py /tmp/v23-candidate
-      - run: python -m pip install playwright==1.51.1
+      - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python releases/v23/qa/post_redesign.py /tmp/v23-candidate evidence
       - name: Lighthouse public homepage, three runs per form factor
