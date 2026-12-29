@@ -3,10 +3,8 @@ on:
   pull_request:
     branches: [production/web-iberfit]
     paths:
-      - 'releases/v23/overrides/llms.txt'
-      - 'releases/v23/qa/post_redesign.py'
-      - 'releases/v23/assemble.py'
-      - 'releases/v23/manifest.json'
+      - 'releases/v23/**'
+      - '.iberfit/pages-release-v23.json'
       - '.github/workflows/v23-post-redesign-qa.yml'
 permissions:
   contents: read
@@ -20,7 +18,7 @@ jobs:
           persist-credentials: false
       - run: python releases/v23/assemble.py /tmp/v23-candidate
       - run: python releases/v23/qa/post_redesign.py /tmp/v23-candidate
-  independent-public:
+  independent-candidate:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -28,21 +26,61 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python releases/v23/assemble.py /tmp/v23-candidate
+      - run: |
+          git worktree add --detach /tmp/v23-baseline-source 1d9f7ca3cdf84561fb9266c37bcd3079cbccbba1
+          python /tmp/v23-baseline-source/releases/v23/assemble.py /tmp/v23-baseline
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
-      - run: python releases/v23/qa/post_redesign.py /tmp/v23-candidate evidence
-      - name: Lighthouse public homepage, three runs per form factor
-        if: always()
+      - name: Browser screenshots and paired benchmark
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p evidence
+          python -m http.server 4173 --bind 127.0.0.1 --directory /tmp/v23-candidate > /tmp/candidate.log 2>&1 &
+          candidate=$!
+          python -m http.server 4174 --bind 127.0.0.1 --directory /tmp/v23-baseline > /tmp/baseline.log 2>&1 &
+          baseline=$!
+          trap 'kill "$candidate" "$baseline" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ >/dev/null && curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
+          python releases/v23/qa/post_redesign.py /tmp/v23-candidate evidence http://127.0.0.1:4173
+          export CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          npm install --prefix "$RUNNER_TEMP/lh" --no-save --package-lock=false lighthouse@12.8.2
           for i in 1 2 3; do
-            npx --yes lighthouse@12.6.0 https://iberfit.cl/ --output=json --output-path="evidence/lighthouse-mobile-$i.json" --chrome-flags="--headless --no-sandbox" --quiet
-            npx --yes lighthouse@12.6.0 https://iberfit.cl/ --preset=desktop --output=json --output-path="evidence/lighthouse-desktop-$i.json" --chrome-flags="--headless --no-sandbox" --quiet
+            for spec in baseline:4174 candidate:4173; do
+              label="${spec%%:*}"; port="${spec##*:}"
+              for device in mobile desktop; do
+                flags=()
+                if [ "$device" = desktop ]; then flags+=(--preset=desktop); fi
+                "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "http://127.0.0.1:$port/" "${flags[@]}" --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="evidence/lighthouse-$label-$device-$i.json" --quiet
+              done
+            done
           done
+          python - <<'PY'
+          import json,statistics
+          from pathlib import Path
+          output={}
+          for label in ('baseline','candidate'):
+              for device in ('mobile','desktop'):
+                  runs=[json.loads(p.read_text()) for p in sorted(Path('evidence').glob(f'lighthouse-{label}-{device}-*.json'))]
+                  assert len(runs)==3
+                  output[f'{label}-{device}']={'performance':statistics.median(x['categories']['performance']['score']*100 for x in runs),'lcp_ms':statistics.median(x['audits']['largest-contentful-paint']['numericValue'] for x in runs),'accessibility':min(x['categories']['accessibility']['score']*100 for x in runs),'best_practices':min(x['categories']['best-practices']['score']*100 for x in runs),'seo':min(x['categories']['seo']['score']*100 for x in runs)}
+          Path('evidence/benchmark.json').write_text(json.dumps(output,indent=2))
+          print(json.dumps(output,indent=2))
+          for dev in ('mobile','desktop'):
+              new,old=output['candidate-'+dev],output['baseline-'+dev]
+              assert new['performance']>=90 and new['performance']>=old['performance']-2, (dev,new,old)
+              assert new['accessibility']>=old['accessibility'] and new['best_practices']>=old['best_practices'] and new['seo']>=old['seo'],(dev,new,old)
+          assert output['candidate-mobile']['lcp_ms']<=2500, output
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v23-post-redesign-evidence
+          name: v23-post-redesign-candidate-evidence
           path: evidence/
