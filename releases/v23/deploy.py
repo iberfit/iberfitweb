@@ -4,7 +4,7 @@ import importlib.util,sys,json,os,urllib.parse
 from html.parser import HTMLParser
 root=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('controller',root/'.github/scripts/pages_release_360.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-request=m.request_data(sys.argv[1]);package=Path(sys.argv[2]);dest=Path(sys.argv[3]);m.unpack(package/'IBERFIT-WEB-23.0.0.zip',package/'SHA256.json',dest,request)
+request=m.request_data(sys.argv[1]);package=Path(sys.argv[2]);dest=Path(sys.argv[3]);m.unpack(package/('IBERFIT-WEB-'+request['version']+'.zip'),package/'SHA256.json',dest,request)
 cf=m.Cloudflare(os.environ['CLOUDFLARE_API_TOKEN']);previous_source=m.deployment_source(cf,request['previous_id'])
 def smoke(base,directory,version,exact=False):
  m.smoke(base,directory,version,exact)
