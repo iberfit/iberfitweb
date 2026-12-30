@@ -104,6 +104,41 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          # Editorial inventory: review candidates, never automatic rewriting.
+          python - <<'PY'
+          import json,re,xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          class Editorial(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.tag=None; self.parts=[]; self.rows=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag in ('h1','h2','h3','p','figcaption') and self.tag is None:
+                      self.tag=tag; self.parts=[]
+              def handle_data(self,data):
+                  if self.tag: self.parts.append(data)
+              def handle_endtag(self,tag):
+                  if tag==self.tag:
+                      value=' '.join(''.join(self.parts).split())
+                      if value: self.rows.append({'tag':tag,'text':value})
+                      self.tag=None
+          root=Path('/tmp/v23-candidate')
+          patterns={
+              'aspirational':r'(?i)\b(mejor versión|verdadero potencial|redefine tus límites|transforma tu vida|despierta tu potencial|best version of yourself|unlock your potential|redefine your limits|transform your life)\b',
+              'rhetorical_contrast':r'(?i)\b(no es|no se trata de|it is not|it is not about|not just)\b',
+              'abstract_vocabulary':r'(?i)\b(excelencia|transformación|propósito|potencial|excellence|transformation|purpose|potential)\b'
+          }
+          pages=[]
+          for loc in ET.parse(root/'sitemap.xml').findall('{*}url/{*}loc'):
+              path=urlsplit(loc.text).path
+              parser=Editorial(); parser.feed((root/path.strip('/')/'index.html').read_text())
+              rows=parser.rows
+              flags=[dict(row,signals=[k for k,v in patterns.items() if re.search(v,row['text'])]) for row in rows]
+              pages.append({'path':path,'words':sum(len(r['text'].split()) for r in rows),'headings':[r for r in rows if r['tag'].startswith('h')],'review_candidates':[r for r in flags if r['signals']],'inventory':rows})
+          Path('evidence/editorial-inventory.json').write_text(json.dumps(pages,ensure_ascii=False,indent=2))
+          print('EDITORIAL REVIEW',json.dumps([{'path':p['path'],'words':p['words'],'review_candidates':p['review_candidates']} for p in pages],ensure_ascii=False))
+          PY
           # Audit assembled canonical semantic graphs, without changing public files.
           python - <<'PY'
           import json, collections, xml.etree.ElementTree as ET
