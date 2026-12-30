@@ -18,6 +18,67 @@ jobs:
           persist-credentials: false
       - run: python releases/v23/assemble.py /tmp/v23-candidate
       - run: python releases/v23/qa/post_redesign.py /tmp/v23-candidate
+  cross-engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python releases/v23/assemble.py /tmp/v23-candidate
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps webkit firefox
+      - name: Cross-engine canonical page certification
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python -m http.server 4173 --bind 127.0.0.1 --directory /tmp/v23-candidate >/tmp/cross-engine.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          python - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          base='http://127.0.0.1:4173'
+          paths=[urlsplit(x.text).path for x in ET.parse('/tmp/v23-candidate/sitemap.xml').findall('{*}url/{*}loc')]
+          assert len(paths)==39
+          rows=[]
+          with sync_playwright() as p:
+              for engine in ('webkit','firefox'):
+                  browser=getattr(p,engine).launch()
+                  for w,h in [(390,844),(768,1024),(1440,900)]:
+                      ctx=browser.new_context(viewport={'width':w,'height':h},reduced_motion='reduce',service_workers='block')
+                      ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') and r.request.method=='GET' else r.abort())
+                      page=ctx.new_page()
+                      for path in paths:
+                          row={'engine':engine,'width':w,'path':path}
+                          try:
+                              response=page.goto(base+path,wait_until='load',timeout=30000)
+                              page.evaluate('document.fonts.ready')
+                              row.update(page.evaluate("""()=>{const d=document.documentElement,h=document.querySelector('h1'),r=h?.getBoundingClientRect();return {overflow:d.scrollWidth>d.clientWidth+2,headingOutside:!r||r.left<-2||r.right>d.clientWidth+2,h1:document.querySelectorAll('h1').length}}"""))
+                              row['status']=response.status
+                              if path in ('/','/diagnostico-iri/','/contacto/','/aplicacion/'):
+                                  page.screenshot(path=f'evidence/{engine}-{w}-{path.strip("/") or "home"}.png',animations='disabled')
+                          except Exception as e: row['error']=str(e)
+                          rows.append(row)
+                      ctx.close()
+                  browser.close()
+          failed=[r for r in rows if r.get('status')!=200 or r.get('overflow') or r.get('headingOutside') or r.get('h1')!=1 or r.get('error')]
+          Path('evidence/cross-engine.json').write_text(json.dumps(rows,indent=2))
+          print('CROSS ENGINE',json.dumps({'checks':len(rows),'failed':failed}))
+          assert not failed,failed
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v23-cross-engine-evidence
+          path: evidence/
   independent-candidate:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
