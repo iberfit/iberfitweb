@@ -43,6 +43,52 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          # Audit assembled canonical semantic graphs, without changing public files.
+          python - <<'PY'
+          import json, collections, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          class GraphParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.active=False; self.buf=[]; self.blocks=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='script' and dict(attrs).get('type')=='application/ld+json':
+                      self.active=True; self.buf=[]
+              def handle_data(self,data):
+                  if self.active: self.buf.append(data)
+              def handle_endtag(self,tag):
+                  if tag=='script' and self.active:
+                      self.blocks.append(''.join(self.buf)); self.active=False
+          root=Path('/tmp/v23-candidate')
+          urls=[x.text for x in ET.parse(root/'sitemap.xml').findall('{*}url/{*}loc')]
+          rows=[]; identities=collections.defaultdict(set)
+          for url in urls:
+              path=urlsplit(url).path.strip('/')
+              file=root/path/'index.html'
+              row={'url':url,'types':[],'ids':[],'errors':[]}
+              try:
+                  parser=GraphParser(); parser.feed(file.read_text())
+                  for block in parser.blocks:
+                      try:
+                          doc=json.loads(block)
+                          nodes=doc if isinstance(doc,list) else doc.get('@graph',[doc])
+                          for node in nodes:
+                              types=node.get('@type',[])
+                              if isinstance(types,str): types=[types]
+                              row['types'].extend(types)
+                              ident=node.get('@id')
+                              if ident:
+                                  row['ids'].append(ident)
+                                  for t in types:
+                                      if t in ('Organization','WebSite'): identities[t].add(ident)
+                      except Exception as e: row['errors'].append(str(e))
+              except Exception as e: row['errors'].append(str(e))
+              rows.append(row)
+          report={'pages':rows,'identity_variants':{k:sorted(v) for k,v in identities.items()}}
+          Path('evidence/semantic-graph.json').write_text(json.dumps(report,indent=2))
+          print('SEMANTIC GRAPH',json.dumps(report))
+          PY
           # Read-only discovery audit; UA labels are simulations, not authenticated bots.
           python - <<'PY'
           import urllib.request, urllib.error, urllib.robotparser, xml.etree.ElementTree as ET, json, time
